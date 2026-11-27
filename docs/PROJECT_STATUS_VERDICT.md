@@ -45,8 +45,8 @@ From `ScrubberV2.0/` on Drive (Vivado 2018.3, `xc7z010clg400-1`, top `scrubber_i
 Also solidly established: the **ICAP controller works on real silicon**. ILA captures on the local
 disk span Nov 2019 → **5 Aug 2021**, probing `icap_ctrl` and the raw `fecc_*` FRAME_ECC outputs on a
 live `xc7z010`. Every documented ICAP bug — `rd_wrn` toggling under active `csn`, the 27-bit FAR
-overflow, sync retries — was found *and fixed*. That module is yours (`-- Author = J. Vrachnis`);
-most of the rest of the IP is authored by V. Vlagkoulis.
+overflow, sync retries — was found *and fixed*. That module is yours (`-- Author = J. Vrachnis`), as is the rest of the IP
+(headers corrected 2026-11-27; the earlier V. Vlagkoulis name came from the licence template).
 
 > **Inference, not fact:** 39.5 BRAM tiles is far too much for an ICAP controller plus injector alone.
 > The golden/calc parity memories are the only plausible consumers, so the full EDC datapath was
@@ -177,7 +177,7 @@ the writing-up is genuinely most of what's left.
 
 **Broad and riskier.** The full scrubber IP as a system. That requires implementing control and
 status/heartbeat logic, finishing register access, closing the loop on hardware, and running the
-fault campaign. Months, not weeks — and you'd be completing work largely authored by Vlagkoulis.
+fault campaign. Months, not weeks.
 
 The narrow framing is closer to true, closer to done, and closer to being *yours*.
 

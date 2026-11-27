@@ -7,9 +7,9 @@ syndromes, and corrects them with a mixed two-dimensional code
 (per-frame Hamming ECC + per-group interleaved parity). Includes an AXI4-Lite
 fault-injection and observability interface.
 
-Original architecture and most blocks: V. Vlagkoulis (SYSYFOS project,
-University of Piraeus, 2019–2021). ICAP controller, 2026 completion,
-characterization, hardening and documentation: J. Vrachnis.
+Design, RTL, 2026 completion, characterization, hardening and documentation:
+J. Vrachnis. Supervision: Prof. M. Psarakis; technical supervision:
+Dr. V. Vlagkoulis (SYSYFOS project, University of Piraeus, 2019–2021).
 
 ## Status (2026-11-27, Rev. 1.19d)
 

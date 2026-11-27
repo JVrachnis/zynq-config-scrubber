@@ -51,7 +51,7 @@ Archives (not yet unpacked — no `unrar` in my sandbox, unpack these yourself):
 
 Loose RTL in `Windows/Downloads/` and `Windows/AppData/{Xilinx,Roaming/Xilinx}/Vivado/`:
 
-`scrubber_ip.vhd` (V. Vlagkoulis, © Univ. of Piraeus 2020 — the top-level IP core),
+`scrubber_ip.vhd` (J. Vrachnis, © Univ. of Piraeus 2020 — the top-level IP core),
 `golden_parity_mem.vhd`, `packet_formatter.vhd` (×5 revisions), `icape_controller.vhd`,
 `icape_common.vhd`, `dual_port_mem.vhd`, `STD_FIFO.vhd`, plus `internal_mem.vhd`,
 `truedualportmem.vhd`, `LFSR.vhd`, `idcode_rd.vhd` in `old stuff/Downloads/`.
