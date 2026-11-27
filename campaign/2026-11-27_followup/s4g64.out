@@ -1,0 +1,24 @@
+/home/jvra/Unipi/fpgaMaster-int/campaign/2026-11-27_followup/lists/campaign_vectors_r119d_s4g64.tcl: recorded 10d03fbec4fc2132 computed 10d03fbec4fc2132 -> OK
+S0 OK bit=9653ebe3439aa830 msk=ca4f09b19cf50088 lists match 2026-11-27 10:49:02  10:49:02 up 1 day, 20:54,  1 user,  load average: 4.48, 5.34, 5.62
+S1_01 rc=0 10:51:19  10:51:19 up 1 day, 20:56,  1 user,  load average: 4.05, 5.04, 5.48
+vs bitstream under .msk: 0 differing bits in 0 frames
+EXPECT OK: diff is exactly the 0 expected word(s)
+rb_compare rc=0
+S1_02 rc=0 10:51:45
+S1_03 rc=0 10:52:58
+S1_04 rc=0 10:55:11
+vs bitstream under .msk: 0 differing bits in 0 frames
+EXPECT OK: diff is exactly the 0 expected word(s)
+rb_compare rc=0
+S1_05 rc=0 10:55:28
+rb_event_cycle rc=2
+tail: cannot open '/home/jvra/Unipi/fpgaMaster-int/campaign/2026-11-27_followup/S2_01_lastcol_5x7_r119d_s4g64_compare.txt' for reading: No such file or directory
+S2_01 rc=2 11:02:45  11:02:45 up 1 day, 21:08,  1 user,  load average: 4.65, 4.75, 5.14
+S2_01 offline compare: vs bitstream under .msk: 0 differing bits in 0 frames EXPECT OK: diff is exactly the 0 expected word(s) rb_compare rc=0 
+S3_01 rc=0 11:14:44  11:14:44 up 1 day, 21:20,  1 user,  load average: 4.21, 4.81, 4.92
+S3_02a canoff rc=0
+vs bitstream under .msk: 0 differing bits in 0 frames
+EXPECT OK: diff is exactly the 0 expected word(s)
+rb_compare rc=0
+S3_02 rc=0 11:15:08
+S4G64 done 2026-11-27 11:15:08  11:15:08 up 1 day, 21:20,  1 user,  load average: 4.91, 4.93, 4.95

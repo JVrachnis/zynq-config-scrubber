@@ -53,13 +53,17 @@ after a test block showed 0 differing configuration bits.
 \item \textbf{Correction:} 172/172 single-bit upsets corrected on an independent stratified list
   (95\,\% CI 97.9--100\,\%), 295 of 300 replayed CERN~2018 multi-bit events corrected (the 3
   failures are predicted by the model), and about 36{,}500 injections over a 13.7\,h soak with 0 failures.
-\item \textbf{Self-protection:} in 500 supervised upsets of the scrubber's own bits, 25 of 299
+\item \textbf{Self-protection:} in 500 supervised upsets of the design's configuration bits, 25 of 299
   essential-bit upsets were fatal (8.4\,\%), and the two PS-facing pins (HEARTBEAT, SELF\_FAULT)
   flagged \textbf{25 of 25} (95\,\% CI 86--100\,\%), with 0 false alarms in 200 control and sham trials.
 \item \textbf{New since the last report:} a hardened, triplicated watchdog with escalation;
   HEARTBEAT and SELF\_FAULT routed to the PS (EMIO GPIO and IRQ~61); and a fabric \emph{canary} that
   detects a scrubber which is still running but no longer correcting. A controlled on/off test shows
   the canary is what catches that class (6/6 with it, 0/6 without).
+\item \textbf{Follow-up of 27 November:} S4G64 passed list~A on silicon (172/172, JTAG clean); the
+  watchdog blind spot is explained (a late fire and a blocked escalation, still caught by the pins;
+  fix in progress as Rev.~1.20); a deliberate burst cannot reach the hit-storm threshold; the two
+  pending JTAG adjudications are clean (Section~\ref{sec:followup}).
 \end{itemize}
 
 All results are from fault injection through an on-chip AXI injector, adjudicated by independent
@@ -99,7 +103,11 @@ progress, a syndrome-consistency veto, check-bit decode and a hit-storm flag.
 
 \textbf{Cost.} 4{,}725 / 4{,}701 / 5{,}488 LUT for the test / prod / S4G64 builds of 1.19d, against
 3{,}289 (S2G64) and 4{,}005 (S4G64) for the September builds. The canary is about 320 flip-flops.
-Timing is met on all builds, but the prod build's worst slack is only $+0.055$\,ns on the 10\,ns clock.
+Timing is met on all builds, but the prod build's worst slack is only $+0.055$\,ns on the 10\,ns clock,
+on the path \code{attr\_r} $\to$ \code{masked\_hit} $\to$ the enable of the syndrome handler's
+\code{rc\_abort\_cnt}. A re-placement of the same netlist (\code{ExtraTimingOpt}) gives $+0.267$\,ns;
+its list~A validation on the board is pending.
+% AWAIT-PROD: re-placed r119d_prod list A on the board - insert result.
 
 \section{Correction results on silicon}
 
@@ -126,8 +134,8 @@ Soak, 14 blocks to 08:00 (test, canary on) & about 36{,}500 injections, 0 failur
 \end{table}
 
 Median correction time after capture is 56\us; median detection (release to capture) is about
-1.8\,ms. Two adjudication scripts (the capacity positives and a 20-event replay sample) exited with
-an error; their readbacks were saved and will be compared offline, as was done successfully on 1.17d.
+1.8\,ms. Two adjudication scripts (the capacity positives and a 20-event replay sample) stopped on a
+harness exit-status bug; their saved readbacks, compared offline on 27 November, show 0 differing bits.
 
 \section{Self-protection: who scrubs the scrubber}
 
@@ -176,35 +184,63 @@ essential bit was upset), and the interaction is being explained.
 13 stalling bits were found in 320 screened and each tested 5 times with a 32\,s window. 5 trials
 recovered at about 21.3\,s (the absolute limit); 50 fired without recovery, the class the escalation
 is designed to report; controls and shams stayed quiet (26/26). One bit (\code{0x40169C}, word 78,
-bit 4) stalled the scan in 5/5 trials without the watchdog ever firing. This is the main open finding
-and is investigated next. Final recovery of an unrecoverable hang is still done by the host supervisor;
+bit 4) stalled the scan in 5/5 trials without a fire in the 32\,s window; the follow-up of 27 November
+explains it (Section~\ref{sec:followup}). Final recovery of an unrecoverable hang is still done by the host supervisor;
 a bare-metal PS supervisor is written but not yet run on the board.
 
 \section{Coverage model and field estimate}
 
-The coverage model's correction logic now agrees with silicon on 300 of 300 replayed beam events, so
-its 99.88\,\% figure can stand as a model result with a silicon check behind it.
+The coverage model's correction logic now agrees with silicon on all 298 replayed beam events of
+Rev.~1.19d that have a verdict, so its 99.88\,\% figure can stand as a model result with a silicon check
+behind it.
 
 \textbf{Model vs board.} On Rev.~1.17d the board corrected 23 of the 26 events whose stored label
 predicted failure, which looked like 277/300 agreement. The cause was an outdated label rule (a
 multi-bit frame had to be alone in its parity subgroup), not the relocation of events to injectable
 columns: relocation keeps each event's shape, and 7 of the 23 were never moved. On the board,
 Frame-ECC first fixes the single-bit frames and parity then fixes the remaining multi-bit frame.
-Re-evaluating with the decision table the RTL implements gives 300/300 agreement (95\,\% lower bound
-98.8\,\%), including the 3 events that fail.
+Re-evaluating with the decision table the RTL implements gives 300/300 agreement on that replay and
+298/298 on the events with a verdict of the Rev.~1.19d replay (1 not landed, 1 void; 95\,\% lower bound
+98.8\,\%; the stored labels give 275/300), including the 3 events that fail.
 
 \textbf{Coverage (model, CERN~2018 events, static bits, $S=2$).} 2-D code 99.88\,\%, Frame-ECC alone
-96.81\,\%, SEM-style repair 99.19\,\%. $S=4$ adds nothing over $S=2$, and 23 frames go undetected, so a
+96.81\,\%, SEM-style repair 99.19\,\%. $S=4$ adds nothing over $S=2$, and 23 events go undetected, so a
 ``100\,\%'' claim has been withdrawn. The replay validates the correction logic, not the model's
 assumptions about event windows and geometry.
 
-\textbf{Field estimate (preliminary).} Combining the measured fatal fraction with the number of
+\textbf{Field estimate.} Combining the record-run fatal fraction (25/299) with the number of
 essential bits (836{,}456 in the injectable columns of the 1.19d test build, i.e.\ the whole design,
-not the scrubber alone) gives about 6\,FIT of fatal self-failure at sea level and about 3 per year in
-a quiet low Earth orbit; the scrubber corrects roughly 79 device upsets for every fatal self-failure in
-any environment. This used the fatal rate pooled before the record run (60/583 = 10.3\,\%) and will be
-recomputed with it. The CERN~2018 data enter only as a stress case, since no per-bit cross-section is
+not the scrubber alone) gives 5.2\,FIT of fatal self-failure at sea level (range 3.1--8.2) and about
+2.6 per year in a quiet low Earth orbit; the scrubber corrects about 97 device upset events for every
+fatal self-failure in any environment. Pooled over all runs (85/882) the figures are 6.0\,FIT, 2.95 per
+year and 84. The CERN~2018 data enter only as a stress case, since no per-bit cross-section is
 available in the project data.
+
+\section{Follow-up board tests, 27 November}\label{sec:followup}
+
+\begin{itemize}
+\item \textbf{S4G64 on silicon} (first time since Rev.~1.17d): list~A with the canary on, 172/172
+  injected upsets corrected [97.9, 100\,\%], shams 16/16, controls 8/8, refused 4/4; last-column set
+  35/35; canary 20/20 and 122 idle passes with 0 misses; every JTAG readback 0 bits. One ``masked''
+  row landed and was corrected exactly (a list-label issue).
+\item \textbf{Watchdog blind spot explained.} With the canary on, its port request holds the scan and
+  episode timers; when it is granted (about 16.8\,s) the hung pass ends with a pass-done edge that
+  restarts the 21.5\,s absolute timer, so the watchdog fires at 38.3\,s and 59.8\,s (3/3), and it never
+  escalates because each reset yields about 1.3 sweeps before the hang, which clears the fire count.
+  With the canary off it fires at 2.5, 13.3, 24.0\,s and escalates at about 36\,s, as designed (3/3).
+  The pins still catch the hang (heartbeat dead at once, SELF\_FAULT from the canary at about 8.5\,s).
+  Fix (sweep-based absolute timer, fire count cleared only after several sweeps, bounded grant
+  hold-off) in progress as Rev.~1.20. The record run's 50 fires without recovery are inconclusive on
+  escalation: the 32\,s window ended before the fourth expiry.
+\item \textbf{Hit storm.} Control, sham and 24-frame arms correct; three 80-frame bursts did not raise
+  the flag; 0/264 wrong writes, all recovered, JTAG 0 bits. The detector counts writing episodes, one
+  per 64-frame group, and the scan has about 51 groups, so a burst cannot reach 64. The flag fires in a
+  real writing loop (record-run trial 131, 128\,ms), but its threshold is not demonstrated; a revised
+  counting rule and a low-threshold test build are in progress.
+\item \textbf{Adjudications and idle check.} The two rc=2 adjudications were a harness exit-status bug;
+  both readbacks are clean offline. The record run's final IDLE\_NOT\_QUIET was the Rev.~1.18 sweep
+  counter (CAPFLAGS[18:15]) under an old idle-script mask; with the mask fixed the check reads quiet.
+\end{itemize}
 
 \section{Position against related work}
 
@@ -240,34 +276,32 @@ argument is limited to 28\,nm 7-series devices and heavy-ion or space environmen
 \item \textbf{Zero-syndrome frames.} A frame whose error pattern gives a zero Frame-ECC syndrome is
   invisible to the veto and can be imported into a neighbour's correction. This is why the 3 replay
   events in bottom column 55 fail; it is a property of the code, stated rather than fixed.
-\item \textbf{Watchdog blind spot.} One stalling bit (\code{0x40169C} w78 b4) never triggers the
-  watchdog (5/5). Not yet explained.
+\item \textbf{Watchdog bound and escalation.} For one stalling bit (\code{0x40169C} w78 b4) the
+  watchdog fires late (38\,s) and never escalates; the pins still report it. Fix in progress (Rev.~1.20).
+\item \textbf{Hit-storm threshold.} Not demonstrated: a burst cannot reach it.
 \item \textbf{Recovery is still host-side.} The pins and interrupt are validated on the board, but the
   reprogram after a fatal upset is done by the host over JTAG. The bare-metal PS supervisor that would
   do it through PCAP is written and compiled, not yet run.
 \item \textbf{Injection, not beam.} All results come from fault injection. Columns 19--24 are refused by
   the injector guard, so the original column-19 race from the CERN data cannot be staged; the scrubber's
   BRAM contents are not in the essential-bit population.
-\item \textbf{Builds not fully covered.} S4G64 has not run on silicon since Rev.~1.17d; the prod build
-  cannot be JTAG-adjudicated and has only $+0.055$\,ns of timing slack.
+\item \textbf{Builds not fully covered.} S4G64 has run on list~A and the last column only; the prod
+  build cannot be JTAG-adjudicated, and its re-placed version ($+0.267$\,ns) awaits list~A validation.
 \item \textbf{SEM comparison is modelled.} The 99.19\,\% for SEM-style repair is a model figure; a
-  measured comparison with the real SEM IP on the same board and lists is prepared but not yet built.
-\item \textbf{Documents lag the work.} The thesis, Greek version, defence deck and technical manual still
-  describe the state of 24 November; an audit listed 12 overclaimed or unsupported and 13 outdated
-  statements to correct.
+  measured comparison with the real SEM IP on the same board and lists is prepared but not yet built.@@@END
+
 \end{itemize}
 
 \section{Next steps}
 
-The remaining work is one investigation, a short set of board tests, and bringing the written thesis up to date.
+The remaining work is one RTL revision, one board validation, and the extension.
 
 \begin{enumerate}
-\item Investigate the watchdog blind-spot bit and redo the two JTAG comparisons offline from the saved readbacks.
-\item Short board tests, about 1.5\,h: a deliberate hit-storm test (threshold 64, with sham and control)
-  and S4G64 on silicon (sanity, last column, list A, JTAG readback).
-\item Merge the Rev.~1.17--1.19 integration branch and record these results in the findings log.
-\item Update the thesis, Greek version, defence deck and technical manual with the numbers in this
-  report and the audit's corrections.
+\item Rev.~1.20: the watchdog fix (sweep-based absolute timer, fire count cleared only after several
+  sweeps, bounded grant hold-off) and a hit-storm counting rule with a low-threshold test build; then
+  re-test the stalling bit and the flag on the board.
+\item Finish the list~A validation of the re-placed prod build ($+0.267$\,ns).
+\item Apply the two harness fixes found today (readback-script exit status, idle-script mask).
 \item One of two extensions, depending on the thesis emphasis:
   \begin{itemize}
   \item a measured head-to-head with the Xilinx SEM IP (enhanced repair mode) on the same board and
@@ -276,6 +310,6 @@ The remaining work is one investigation, a short set of board tests, and bringin
   \end{itemize}
 \end{enumerate}
 
-\textbf{Open question for the supervisor:} which of the two extensions in step 5 matters more for the thesis?
+\textbf{Open question for the supervisor:} which of the two extensions in step 4 matters more for the thesis?
 
 \end{document}

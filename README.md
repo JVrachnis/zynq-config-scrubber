@@ -33,12 +33,26 @@ Record run on Rev. 1.19d (Zybo Z7-10, fault injection with JTAG-readback adjudic
 - CERN 2018 beam replay, 300 multi-bit events: 295 corrected; the 3 failures are predicted by the model
   (zero-syndrome frames in bottom column 55).
 - Soak, 14 blocks (~13.7 h): ~36,500 injections, 0 failures, JTAG clean after every block.
-- Self-upset of the scrubber's own essential bits: 25/299 fatal (8.4 %); the PS-facing pins flagged
-  25/25 (95 % CI 86–100 %), 7 of them only through the canary; 0 false alarms in 200 control/sham trials.
-- Open: one stalling bit never triggers the watchdog; final recovery is still done by the host supervisor.
+- Self-upset of essential bits of the design: 25/299 fatal (8.4 %, 95 % CI 5.5–12.1 %); the PS-facing
+  pins flagged 25/25 (95 % CI 86–100 %), 7 of them only through the canary; 0 false alarms in 200
+  control/sham trials.
+- Field estimate (record-run fatal fraction): 5.2 FIT at sea level, ~2.6/year in quiet LEO, ~97
+  corrected device events per fatal self-failure (pooled over all runs: 6.0 FIT, 2.95/year, 84).
 
-The documents in `docs/` (thesis, Greek version, technical reference manual, paper, defence deck)
-describe the state of 2026-11-24 and are being updated with these results.
+Follow-up on 27 November (`campaign/2026-11-27_followup/README.md`):
+
+- S4G64 on silicon: list A 172/172 corrected (95 % CI 97.9–100 %), last column 35/35, JTAG clean.
+- The two record-run JTAG adjudications that exited rc=2 (a harness exit-status bug) are clean offline;
+  the final idle check's `IDLE_NOT_QUIET` was the Rev. 1.18 sweep counter under an old mask.
+- Watchdog blind spot (`0x40169C` w78 b4) explained: with the canary on, the watchdog fires late
+  (38 s) and never escalates; the PS pins still catch the hang. Fix in progress (Rev. 1.20).
+- Hit-storm flag: a deliberate burst cannot reach its threshold (one episode per 64-frame group),
+  so the threshold is not demonstrated; a revised counting rule is in progress (Rev. 1.20).
+- Prod build re-placed: WNS +0.267 ns (was +0.055 ns); list A validation on the board pending.
+- Open: the Rev. 1.20 fixes above; final recovery is still done by the host supervisor.
+
+The documents in `docs/` (thesis, Greek version, technical reference manual, paper, defence deck,
+progress report) include these results.
 
 **Repository note:** this public copy excludes Vivado-generated IP outputs (`.gen`, `.cache`, `.runs`,
 `ipshared`, IP sim/synth sources), checkpoints (`.dcp`), bitstreams (`.bit`) and JTAG readback dumps

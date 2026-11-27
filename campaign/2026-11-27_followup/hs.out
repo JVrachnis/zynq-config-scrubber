@@ -1,0 +1,11 @@
+HS start 2026-11-27 10:30:04  10:30:04 up 1 day, 20:35,  1 user,  load average: 6.60, 6.23, 5.51
+vs bitstream under .msk: 0 differing bits in 0 frames
+EXPECT OK: diff is exactly the 0 expected word(s)
+rb_compare rc=0
+H0 rc=0 10:30:30
+H1 rc=0 10:46:53  10:46:53 up 1 day, 20:52,  1 user,  load average: 5.08, 5.63, 5.74
+vs bitstream under .msk: 0 differing bits in 0 frames
+EXPECT OK: diff is exactly the 0 expected word(s)
+rb_compare rc=0
+H2 rc=0 10:47:11
+HS done 2026-11-27 10:47:11  10:47:11 up 1 day, 20:52,  1 user,  load average: 4.78, 5.53, 5.71

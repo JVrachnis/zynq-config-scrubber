@@ -1,0 +1,98 @@
+# Proposed fix for the 0x40169C watchdog blind spot (follow-up 2026-11-27, step 4). NOT applied, NOT built, NOT
+# simulated. Hand-written against rtl/v1.8/scrubber_ip.vhd (integ/rev1.17 @ d22208b); hunk offsets approximate.
+# (1) abs timer: cleared by a completed SWEEP (scan_wrap), no longer by a parity_calc_done edge. A pass-done edge
+#     produced when a hung par-calc pass is torn down at an arbiter hand-off restarted the 21.5 s bound (silicon:
+#     fires at hand-off + 21.47 s = 38.3 s instead of 21.5 s; in a 32 s window that read as NO_WD).
+# (2) escalation: the consecutive-fire count is cleared only after wd_recover_sweeps_c completed sweeps since the
+#     last soft reset (default 15 = ~50 ms of real scanning), not by the first scan_wrap. On 0x40169C each soft
+#     reset is followed by ~1.3 sweeps and the same hang, so the count went back to 0 after every fire and
+#     wd_unrecoverable could never be raised (fires every 21.5 s for ever, SELF_FAULT only via the canary).
+# Bench to add: a hang that recurs one sweep after every soft reset (escalates after wd_max_fires), and a
+# pass-done pulse at a forced hand-off with the injector holding the port (abs fires at <= 21.5 s from the stall).
+--- a/rtl/v1.8/scrubber_ip.vhd
++++ b/rtl/v1.8/scrubber_ip.vhd
+@@ -353,6 +353,9 @@
+ constant wd_hold_len_c            : integer := 16;   -- soft-reset pulse, cycles
++-- follow-up 2026-11-27: completed sweeps after a soft reset before the consecutive-fire count may clear
++constant wd_recover_sweeps_c      : integer := 15;
+ subtype wd_hold_t                 is unsigned(4 downto 0);
+ subtype wd_nib_t                  is unsigned(3 downto 0);
+ type wd_hold_arr_t                is array (0 to 2) of wd_hold_t;
+ type wd_nib_arr_t                 is array (0 to 2) of wd_nib_t;
+ signal wd_hold_x                  : wd_hold_arr_t := (others => (others => '0'));
+ signal wd_consec_x                : wd_nib_arr_t  := (others => (others => '0'));
++signal wd_swc_x                   : wd_nib_arr_t  := (others => (others => '0'));  -- sweeps since the last soft reset (sat.)
+@@ -367,1 +370,1 @@
+-attribute DONT_TOUCH of wd_hold_x, wd_consec_x, wd_unrec_x, wd_rst_x, wd_fire_x, wd_armed_x : signal is "true";
++attribute DONT_TOUCH of wd_hold_x, wd_consec_x, wd_swc_x, wd_unrec_x, wd_rst_x, wd_fire_x, wd_armed_x : signal is "true";
+@@ wd_rep_g declarations
+   signal v_consec : wd_nib_t;
++  signal v_swc    : wd_nib_t;
+@@ wd_on_g voters
+     v_consec <= wd_maj(wd_consec_x(0), wd_consec_x(1), wd_consec_x(2));
++    v_swc    <= wd_maj(wd_swc_x(0),    wd_swc_x(1),    wd_swc_x(2));
+@@ wd_p variables
+       variable consec_n : wd_nib_t;
++      variable swc_n    : wd_nib_t;
+@@ wd_p timers: the common clear no longer contains prog; abs gets its own clear on scan_wrap
+-        if reset = '1' or wd_timeout_cycles = 0 or v_rst = '1' or v_unrec = '1'
+-           or prog = '1' or enable = '0' or test_freeze = '1' or v_armed = '0' then
++        if reset = '1' or wd_timeout_cycles = 0 or v_rst = '1' or v_unrec = '1'
++           or enable = '0' or test_freeze = '1' or v_armed = '0' then
+           -- raw reset / watchdog off / soft reset in progress / given up /
+-          -- PROGRESS / commanded pause / Rev. 1.19: not yet started by the host
++          -- commanded pause / Rev. 1.19: not yet started by the host
+           scan_cnt <= (others => '0'); scan_tc <= '0';
+           ep_cnt   <= (others => '0'); ep_btc  <= '0'; ep_n  <= (others => '0'); ep_tc  <= '0';
+           abs_cnt  <= (others => '0'); abs_btc <= '0'; abs_n <= (others => '0'); abs_tc <= '0';
+         else
+-          -- abs: nothing else holds it
++          -- abs: nothing else holds it; only a COMPLETED SWEEP is progress for it (follow-up 2026-11-27:
++          -- a pass-done edge at a hand-off of a hung pass restarted it)
+           abs_btc <= '0';
+-          if abs_tc = '0' then
++          if scan_wrap = '1' then
++            abs_cnt <= (others => '0'); abs_n <= (others => '0');
++          elsif abs_tc = '0' then
+             if abs_btc = '1' then
+@@ ep timer: progress (pass-done edge) still clears ep and scan, as before
+           ep_btc <= '0';
+-          if wd_inj = '1' then
++          if wd_inj = '1' or prog = '1' then
+             ep_cnt <= (others => '0'); ep_n <= (others => '0'); ep_tc <= '0';
+@@ scan timer
+-          if wd_inj = '1' or wd_epis = '1' then
++          if wd_inj = '1' or wd_epis = '1' or prog = '1' then
+             scan_cnt <= (others => '0'); scan_tc <= '0';
+@@ small state
+           wd_consec_x(r) <= (others => '0');
++          wd_swc_x(r)    <= (others => '0');
+@@
+-          hold_n := v_hold; consec_n := v_consec; unrec_n := v_unrec;   -- re-sample the vote: a flipped copy heals
++          hold_n := v_hold; consec_n := v_consec; unrec_n := v_unrec; swc_n := v_swc;   -- re-sample the vote
+           if v_hold /= 0 then
+             hold_n := v_hold - 1;                    -- soft reset in progress
++            swc_n  := (others => '0');               -- count sweeps from the end of the reset
+           elsif v_fire = '1' and v_unrec = '0' then
+@@
+-          if scan_wrap = '1' then
+-            consec_n := (others => '0');             -- a complete sweep: that was a recovery
+-          end if;
++          if scan_wrap = '1' and v_hold = 0 and to_integer(v_swc) < wd_recover_sweeps_c then
++            swc_n := v_swc + 1;
++          end if;
++          if to_integer(v_swc) >= wd_recover_sweeps_c then
++            consec_n := (others => '0');             -- sustained scanning after the reset: that was a recovery
++          end if;
+           if self_fault_ack = '1' then
+             consec_n := (others => '0');             -- acknowledged: re-armed from zero
+             unrec_n  := '0';
+           end if;
+           wd_hold_x(r)   <= hold_n;
+           wd_consec_x(r) <= consec_n;
++          wd_swc_x(r)    <= swc_n;
+@@ wd_off_g (tmr_enable = false)
+     wd_consec_x(r) <= wd_consec_x(0);
++    wd_swc_x(r)    <= wd_swc_x(0);
+# Note: after power-up/raw reset swc = 0, so the very first fire on a fresh device cannot be "forgiven" before 15
+# sweeps (50 ms) - intended. Check the boot path (Rev. 1.19 arming) and bench section 11 with this change.
