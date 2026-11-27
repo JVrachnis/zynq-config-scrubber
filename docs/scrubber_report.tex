@@ -1,0 +1,188 @@
+\documentclass[journal]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={An Internal Configuration-Memory Scrubber for Xilinx Zynq-7000 FPGAs},
+ pdfauthor={John Vrachnis}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+\begin{document}
+
+\title{An Internal Configuration-Memory Scrubber for\\ Xilinx Zynq-7000 FPGAs}
+
+\author{John~Vrachnis%
+\thanks{J.~Vrachnis is with the Embedded Systems Laboratory, Department of
+Informatics, University of Piraeus, Greece (e-mail: john.al.vra@gmail.com).}%
+\thanks{Supervision: Prof.~M.~Psarakis. Technical supervision: Dr.~V.~Vlagkoulis.}}
+
+\markboth{Embedded Systems Laboratory, University of Piraeus, 2026}%
+{Vrachnis: An Internal Configuration-Memory Scrubber for Xilinx Zynq-7000 FPGAs}
+
+\maketitle
+
+\begin{abstract}
+SRAM-based FPGAs hold their circuit configuration in a memory that is vulnerable to
+radiation-induced single-event upsets (SEUs). This paper summarizes the recovery,
+modernization, completion and on-silicon characterization of an \emph{internal}
+configuration-memory scrubber for the Xilinx Zynq-7000. The core extends the device's built-in
+Frame-ECC with an inter-frame interleaved parity scheme---a mixed two-dimensional (2-D)
+code---correcting single-bit upsets directly and extending coverage to a wider class of
+multi-bit upsets; the interleaved dimension is motivated by a pattern analysis of two heavy-ion
+campaigns showing that multi-bit upsets are predominantly spatially adjacent bits within a
+frame. We rebuild the original VHDL on AMD Vivado~2025.2, complete the previously-missing
+continuous-scan control loop, and demonstrate the autonomous detect-and-correct behaviour on a
+Zybo Z7-10. The 2-D multi-bit correction is demonstrated
+end-to-end both in a core-level closed-loop simulation with ICAPE2-faithful timing and \emph{on
+silicon}: in a live-scan-verified campaign the core autonomously corrects single-bit upsets and
+adjacent double-bit upsets beyond the built-in ECC's reach, with zero recurrences and zero false
+positives on static frames. Reaching this state required an ILA-driven debugging campaign that
+uncovered and fixed eight latent RTL defects --- among them a syndrome-memory indexing desync, an
+off-by-one in Frame-ECC frame attribution, and a scan pass overrun into invalid frame-address
+space that flooded the error path every sweep --- and refuted an earlier diagnosis: the on-chip
+fault injector, previously believed unable to place parameter-addressed bits, in fact plants
+exact single- and multi-bit patterns; the invariant syndrome that suggested otherwise belonged
+to the overrun artifacts. A subsequent phase generalised the code geometry, added four layers of
+self-protection against upsets in the scrubber's own fabric, and --- through in-system logic
+analysis --- resolved two further latent defects in the correction path plus one introduced by the
+hardening itself: a progress watchdog whose recovery reset rebuilt the golden reference from
+configuration memory that still held a pending upset, thereby learning that upset as truth. The
+final build corrects 28/28 injections in a two-per-frame stress across both device halves.
+\end{abstract}
+
+\begin{IEEEkeywords}
+FPGA, Zynq-7000, configuration memory, single-event upset, scrubbing, Frame-ECC, ICAP,
+fault injection, radiation hardening.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{A}{n} SEU can flip a configuration bit and silently alter the implemented
+circuit; unlike a data-memory upset it persists until repaired. \emph{Scrubbing} continuously
+reads the configuration back, detects flips, and rewrites correct frames. This work concerns an
+\emph{internal} scrubber that drives the FPGA's own ICAP, augmenting the built-in Frame-ECC
+with a second, parity-based correction dimension~\cite{radecs}. The same device's radiation
+susceptibility was characterized in~\cite{tns2021}, in campaigns at CERN SPS North Area and
+GSI; a bit-level pattern analysis of those campaigns' readback data---showing that the
+multi-bit upsets beyond the built-in ECC's reach are predominantly \emph{adjacent} bits within
+a frame (Fig.~\ref{fig:dist})---is what motivates the interleaved second dimension.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_mbu_distance.pdf}
+\caption{CERN~2018 (CLB fabric): intra-frame separation of the two bits in two-bit MBUs
+(log scale). The adjacent-pair class dominates --- the failure mode the interleaved parity
+dimension neutralizes.}
+\label{fig:dist}
+\end{figure}
+
+\section{Architecture}
+The 7-Series Readback-CRC engine reads frames in the background; \code{FRAME\_ECCE2} emits a
+per-frame syndrome, frame address and error flags (one \code{SYNDROMEVALID} pulse per frame,
+$\sim$every 101 clocks). The scrubber's \emph{Syndromes Handler} (master FSM) watches this
+stream; on a flagged frame the core reads it through the ICAP, localizes the erroneous bit(s),
+and writes the corrected frame back. Each frame carries the horizontal Hamming ECC (word/bit
+within a frame); the core additionally maintains, per group, an interleaved parity frame (the
+vertical code, frame within a group) held in on-chip BRAM as a golden reference. The
+intersection of the two codes resolves upsets that neither dimension resolves alone.
+
+The core comprises the ICAP Controller and Arbiter (a single physical ICAP shared by the scan,
+correction and injection channels), the Syndromes Handler, the Parity Calculator with golden
+and calculated parity memories, the 2-D EDC algorithm, control/status logic, and an on-chip
+fault-injection block. It is controlled from the Zynq PS over AXI4-Lite.
+
+\section{Modernization and Completion}
+The original 2019--2021 VHDL was recovered and rebuilt: it elaborates under GHDL and implements
+in Vivado~2025.2 for the \code{xc7z010}, meeting timing at 100\,MHz (final routed build: WNS $+1.97$\,ns; 1613~LUT, 36~RAMB18 for the core). The Syndromes Handler is purely reactive
+and depends on a continuous background readback to keep syndromes flowing; on 7-Series this is
+not a bitstream option and must be actively driven. The original parity path scanned only
+during initialization, leaving steady-state scanning undriven---the design's principal
+unfinished element. We add a \emph{scan-driver} FSM that, after golden-parity initialization,
+sweeps the configured group range and repeatedly requests frame reads through the shared
+arbiter, yielding to the handler during corrections. This sustains the syndrome stream and
+makes the core autonomous. An AXI observability layer (scan-activity counter, sticky Frame-ECC
+capture, internal-state diagnostics) enables on-silicon characterization without external
+instrumentation.
+
+\section{Verification}
+The 2-D correction was first demonstrated in a core-level closed-loop GHDL simulation: the
+complete core runs against a behavioral configuration-memory/ICAP model (four-cycle ICAPE2 read
+latency; Frame-ECC stream phase-locked to the readback data; upsets injected by flipping model
+memory directly, as radiation would). The core autonomously corrected a single-bit upset, an
+adjacent double-bit upset in one word---unlocatable by the built-in ECC alone, resolved by 2-D
+parity reconstruction---and two erroneous frames in the same subgroup, with bit-exact
+write-backs and zero false positives across clean scans.
+
+Carrying the demonstration to hardware required an ILA-driven debugging campaign whose central
+lesson is methodological: earlier correction checks had silently frozen the continuous scan
+during verification, so they could not observe whether an error actually recurred. With
+live-scan verification, eleven latent RTL defects were found and fixed --- a
+simulation/synthesis sensitivity-list mismatch, two scan-driver group-advance bugs, a
+three-part syndrome-memory indexing desync, an off-by-one in attributing Frame-ECC syndromes
+to frames (the frame a \code{SYNDROMEVALID} pulse belongs to is the one-cycle-delayed
+\code{FAR} minus one, an ILA-measured identity), a start-handshake deadlock in the correction
+ICAP interface, and a scan-pass overrun into invalid frame-address space whose garbage frames
+flooded the error path with a constant syndrome (0x0653) every sweep. That flood also resolves
+an earlier mischaracterization: the on-chip injector, previously believed unable to place
+parameter-addressed bits (its captured syndrome appeared invariant), in fact plants exact
+patterns --- sequential injections XOR-accumulate in the captured syndrome precisely as
+commanded --- and the invariant syndrome belonged to the overrun artifacts its historical
+target frame sat among.
+
+\begin{table}[!t]
+\caption{Live-scan-verified silicon campaign (120\,ms capture polling; a full scan sweep takes
+$\sim$10--20\,ms).}
+\label{tab:campaign}
+\centering
+\begin{tabular}{@{}lc@{}}
+\toprule
+Metric & Count \\ \midrule
+Injections (single- and double-bit, various words/bits) & 12 \\
+Observed: detected once, then absent (corrected) & 8 \\
+Corrected before the first capture poll & 4 \\
+Recurrences / uncorrected & \textbf{0} \\
+False positives on static frames & \textbf{0} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The final silicon campaign (Table~\ref{tab:campaign}) shows every injected upset --- including
+adjacent double-bit patterns exercising the 2-D reconstruction --- detected and autonomously
+corrected under continuous scanning, with zero recurrences. One design-inherent inconsistent
+frame (dynamic content, syndrome 0x0653) remains and is the natural candidate for the
+masked-frames mechanism.
+
+\section{Conclusion}
+The internal 2-D scrubber is re-established on a modern toolchain, its continuous-scan loop
+completed, and its autonomous detect-and-correct behaviour --- including multi-bit 2-D
+correction --- verified both in closed-loop simulation and on silicon under live scanning.
+Further work: populate the masked-frames list for dynamic frames; self-start via boot-time
+PCAP$\rightarrow$ICAP handoff; and radiation-beam validation closing the loop
+with~\cite{tns2021}.
+
+\begin{thebibliography}{9}
+
+\bibitem{tns2021}
+V.~Vlagkoulis, A.~Sari, J.~Vrachnis, G.~Antonopoulos, N.~Segkos, M.~Psarakis, A.~Tavoularis,
+G.~Furano, C.~Boatella~Polo, C.~Poivey, V.~Ferlet-Cavrois and M.~Kastriotou, ``Single Event
+Effects Characterization of the Programmable Logic of Xilinx Zynq-7000 FPGA Using Very/Ultra
+High-Energy Heavy Ions,'' \emph{IEEE Transactions on Nuclear Science}, vol.~68, no.~1,
+pp.~36--45, Jan.~2021. doi:10.1109/TNS.2020.3033188. Experiments at CERN SPS North Area
+(Geneva) and GSI (Darmstadt).
+
+\bibitem{radecs}
+V.~Vlagkoulis, A.~Sari, J.~Proko, D.~Zografakis, M.~Psarakis, A.~Tavoularis, G.~Furano,
+C.~Boatella~Polo, C.~Poivey, V.~Ferlet-Cavrois, M.~Kastriotou, P.~Fern\'andez~Mart\'inez and
+R.~Garc\'ia~Al\'ia, ``Configuration Memory Scrubbing of the Xilinx Zynq-7000 FPGA using a Mixed
+2-D Coding Technique,'' in \emph{Proc.\ 19th European Conference on Radiation and Its Effects
+on Components and Systems (RADECS)}, Montpellier, France, Sep.~2019.
+doi:10.1109/RADECS47380.2019.9745693.
+
+\bibitem{stoddard}
+A.~Stoddard, A.~Gruwell, P.~Zabriskie and M.~J.~Wirthlin, ``High-speed PCAP configuration
+scrubbing on Zynq-7000 All Programmable SoCs,'' in \emph{Proc.\ 26th International Conference
+on Field Programmable Logic and Applications (FPL)}, Lausanne, Switzerland, Aug.--Sep.~2016,
+pp.~1--8. doi:10.1109/FPL.2016.7577301.
+
+\end{thebibliography}
+
+\end{document}

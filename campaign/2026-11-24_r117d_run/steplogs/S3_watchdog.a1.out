@@ -1,0 +1,4 @@
+S3_01_wd_screen1_r117d_test rc=0
+S3_02_wd_screen2_r117d_test rc=0
+wd_test rc=0
+S3 complete: 3 stalling bit(s) tested; JTAG rc=0

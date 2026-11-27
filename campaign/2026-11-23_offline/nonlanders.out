@@ -1,0 +1,83 @@
+# landcheck vectors (landed=NO & never seen unless noted)
+0x40111B w 33 b27: value in 14 bitstreams=00000000000000 msk=1 tiles=[('CFG_CENTER_MID_X67Y32', 'CFG_CENTER_MID', '27_1083', 0), ('INT_L_X10Y16', 'INT_L', '27_59', 0)] never lands
+0x001308 w 50 b18: value in 14 bitstreams=00000000000000 msk=1 tiles=[('HCLK_L_X79Y78', 'HCLK_L', '08_18', 0)] never lands
+0x40111B w 47 b13: value in 14 bitstreams=00000000000000 msk=1 tiles=[('CFG_CENTER_MID_X67Y32', 'CFG_CENTER_MID', '27_1517', 0), ('INT_L_X10Y23', 'INT_L', '27_45', 0)] never lands
+0x40111A w 47 b12: value in 14 bitstreams=00000000000000 msk=1 tiles=[('CFG_CENTER_MID_X67Y32', 'CFG_CENTER_MID', '26_1516', 0), ('INT_L_X10Y23', 'INT_L', '26_44', 0)] never lands
+0x40111B w 33 b 3: value in 14 bitstreams=00000000000000 msk=1 tiles=[('CFG_CENTER_MID_X67Y32', 'CFG_CENTER_MID', '27_1059', 0), ('INT_L_X10Y16', 'INT_L', '27_35', 0)] never lands
+0x40110E w 48 b 3: value in 14 bitstreams=00000000000000 msk=0 tiles=[('CFG_CENTER_MID_X67Y32', 'CFG_CENTER_MID', '14_1539', 0), ('INT_L_X10Y24', 'INT_L', '14_3', 5)] lands (seen 5 ms)
+0x40110F w 48 b 2: value in 14 bitstreams=00000000000000 msk=0 tiles=[('CFG_CENTER_MID_X67Y32', 'CFG_CENTER_MID', '15_1538', 0), ('INT_L_X10Y24', 'INT_L', '15_2', 5)] lands
+0x001308 w 20 b18: value in 14 bitstreams=10000001000000 msk=0 tiles=[('CLBLM_L_X14Y60', 'CLBLM_L', '08_18', 0), ('INT_L_X14Y60', 'INT_L', '08_18', 4)] lands
+
+# column 34 bottom (INT_L_X10 + CFG_CENTER_MID): per minor, 1-bits in any bitstream / mask bits (s4g64 .msk)
+   minor  0: bits ever 1 =   24; msk bits =    0
+   minor  1: bits ever 1 =   37; msk bits =    0
+   minor  2: bits ever 1 =  503; msk bits =    0
+   minor  3: bits ever 1 =  722; msk bits =    0
+   minor  4: bits ever 1 =  379; msk bits =    0
+   minor  5: bits ever 1 =  715; msk bits =    0
+   minor  6: bits ever 1 =  770; msk bits =   18
+   minor  7: bits ever 1 =  786; msk bits =   18
+   minor  8: bits ever 1 = 1154; msk bits =   18
+   minor  9: bits ever 1 = 1070; msk bits =   18
+   minor 10: bits ever 1 =  766; msk bits =   18
+   minor 11: bits ever 1 = 1051; msk bits =   18
+   minor 12: bits ever 1 = 1293; msk bits =   18
+   minor 13: bits ever 1 = 1354; msk bits =   18
+   minor 14: bits ever 1 =  753; msk bits =   18
+   minor 15: bits ever 1 =  920; msk bits =   18
+   minor 16: bits ever 1 =   54; msk bits =   18
+   minor 17: bits ever 1 =   60; msk bits =   18
+   minor 18: bits ever 1 =   52; msk bits =   18
+   minor 19: bits ever 1 =   57; msk bits =   18
+   minor 20: bits ever 1 =   33; msk bits =   18
+   minor 21: bits ever 1 =   30; msk bits =   18
+   minor 22: bits ever 1 =   58; msk bits =   18
+   minor 23: bits ever 1 =   55; msk bits =   18
+   minor 24: bits ever 1 =   72; msk bits =   18
+   minor 25: bits ever 1 =   72; msk bits =   18
+   minor 26: bits ever 1 =   12; msk bits = 2962
+   minor 27: bits ever 1 =   12; msk bits = 2962
+   minor 28: bits ever 1 =    0; msk bits = 3232
+   minor 29: bits ever 1 =    0; msk bits = 3232
+
+# word 50 of top column 38 (HCLK_L_X79Y78) frames: bits ever 1, and HCLK_L features by frame
+   minor  0: word50 OR over bitstreams = 0x00205FFF  msk=0x00000000
+   minor  1: word50 OR over bitstreams = 0x00081FFF  msk=0x00000000
+   minor  2: word50 OR over bitstreams = 0x00101FFF  msk=0x00000000
+   minor  3: word50 OR over bitstreams = 0x00101FFF  msk=0x00000000
+   minor  4: word50 OR over bitstreams = 0x00401FFF  msk=0x00000000
+   minor  5: word50 OR over bitstreams = 0x000017FF  msk=0x00000000
+   minor  6: word50 OR over bitstreams = 0x00001FFF  msk=0xFFFFC000
+   minor  7: word50 OR over bitstreams = 0x00001FFF  msk=0xFFFFC000
+   minor  8: word50 OR over bitstreams = 0x00001FFF  msk=0xFFFFC000
+   minor  9: word50 OR over bitstreams = 0x000017FF  msk=0xFFFFC000
+   minor 10: word50 OR over bitstreams = 0x00001FFF  msk=0xFFFFC000
+   minor 11: word50 OR over bitstreams = 0x000017FF  msk=0xFFFFC000
+   minor 12: word50 OR over bitstreams = 0x00001FFF  msk=0xFFFFC000
+   minor 13: word50 OR over bitstreams = 0x00001FFF  msk=0xFFFFC000
+   minor 14: word50 OR over bitstreams = 0x00001FFF  msk=0xFFFFC000
+   minor 15: word50 OR over bitstreams = 0x00001FFF  msk=0xFFFFC000
+   minor 16: word50 OR over bitstreams = 0x000017FF  msk=0xFFFFC000
+   minor 17: word50 OR over bitstreams = 0x00001FFF  msk=0xFFFFC000
+   minor 18: word50 OR over bitstreams = 0x00001FFF  msk=0xFFFFC000
+   minor 19: word50 OR over bitstreams = 0x00001F7F  msk=0xFFFFC000
+   minor 20: word50 OR over bitstreams = 0x000017FF  msk=0xFFFFC000
+   minor 21: word50 OR over bitstreams = 0x00001FFF  msk=0xFFFFC000
+   minor 22: word50 OR over bitstreams = 0x000017FF  msk=0xFFFFC000
+   minor 23: word50 OR over bitstreams = 0x00001FFF  msk=0xFFFFC000
+   minor 24: word50 OR over bitstreams = 0x00001FFF  msk=0xFFFFC000
+   minor 25: word50 OR over bitstreams = 0x00001FFF  msk=0xFFFFC000
+   minor 26: word50 OR over bitstreams = 0x000013FF  msk=0xFFFFC000
+   minor 27: word50 OR over bitstreams = 0x0000177F  msk=0xFFFFC000
+   minor 28: word50 OR over bitstreams = 0x000017FF  msk=0xFFFFC000
+   minor 29: word50 OR over bitstreams = 0x000017FF  msk=0xFFFFC000
+   minor 30: word50 OR over bitstreams = 0x000017FF  msk=0xFFFFC000
+   minor 31: word50 OR over bitstreams = 0x000017FF  msk=0xFFFFC000
+   minor 32: word50 OR over bitstreams = 0x000017FF  msk=0xFFFFC000
+   minor 33: word50 OR over bitstreams = 0x000017FF  msk=0xFFFFC000
+   minor 34: word50 OR over bitstreams = 0x000017FE  msk=0xFFFFC000
+   minor 35: word50 OR over bitstreams = 0x000017FF  msk=0xFFFFC000
+   HCLK_L segbits (frame_bit) known to prjxray: ['00_14', '00_15', '00_16', '00_17', '00_18', '00_20', '00_21', '00_22', '00_24', '00_25', '00_26', '00_28', '00_29', '00_30', '01_14', '01_15', '01_16', '01_17', '01_19', '01_20', '01_21', '01_22', '01_24', '01_25', '01_26', '01_28', '01_29', '01_30', '02_14', '02_15', '02_16', '02_17', '02_18', '02_19', '02_20', '02_21', '02_22', '02_23', '02_24', '02_25', '02_26', '02_27', '02_28', '02_29', '02_30', '02_31', '03_14', '03_15', '03_16', '03_17', '03_18', '03_19', '03_20', '03_21', '03_22', '03_23', '03_24', '03_25', '03_26', '03_27', '03_28', '03_29', '03_30', '03_31', '04_14', '04_15', '04_16', '04_17', '04_18', '04_19', '04_20', '04_21', '04_22', '04_23', '04_24', '04_25', '04_26', '04_27', '04_28', '04_29', '04_30', '04_31', '05_14', '05_15', '05_16', '05_17', '05_18', '05_19', '05_20', '05_21', '05_22', '05_23', '05_24', '05_25', '05_26', '05_27', '05_28', '05_29', '05_30', '05_31']
+
+# word 50, all block-0 frames: bit index -> frames where that bit is ever 1: {0: 1896, 1: 1901, 2: 1913, 3: 1902, 4: 1893, 5: 1897, 6: 1890, 7: 1895, 8: 1916, 9: 1885, 10: 1866, 11: 1562, 12: 1913, 14: 30, 18: 1, 19: 30, 20: 74, 21: 40, 22: 37, 23: 18, 24: 22, 25: 42, 26: 1, 27: 1, 28: 1, 30: 4}
+# word 50 mask bits by bit index: {0: 1686, 1: 1686, 2: 1686, 3: 1686, 4: 1686, 5: 1686, 6: 1686, 7: 1686, 8: 1686, 9: 1686, 10: 1686, 11: 1686, 12: 1686, 13: 1686, 14: 3432, 15: 3432, 16: 3432, 17: 3432, 18: 3432, 19: 3432, 20: 3432, 21: 3432, 22: 3432, 23: 3432, 24: 3432, 25: 3432, 26: 3432, 27: 3432, 28: 3432, 29: 3432, 30: 3432, 31: 3432}

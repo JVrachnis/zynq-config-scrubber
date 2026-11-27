@@ -1,0 +1,4 @@
+03b_prod_rerun  prod   campaign_v2.tcl 150 prod2
+03c_miscorr     prod   campaign_miscorr.tcl 3 miscorr
+05b_supervised  test   selfupset_sup.tcl 200
+09b_soak        test   soak.tcl 60

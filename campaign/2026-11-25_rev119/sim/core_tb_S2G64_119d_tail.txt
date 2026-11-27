@@ -1,0 +1,6 @@
+.runs/logs3/core_tb_S2_G64_geom1.log:core_tb.vhd:2662:7:@188038665ns:(report note): PASS: section 15 (a) icap_ready low for > 4 scan timeouts after reset: 0 fires, no unrecoverable; started: init, sweep, single-bit corrected
+.runs/logs3/core_tb_S2_G64_geom1.log:core_tb.vhd:787:19:@188519125ns:(report note): AUDIT COMMIT idx=8 before=1 after=0 new=0
+.runs/logs3/core_tb_S2_G64_geom1.log:core_tb.vhd:923:7:@188526565ns:(report note): PASS: section 15 (b) single-bit after the recovered stall corrected (t=188526565000000 fs)
+.runs/logs3/core_tb_S2_G64_geom1.log:core_tb.vhd:2676:7:@188526565ns:(report note): PASS: section 15 (b) icap_ready low after arming: watchdog fired (stall caught, not disarmed), recovered
+.runs/logs3/core_tb_S2_G64_geom1.log:core_tb.vhd:2680:5:@188526565ns:(report note): AUDIT: 340 write-backs; 0 made a frame worse (0 of them in 0 XFAIL check(s)); 0 changed nothing; XPASS: 0
+.runs/logs3/core_tb_S2_G64_geom1.log:core_tb.vhd:2694:7:@188526565ns:(report note): ==== CORE CLOSED-LOOP TB: ALL CHECKS PASSED ====

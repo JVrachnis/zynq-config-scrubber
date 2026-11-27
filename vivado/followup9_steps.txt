@@ -1,0 +1,5 @@
+26_sup_known_prod   prod   sup_known.tcl 20 0x401405 66 3
+26b_sup_known_s4    s4g64  sup_known.tcl 20 0x400D16 34 11
+23d_test_91_100     test   campaign_v3.tcl 100 t91d 91
+23e_test_91_100     test   campaign_v3.tcl 100 t91e 91
+23f_test_91_100     test   campaign_v3.tcl 100 t91f 91

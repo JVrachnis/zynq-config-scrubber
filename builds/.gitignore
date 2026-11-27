@@ -1,0 +1,8 @@
+# builds/ is tracked; only uncompressed maps and tool scratch are ignored
+*.ll
+*.ebd
+*.ebc
+.Xil/
+*.jou
+*_maps.log
+maps_tmp/

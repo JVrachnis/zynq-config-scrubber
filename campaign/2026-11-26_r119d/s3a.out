@@ -1,0 +1,26 @@
+S3A start 2026-11-26 09:53:42  09:53:42 up 19:59,  1 user,  load average: 27.35, 28.92, 19.44
+S3_01 rc=0 09:56:50  09:56:50 up 20:02,  1 user,  load average: 20.91, 28.49, 21.27
+vs bitstream under .msk: 0 differing bits in 0 frames
+EXPECT OK: diff is exactly the 0 expected word(s)
+rb_compare rc=0
+S3_02 rc=0 09:57:34
+S3_03 rc=0 10:02:56  10:02:56 up 20:08,  1 user,  load average: 28.31, 30.53, 24.42
+vs bitstream under .msk: 0 differing bits in 0 frames
+EXPECT OK: diff is exactly the 0 expected word(s)
+rb_compare rc=0
+S3_04 rc=0 10:03:54
+Terminated                 timeout ${TMO:-3000} $VIV/xsdb "$script" "$@" >> "$OUT/$name.log" 2>&1
+S3_05 rc=143 10:06:06  10:06:06 up 20:11,  1 user,  load average: 25.66, 29.42, 25.18
+Terminated                 timeout ${RB_PREP_TMO:-300} $VIV/xsdb ${RB_PREP:-rb_prep.tcl} "$bit" "$@" >> "$L" 2>&1
+Terminated                 timeout 300 $VIV/xsdb rb_post.tcl $post >> "$L" 2>&1
+        ~~~~^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/jvra/Unipi/fpgaMaster-int/campaign/2026-11-26_r119d/S3_06_rb_after_A0_r119d_test.bin'
+rb_compare rc=1
+S3_06 rc=1 10:06:17
+./fl.sh: line 27: unexpected EOF while looking for matching `"'
+S3_07 rc=2 10:30:08  10:30:08 up 20:35,  1 user,  load average: 13.37, 26.98, 29.84
+vs bitstream under .msk: 0 differing bits in 0 frames
+EXPECT OK: diff is exactly the 0 expected word(s)
+rb_compare rc=0
+S3_08 rc=0 10:30:40
+S3A done 2026-11-26 10:30:40  10:30:40 up 20:36,  1 user,  load average: 10.12, 24.67, 28.96

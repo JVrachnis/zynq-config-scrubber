@@ -1,0 +1,5 @@
+### variant=base_frz scen=81 S=2 G=64  (log: /tmp/claude-1000/rtl_audit/runs/base_frz/scen81_S2G64.log)
+AUDIT VIOLATION never-write-worse: frame idx 5 written with 1106 bits that were correct before
+AUDIT RESULT scen=81 S=2 [core clock gated 3 us inside the compare pass] t=553860000000 fs commits=2 good=1 WORSE=1 noop=0 frames_dirty=0 skip_seen='0' init='1'
+==== AUDIT SCENARIO DONE ====
+    commits: 2  violations: 1

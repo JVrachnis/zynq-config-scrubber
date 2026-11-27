@@ -1,0 +1,114 @@
+diff --git a/vivado/scrubber2025/scrubber2025.srcs/sources_1/bd/scrubber_injection/ip/scrubber_injection_ps7_0_axi_periph_imp_auto_pc_0/scrubber_injection_ps7_0_axi_periph_imp_auto_pc_0.xci b/vivado/scrubber2025/scrubber2025.srcs/sources_1/bd/scrubber_injection/ip/scrubber_injection_ps7_0_axi_periph_imp_auto_pc_0/scrubber_injection_ps7_0_axi_periph_imp_auto_pc_0.xci
+index 3213280..c93f7f3 100644
+--- a/vivado/scrubber2025/scrubber2025.srcs/sources_1/bd/scrubber_injection/ip/scrubber_injection_ps7_0_axi_periph_imp_auto_pc_0/scrubber_injection_ps7_0_axi_periph_imp_auto_pc_0.xci
++++ b/vivado/scrubber2025/scrubber2025.srcs/sources_1/bd/scrubber_injection/ip/scrubber_injection_ps7_0_axi_periph_imp_auto_pc_0/scrubber_injection_ps7_0_axi_periph_imp_auto_pc_0.xci
+@@ -289,7 +289,7 @@
+           "parameters": {
+             "POLARITY": [ { "value": "ACTIVE_LOW", "value_src": "constant", "value_permission": "bd", "resolve_type": "generated", "is_ips_inferred": true, "is_static_object": false } ],
+             "INSERT_VIP": [ { "value": "0", "resolve_type": "user", "format": "long", "usage": "simulation.rtl", "is_ips_inferred": true, "is_static_object": false } ],
+-            "TYPE": [ { "value": "INTERCONNECT", "value_permission": "bd", "resolve_type": "generated", "is_ips_inferred": true, "is_static_object": false } ]
++            "TYPE": [ { "value": "INTERCONNECT", "resolve_type": "generated", "is_ips_inferred": true, "is_static_object": false } ]
+           },
+           "port_maps": {
+             "RST": [ { "physical_name": "aresetn" } ]
+@@ -298,5 +298,5 @@
+       }
+     }
+   },
+-  "checksum": "44d5bd8a"
++  "checksum": "44220b8f"
+ }
+\ No newline at end of file
+diff --git a/vivado/scrubber2025/scrubber2025.srcs/sources_1/bd/scrubber_injection/ip/scrubber_injection_scrubber_wrapper_0_0/scrubber_injection_scrubber_wrapper_0_0.xci b/vivado/scrubber2025/scrubber2025.srcs/sources_1/bd/scrubber_injection/ip/scrubber_injection_scrubber_wrapper_0_0/scrubber_injection_scrubber_wrapper_0_0.xci
+index 6907ee8..8ce3c17 100644
+--- a/vivado/scrubber2025/scrubber2025.srcs/sources_1/bd/scrubber_injection/ip/scrubber_injection_scrubber_wrapper_0_0/scrubber_injection_scrubber_wrapper_0_0.xci
++++ b/vivado/scrubber2025/scrubber2025.srcs/sources_1/bd/scrubber_injection/ip/scrubber_injection_scrubber_wrapper_0_0/scrubber_injection_scrubber_wrapper_0_0.xci
+@@ -13,6 +13,14 @@
+         "TEST_MODE_G": [ { "value": "true", "resolve_type": "user", "format": "bool", "usage": "all" } ],
+         "GOLDEN_PARITY_G": [ { "value": "true", "resolve_type": "user", "format": "bool", "usage": "all" } ],
+         "HIT_STORM_LIMIT_G": [ { "value": "64", "resolve_type": "user", "format": "long", "usage": "all" } ],
++        "CANARY_PERIOD_G": [ { "value": "100000000", "resolve_type": "user", "format": "long", "usage": "all" } ],
++        "CANARY_TIMEOUT_G": [ { "value": "10000000", "resolve_type": "user", "format": "long", "usage": "all" } ],
++        "CANARY_MAX_MISS_G": [ { "value": "2", "resolve_type": "user", "format": "long", "usage": "all" } ],
++        "CANARY_DEAD_G": [ { "value": "800000000", "resolve_type": "user", "format": "long", "usage": "all" } ],
++        "CANARY_ENABLE_G": [ { "value": "false", "resolve_type": "user", "format": "bool", "usage": "all" } ],
++        "CANARY_FAR_G": [ { "value": "0", "resolve_type": "user", "format": "long", "usage": "all" } ],
++        "CANARY_WORD_G": [ { "value": "0", "resolve_type": "user", "format": "long", "usage": "all" } ],
++        "CANARY_BIT_G": [ { "value": "0", "resolve_type": "user", "format": "long", "usage": "all" } ],
+         "Component_Name": [ { "value": "scrubber_injection_scrubber_wrapper_0_0", "resolve_type": "user", "usage": "all" } ]
+       },
+       "model_parameters": {
+@@ -20,7 +28,15 @@
+         "C_S_AXI_ADDR_WIDTH": [ { "value": "5", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+         "TEST_MODE_G": [ { "value": "true", "resolve_type": "generated", "format": "bool", "usage": "all" } ],
+         "GOLDEN_PARITY_G": [ { "value": "true", "resolve_type": "generated", "format": "bool", "usage": "all" } ],
+-        "HIT_STORM_LIMIT_G": [ { "value": "64", "resolve_type": "generated", "format": "long", "usage": "all" } ]
++        "HIT_STORM_LIMIT_G": [ { "value": "64", "resolve_type": "generated", "format": "long", "usage": "all" } ],
++        "CANARY_PERIOD_G": [ { "value": "100000000", "resolve_type": "generated", "format": "long", "usage": "all" } ],
++        "CANARY_TIMEOUT_G": [ { "value": "10000000", "resolve_type": "generated", "format": "long", "usage": "all" } ],
++        "CANARY_MAX_MISS_G": [ { "value": "2", "resolve_type": "generated", "format": "long", "usage": "all" } ],
++        "CANARY_DEAD_G": [ { "value": "800000000", "resolve_type": "generated", "format": "long", "usage": "all" } ],
++        "CANARY_ENABLE_G": [ { "value": "false", "resolve_type": "generated", "format": "bool", "usage": "all" } ],
++        "CANARY_FAR_G": [ { "value": "0", "resolve_type": "generated", "format": "long", "usage": "all" } ],
++        "CANARY_WORD_G": [ { "value": "0", "resolve_type": "generated", "format": "long", "usage": "all" } ],
++        "CANARY_BIT_G": [ { "value": "0", "resolve_type": "generated", "format": "long", "usage": "all" } ]
+       },
+       "project_parameters": {
+         "ARCHITECTURE": [ { "value": "zynq", "resolve_type": "generated", "usage": "all" } ],
+@@ -79,26 +95,26 @@
+           "mode": "slave",
+           "memory_map_ref": "S_AXI",
+           "parameters": {
+-            "DATA_WIDTH": [ { "value": "32", "value_src": "auto", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+-            "PROTOCOL": [ { "value": "AXI4LITE", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "is_ips_inferred": true, "is_static_object": false } ],
++            "DATA_WIDTH": [ { "value": "32", "value_src": "auto", "value_permission": "bd", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
++            "PROTOCOL": [ { "value": "AXI4LITE", "value_src": "constant", "value_permission": "bd", "resolve_type": "generated", "is_ips_inferred": true, "is_static_object": false } ],
+             "FREQ_HZ": [ { "value": "100000000", "value_src": "user_prop", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+-            "ID_WIDTH": [ { "value": "0", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+-            "ADDR_WIDTH": [ { "value": "5", "value_src": "auto", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+-            "AWUSER_WIDTH": [ { "value": "0", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+-            "ARUSER_WIDTH": [ { "value": "0", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+-            "WUSER_WIDTH": [ { "value": "0", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+-            "RUSER_WIDTH": [ { "value": "0", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+-            "BUSER_WIDTH": [ { "value": "0", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+-            "READ_WRITE_MODE": [ { "value": "READ_WRITE", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "is_ips_inferred": true, "is_static_object": false } ],
+-            "HAS_BURST": [ { "value": "0", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+-            "HAS_LOCK": [ { "value": "0", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+-            "HAS_PROT": [ { "value": "1", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+-            "HAS_CACHE": [ { "value": "0", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+-            "HAS_QOS": [ { "value": "0", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+-            "HAS_REGION": [ { "value": "0", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+-            "HAS_WSTRB": [ { "value": "1", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+-            "HAS_BRESP": [ { "value": "1", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+-            "HAS_RRESP": [ { "value": "1", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
++            "ID_WIDTH": [ { "value": "0", "value_src": "constant", "value_permission": "bd", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
++            "ADDR_WIDTH": [ { "value": "5", "value_src": "auto", "value_permission": "bd", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
++            "AWUSER_WIDTH": [ { "value": "0", "value_src": "constant", "value_permission": "bd", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
++            "ARUSER_WIDTH": [ { "value": "0", "value_src": "constant", "value_permission": "bd", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
++            "WUSER_WIDTH": [ { "value": "0", "value_src": "constant", "value_permission": "bd", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
++            "RUSER_WIDTH": [ { "value": "0", "value_src": "constant", "value_permission": "bd", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
++            "BUSER_WIDTH": [ { "value": "0", "value_src": "constant", "value_permission": "bd", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
++            "READ_WRITE_MODE": [ { "value": "READ_WRITE", "value_src": "constant", "value_permission": "bd", "resolve_type": "generated", "is_ips_inferred": true, "is_static_object": false } ],
++            "HAS_BURST": [ { "value": "0", "value_src": "constant", "value_permission": "bd", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
++            "HAS_LOCK": [ { "value": "0", "value_src": "constant", "value_permission": "bd", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
++            "HAS_PROT": [ { "value": "1", "value_src": "constant", "value_permission": "bd", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
++            "HAS_CACHE": [ { "value": "0", "value_src": "constant", "value_permission": "bd", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
++            "HAS_QOS": [ { "value": "0", "value_src": "constant", "value_permission": "bd", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
++            "HAS_REGION": [ { "value": "0", "value_src": "constant", "value_permission": "bd", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
++            "HAS_WSTRB": [ { "value": "1", "value_src": "constant", "value_permission": "bd", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
++            "HAS_BRESP": [ { "value": "1", "value_src": "constant", "value_permission": "bd", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
++            "HAS_RRESP": [ { "value": "1", "value_src": "constant", "value_permission": "bd", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+             "SUPPORTS_NARROW_BURST": [ { "value": "0", "value_src": "auto", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+             "NUM_READ_OUTSTANDING": [ { "value": "1", "value_src": "auto", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+             "NUM_WRITE_OUTSTANDING": [ { "value": "1", "value_src": "auto", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+@@ -179,5 +195,5 @@
+       }
+     }
+   },
+-  "checksum": "8bc4da58"
++  "checksum": "d600d5fa"
+ }
+\ No newline at end of file
+diff --git a/vivado/scrubber2025/scrubber2025.srcs/utils_1/imports/synth_1/scrubber_wrapper.dcp b/vivado/scrubber2025/scrubber2025.srcs/utils_1/imports/synth_1/scrubber_wrapper.dcp
+index b8ecda3..b79baa2 100755
+Binary files a/vivado/scrubber2025/scrubber2025.srcs/utils_1/imports/synth_1/scrubber_wrapper.dcp and b/vivado/scrubber2025/scrubber2025.srcs/utils_1/imports/synth_1/scrubber_wrapper.dcp differ

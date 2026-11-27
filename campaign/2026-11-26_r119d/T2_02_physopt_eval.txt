@@ -1,0 +1,4 @@
+post-route phys_opt_design -directive AggressiveExplore on ../../builds/r119d_prod_a607a84+dirty/r119d_prod_routed.dcp: WNS before +0.055 ns, after +0.055 ns
+  after: slack +0.055 scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r_reg[2]/C -> scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/rc_abort_cnt_reg[0]/CE
+  after: slack +0.055 scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r_reg[2]/C -> scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/rc_abort_cnt_reg[1]/CE
+  after: slack +0.159 scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r_reg[2]/C -> scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/rc_abort_cnt_reg[2]/CE

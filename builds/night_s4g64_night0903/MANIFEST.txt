@@ -1,0 +1,13 @@
+name: night_s4g64
+revision: night0903   (repo /home/jvra/Unipi/fpgaMaster, branch feature/param-2d-hardening)
+archived: 2026-11-23 16:39:02   bitstream mtime: 2026-09-03 23:54:03
+tool: vivado v2025.2 (64-bit)
+bit_payload_sha256: b2f4c8c53d3bd8da67809de2ff3af373b8896f808f09cb2e779a9706bad03e1e
+maps: ok (payload identical to night_s4g64.bit)
+wns: 
+files:
+  21cb6453a8e0e6ad7da220a7ebac992ce0ebe9642c7f81970e9a2bcc3088cb52  night_s4g64.bit
+  2c312a3e6d179cca8d97f8fa4618e48bda9a31f8ccfd4ba634d5b999d570e968  night_s4g64.ebd.xz
+  6d8ad32e33b73ab4d9bf86c12b1d760c70111f47991b5a9b89d1647fc0c67a39  night_s4g64.ll.xz
+  7296fba038f21aea0d76797b6ab4940b4e4e8fdff00fbf940f32bf227fec6d37  night_s4g64.msk
+  c14d2384fad88494b709b0121354f1299a9e9fd6e19451660f06d5c014c042dd  night_s4g64_routed.dcp

@@ -1,0 +1,12 @@
+PB start 2026-11-25 17:29:11  17:29:11 up  3:34,  1 user,  load average: 13.52, 9.95, 8.41
+PB_02 rc=0 17:32:00 SCREEN done: 80 candidates, 3 stall(s), 0 blind
+SCR 5 0x40141E w85 b0 rej=0 STALL scan=0 wd+3 fire_ms_ub=2635/5273/8054 scan_back_ms_ub=-1 init=1 clean=1 unrec=1 sweeps=13 holds0=none live0=0x000d2600 holds_end=none live_end=0x00092603 wdpar=1 drop
+SCR 25 0x4014A3 w85 b5 rej=0 STALL scan=0 wd+3 fire_ms_ub=2646/5292/7961 scan_back_ms_ub=-1 init=1 clean=1 unrec=1 sweeps=1 holds0=none live0=0x0128a580 holds_end=none live_end=0x0128a783 wdpar=1 drop
+SCR 67 0x401422 w85 b23 rej=0 STALL scan=0 wd+3 fire_ms_ub=2654/5299/8044 scan_back_ms_ub=-1 init=1 clean=1 unrec=1 sweeps=9 holds0=none live0=0x00092400 holds_end=none live_end=0x00092403 wdpar=1 dro
+WD_UNRECOVERABLE bit: 0x40141E 85 0
+PB_03 rc=0 17:32:57  17:32:57 up  3:38,  1 user,  load average: 13.21, 11.56, 9.36
+vs bitstream under .msk: 0 differing bits in 0 frames
+EXPECT OK: diff is exactly the 0 expected word(s)
+rb_compare rc=0
+PB_04 rc=0
+PB done 2026-11-25 17:34:14  17:34:14 up  3:39,  1 user,  load average: 14.19, 12.08, 9.72

@@ -1,0 +1,113 @@
+alignment of ebd vs r119d_test.bit (shift in words: score): +101:99.25%  +0:84.95%  +202:81.58%  -101:75.81%
+coverage statement for campaign_vectors_r119d_test.tcl (seed 20261124)
+  frames scanned by the scrubber             : 3248
+  of which hold no cells (phantom, 100% masked): 1048 (32.3 %) - not upset sites
+  of which dynamic, refused by the guard     : 416 (12.8 %) - NOT covered (injector cannot plant there)
+  of which sampled by this list              : 1784 (54.9 % of scanned, 81.1 % of frames with cells)
+  unmasked bits in the sampled frames        : 5617132
+  injected vectors                           : 172 (3.06e-05 of those bits); distinct frames hit 161
+  column ends (last two minors)              : 30 vectors over 104 frames
+  word 50: ECC check bits 30, HCLK bits 10
+  not covered by any list: BRAM contents (block 1), flip-flop state, the 6 dynamic columns, multi-bit patterns
+  strata (half, class): frames, unmasked bits, vectors
+    half 0 BRAM-INT :    52 frames    166400 bits    4 vectors
+    half 0 CFG      :     6 frames     13312 bits    4 vectors
+    half 0 CFG-INT  :    78 frames    249600 bits    4 vectors
+    half 0 CLB      :   136 frames    435152 bits    7 vectors
+    half 0 DSP-INT  :    52 frames    166400 bits    4 vectors
+    half 0 EDGE     :    74 frames    211200 bits    4 vectors
+    half 0 INT      :   442 frames   1414400 bits   24 vectors
+    half 1 BRAM-INT :    52 frames    166400 bits    4 vectors
+    half 1 CFG      :     6 frames     13312 bits    4 vectors
+    half 1 CFG-INT  :    78 frames    249600 bits    4 vectors
+    half 1 CLB      :   136 frames    424048 bits    7 vectors
+    half 1 DSP-INT  :    52 frames    166400 bits    4 vectors
+    half 1 EDGE     :    74 frames    211200 bits    4 vectors
+    half 1 INT      :   442 frames   1414400 bits   24 vectors
+wrote /tmp/tmp.NK8OiviaT9/campaign_vectors_r119d_test.tcl: 204 rows, body sha256 7122ae810b0ffb4d
+alignment of ebd vs r119d_test.bit (shift in words: score): +101:99.25%  +0:84.95%  +202:81.58%  -101:75.81%
+coverage statement for campaign_vectors_r119d_testB.tcl (seed 20261125)
+  frames scanned by the scrubber             : 3248
+  of which hold no cells (phantom, 100% masked): 1048 (32.3 %) - not upset sites
+  of which dynamic, refused by the guard     : 416 (12.8 %) - NOT covered (injector cannot plant there)
+  of which sampled by this list              : 1784 (54.9 % of scanned, 81.1 % of frames with cells)
+  unmasked bits in the sampled frames        : 5617132
+  injected vectors                           : 172 (3.06e-05 of those bits); distinct frames hit 158
+  column ends (last two minors)              : 30 vectors over 104 frames
+  word 50: ECC check bits 30, HCLK bits 10
+  not covered by any list: BRAM contents (block 1), flip-flop state, the 6 dynamic columns, multi-bit patterns
+  strata (half, class): frames, unmasked bits, vectors
+    half 0 BRAM-INT :    52 frames    166400 bits    4 vectors
+    half 0 CFG      :     6 frames     13312 bits    4 vectors
+    half 0 CFG-INT  :    78 frames    249600 bits    4 vectors
+    half 0 CLB      :   136 frames    435152 bits    7 vectors
+    half 0 DSP-INT  :    52 frames    166400 bits    4 vectors
+    half 0 EDGE     :    74 frames    211200 bits    4 vectors
+    half 0 INT      :   442 frames   1414400 bits   24 vectors
+    half 1 BRAM-INT :    52 frames    166400 bits    4 vectors
+    half 1 CFG      :     6 frames     13312 bits    4 vectors
+    half 1 CFG-INT  :    78 frames    249600 bits    4 vectors
+    half 1 CLB      :   136 frames    424048 bits    7 vectors
+    half 1 DSP-INT  :    52 frames    166400 bits    4 vectors
+    half 1 EDGE     :    74 frames    211200 bits    4 vectors
+    half 1 INT      :   442 frames   1414400 bits   24 vectors
+wrote /tmp/tmp.NK8OiviaT9/campaign_vectors_r119d_testB.tcl: 204 rows, body sha256 de7f72083ce4a572
+alignment of ebd vs r119d_prod.bit (shift in words: score): +101:99.24%  +0:84.92%  +202:81.13%  -101:75.67%
+coverage statement for campaign_vectors_r119d_prod.tcl (seed 20261124)
+  frames scanned by the scrubber             : 3248
+  of which hold no cells (phantom, 100% masked): 1048 (32.3 %) - not upset sites
+  of which dynamic, refused by the guard     : 416 (12.8 %) - NOT covered (injector cannot plant there)
+  of which sampled by this list              : 1784 (54.9 % of scanned, 81.1 % of frames with cells)
+  unmasked bits in the sampled frames        : 5616156
+  injected vectors                           : 172 (3.06e-05 of those bits); distinct frames hit 161
+  column ends (last two minors)              : 30 vectors over 104 frames
+  word 50: ECC check bits 30, HCLK bits 10
+  not covered by any list: BRAM contents (block 1), flip-flop state, the 6 dynamic columns, multi-bit patterns
+  strata (half, class): frames, unmasked bits, vectors
+    half 0 BRAM-INT :    52 frames    166400 bits    4 vectors
+    half 0 CFG      :     6 frames     13312 bits    4 vectors
+    half 0 CFG-INT  :    78 frames    249600 bits    4 vectors
+    half 0 CLB      :   136 frames    435056 bits    7 vectors
+    half 0 DSP-INT  :    52 frames    166400 bits    4 vectors
+    half 0 EDGE     :    74 frames    211200 bits    4 vectors
+    half 0 INT      :   442 frames   1414400 bits   24 vectors
+    half 1 BRAM-INT :    52 frames    166400 bits    4 vectors
+    half 1 CFG      :     6 frames     13312 bits    4 vectors
+    half 1 CFG-INT  :    78 frames    249600 bits    4 vectors
+    half 1 CLB      :   136 frames    423520 bits    7 vectors
+    half 1 DSP-INT  :    52 frames    166400 bits    4 vectors
+    half 1 EDGE     :    74 frames    211200 bits    4 vectors
+    half 1 INT      :   442 frames   1414400 bits   24 vectors
+wrote /home/jvra/Unipi/fpgaMaster-int/campaign/2026-11-26_r119d_run/lists/campaign_vectors_r119d_prod.tcl: 204 rows, body sha256 668530874cf4b4cf
+target bitstream /home/jvra/Unipi/fpgaMaster-int/builds/r119d_test_458d49d+dirty/r119d_test.bit sha256 9cde14119d5f7de0
+.ebd /home/jvra/Unipi/fpgaMaster-int/builds/r119d_test_458d49d+dirty/r119d_test.ebd.xz: 403899 words (3999.0 frames)  .msk /home/jvra/Unipi/fpgaMaster-int/builds/r119d_test_458d49d+dirty/r119d_test.msk
+alignment of r119d_test.ebd.xz vs r119d_test.bit (shift in words: score): +101:99.25%  +0:84.95%  +202:81.58%  -101:75.81%
+.ll: 4189 block-0 anchors checked against the FAR sequence, 0 off; scrubber flip-flop columns (half,col): 21
+essential, unmasked, injectable bits: 836456  (controls available: 26112)
+   class BRAM-CFG : population     5139  sampled   120
+   class BRAM-INT : population    60632  sampled   217
+   class CFG      : population      161  sampled   120
+   class CFG-INT  : population    16720  sampled   120
+   class CLB      : population   280465  sampled  1006
+   class DSP-INT  : population    15327  sampled   120
+   class EDGE     : population    22816  sampled   120
+   class HCLK     : population      430  sampled   120
+   class INT      : population   434766  sampled  1559
+wrote /home/jvra/Unipi/fpgaMaster-int/campaign/2026-11-26_r119d_run/lists/selfupset_targets_r119d_test.out: 4669 lines, sha256 c57b9f38a48fb607
+alignment of ebd vs r119d_test.bit (shift in words: score): +101:99.25%  +0:84.95%  +202:81.58%  -101:75.81%
+wrote /home/jvra/Unipi/fpgaMaster-int/campaign/2026-11-26_r119d_run/lists/replay_events_S2_pne_r119d_test.tcl: 655 events
+alignment of r119d_test.ebd.xz vs r119d_test.bit (shift in words: score): +101:99.25%  +0:84.95%  +202:81.58%  -101:75.81%
+/home/jvra/Unipi/fpgaMaster-int/campaign/2026-11-26_r119d_run/lists/capacity_events_r119d_test.tcl: 12 events: capA8_p1 capA16_p1 capB_p1 capC2_p1 capC4_p1 capD_p1 capF_p1 capEprime_p1 capH_p1 capE_p0 capG_p0 cern0shape_p1
+total 268
+drwxr-xr-x. 1 jvra jvra    568 Nov 26 09:56 .
+drwxr-xr-x. 1 jvra jvra     62 Nov 26 09:56 ..
+-rw-r--r--. 1 jvra jvra  12511 Nov 26 09:56 campaign_vectors_r119d_prod.tcl
+-rw-r--r--. 1 jvra jvra  12524 Nov 26 09:56 campaign_vectors_r119d_testB.tcl
+-rw-r--r--. 1 jvra jvra  12497 Nov 26 09:56 campaign_vectors_r119d_test.tcl
+-rw-r--r--. 1 jvra jvra   1786 Nov 26 09:56 capacity_events_r119d_test.tcl
+-rw-r--r--. 1 jvra jvra    240 Nov 26 09:56 replay_audit_r119d_test.txt
+-rw-r--r--. 1 jvra jvra  73416 Nov 26 09:56 replay_events_S2_pne_r119d_test.tcl
+-rw-r--r--. 1 jvra jvra 114615 Nov 26 09:56 selfupset_targets_r119d_test.out
+-rw-r--r--. 1 jvra jvra    877 Nov 26 09:56 SHA256SUMS
+-rw-r--r--. 1 jvra jvra    254 Nov 26 09:56 wd_candidates_r119d_test.err
+-rw-r--r--. 1 jvra jvra  18923 Nov 26 09:56 wd_candidates_r119d_test.txt

@@ -1,0 +1,17 @@
+name: r117b_prod
+revision: a9dd3f5+dirty   (repo /home/jvra/Unipi/fpgaMaster-int, branch integ/rev1.17)
+archived: 2026-11-24 12:28:52   bitstream mtime: 2026-11-24 12:28:02
+tool: vivado v2025.2 (64-bit)
+bit_payload_sha256: a0cb97771b92f85b9fcc440b19c1bcb82aac8dfa503da094da4b237276c912cc
+maps: ok (payload identical to r117b_prod.bit)
+wns: 0.451
+files:
+  f148b25859f8c04aadcbaccb8d5d4594d3ff521ef6a295a6aa225aae4e92816e  r117b_prod.bit
+  32ab3070c766b8531fb0796c12b32b67d73a162d8739ccfd881362ae2ef7edcb  r117b_prod.ebd.xz
+  a00b9edca1a42eff8ec47a73e2a7dd608798d0e67efa291eff07342aaa275f14  r117b_prod.ll.xz
+  a30f2834b0009a1a7784b14a84fa44e9fae8f8371c2d7ab4fcccb877288fa2b8  r117b_prod_maps.log
+  9d75ae9e6092dd1f9fe6d320fcc6c98b40a752e586ea142ba758bdb9807cf5d5  r117b_prod.msk
+  413337f3d61d8b5f333b9c2f21c14b930d455f286aa9ea02f17fa33ca71c52cc  r117b_prod_routed.dcp
+  4211bd21fb344b1bcbcbc3d99672cee89db6431d996e988f229b7d6443282352  rtl.diff
+  b6bdc515034fb903500203ba4c6b72e9f2f556de65b79fbb300431715df02711  timing_summary.rpt
+  1844b4c1df171a9229c7a6b5f16478bc541a2fdce49e1237bcedca26332bcecc  utilization.rpt

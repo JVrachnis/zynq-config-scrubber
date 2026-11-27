@@ -1,0 +1,22 @@
+trials 130; VOID 4
+arm essential n= 94 ALIVE_HEALED=80  ALIVE_UNHEALED=6  BLIND=4  DEAD=1  VOID=3 | pin alarms in the 80 non-fatal trials: 0/80 = 0.0 % (CP 95 %: 0.0..4.5 %)
+arm sham      n= 18 SHAM_OK=18 | pin alarms in the 18 non-fatal trials: 0/18 = 0.0 % (CP 95 %: 0.0..18.5 %)
+arm ctrl      n= 18 CTRL_FP=1  CTRL_OK=16  VOID=1 | pin alarms in the 16 non-fatal trials: 0/16 = 0.0 % (CP 95 %: 0.0..20.6 %)
+essential: fatal 11/91 = 12.1 % (CP 95 %: 6.2..20.6 %)
+PINS-ONLY COVERAGE of the fatals: 5/11 = 45.5 % (CP 95 %: 16.7..76.6 %); by HEARTBEAT 4/11 = 36.4 % (CP 95 %: 10.9..69.2 %); by SELF_FAULT 3/11 = 27.3 % (CP 95 %: 6.0..61.0 %)
+   edge latch empty at >= 1 check: 4/11 fatals (the same set as HEARTBEAT: True)
+   pin alarm before or at the host alarm: 4/11
+| trial | bit | host verdict, alarm ms ub | pin alarm (first), ms ub | HB ms ub | SF ms ub | HB back | edge0/checks | TTC | end state |
+|---|---|---|---|---|---|---|---|---|---|
+| 15 | 0x401423 w37 b13 | ALIVE_UNHEALED 6000 | **none** | -1 | -1 | -1 | 0/35 | 850 | capf=0x1A038000 live=0x0128A780 skip_active=0 wd_fires=0 holds=- |
+| 18 | 0x400911 w3 b25 | ALIVE_UNHEALED 6000 | **none** | -1 | -1 | -1 | 0/36 | 853 | capf=0x1A000000 live=0x0128A780 skip_active=0 wd_fires=0 holds=- |
+| 36 | 0x401215 w98 b13 | ALIVE_UNHEALED 6000 | **none** | -1 | -1 | -1 | 0/34 | 859 | capf=0x1A018000 live=0x0128A780 skip_active=0 wd_fires=0 holds=- |
+| 38 | 0x401297 w15 b27 | ALIVE_UNHEALED 6000 | **none** | -1 | -1 | -1 | 0/26 | 852 | capf=0x1A008000 live=0x0128A780 skip_active=0 wd_fires=0 holds=- |
+| 50 | 0x40189A w53 b29 | ALIVE_UNHEALED 6000 | **none** | -1 | -1 | -1 | 0/28 | 851 | capf=0x1A050000 live=0x0128A780 skip_active=0 wd_fires=0 holds=- |
+| 53 | 0x401902 w50 b23 | ALIVE_UNHEALED 6000 | **none** | -1 | -1 | -1 | 0/17 | 835 | capf=0x1A048000 live=0x0128A780 skip_active=0 wd_fires=0 holds=- |
+| 58 | 0x401104 w8 b25 | BLIND 7108 | HB 216 | 216 | 7913 | -1 | 21/22 | 5 | capf=0x12110006 live=0x0128A780 skip_active=0 wd_fires=0 holds=none |
+| 67 | 0x401293 w58 b5 | BLIND 2265 | HB 221 | 221 | -1 | -1 | 23/24 | 5 | capf=0x1A260006 live=0x01288380 skip_active=0 wd_fires=0 holds=none |
+| 71 | 0x401801 w50 b19 | DEAD 749 | HB 206 | 206 | 8025 | -1 | 60/61 | 5 | capf=0x09048000 live=0xFFFFE000 skip_active=0 wd_fires=0 holds=inj_req+inj_grant |
+| 75 | 0x401490 w47 b4 | BLIND 2206 | SF 2267 | -1 | 2267 | -1 | 0/62 | 768 | capf=0x1A018606 live=0x0128A788 skip_active=1 wd_fires=0 holds=none |
+| 130 | 0x401888 w57 b27 | BLIND 3546 | HB 216 | 216 | -1 | -1 | 24/25 | 5 | capf=0x12078006 live=0x01288380 skip_active=0 wd_fires=0 holds=none |
+non-fatal trials: edge latch empty in 0/114; TTC count per trial min 844 max 888; pin checks per trial min 27 max 37

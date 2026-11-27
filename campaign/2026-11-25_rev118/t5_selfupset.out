@@ -1,0 +1,15 @@
+T5 start 2026-11-25 16:30:29  16:30:29 up  2:35,  1 user,  load average: 33.59, 23.00, 20.59
+T5_sup_b001 rc=0 (BLOCK start=0 end=9 stop=BLIND) 16:32:44 load 42.21
+T5_sup_b002 rc=0 (BLOCK start=9 end=54 stop=BLIND) 16:42:32 load 3.57
+T5_sup_b003 rc=0 (BLOCK start=54 end=92 stop=BLIND) 16:50:48 load 19.66
+T5_sup_b004 rc=0 (BLOCK start=92 end=98 stop=BLIND) 16:52:20 load 17.31
+T5_sup_b005 rc=0 (BLOCK start=98 end=107 stop=DEAD) 16:54:30 load 6.02
+T5_sup_b006 rc=0 (BLOCK start=107 end=111 stop=BLIND) 16:55:28 load 6.94
+T5_sup_b007 rc=0 (BLOCK start=111 end=114 stop=BLIND) 16:56:15 load 7.43
+T5_sup_b008 rc=0 (BLOCK start=114 end=121 stop=BLIND) 16:57:52 load 9.84
+T5_sup_b009 rc=0 (BLOCK start=121 end=125 stop=none) 16:58:50 load 10.81
+T5 trials done 2026-11-25 16:58:50  16:58:50 up  3:04,  1 user,  load average: 10.81, 9.18, 11.27: 125 of 125
+vs bitstream under .msk: 0 differing bits in 0 frames
+EXPECT OK: diff is exactly the 0 expected word(s)
+rb_compare rc=0
+T5_rb rc=0

@@ -1,0 +1,24 @@
+
+=== test (05_supervised.log+05b_supervised.log), 400 trials, bitstream night_test.bit
+   all                                          n=400 DEAD=12 BLIND= 4 fatal=  4.0%
+   INT frame, bit of a USED routing mux         n= 98 DEAD= 4 BLIND= 0 fatal=  4.1%
+   INT frame, bit of an UNUSED routing mux      n=140 DEAD= 4 BLIND= 0 fatal=  2.9%
+   INT frame, bit not in the pip database       n=  6 DEAD= 0 BLIND= 0 fatal=  0.0%
+   CLB frame (minor >= 26; use not decoded)     n=156 DEAD= 4 BLIND= 4 fatal=  5.1%
+   base rate, bottom columns 19-27/35-41: 28552/111800 INT muxes used = 25.5%; 26.0% of INT select bits
+
+=== prod (05c_supervised_prod.log), 200 trials, bitstream night_prod.bit
+   all                                          n=200 DEAD=15 BLIND= 9 fatal= 12.0%
+   INT frame, bit of a USED routing mux         n= 88 DEAD=11 BLIND= 5 fatal= 18.2%
+   INT frame, bit of an UNUSED routing mux      n= 21 DEAD= 0 BLIND= 0 fatal=  0.0%
+   INT frame, bit not in the pip database       n=  1 DEAD= 0 BLIND= 0 fatal=  0.0%
+   CLB frame (minor >= 26; use not decoded)     n= 90 DEAD= 4 BLIND= 4 fatal=  8.9%
+   base rate, bottom columns 19-27/35-41: 32421/111800 INT muxes used = 29.0%; 29.5% of INT select bits
+
+=== s4g64 (05d_supervised_s4.log), 200 trials, bitstream night_s4g64.bit
+   all                                          n=200 DEAD= 9 BLIND= 5 fatal=  7.0%
+   INT frame, bit of a USED routing mux         n= 88 DEAD= 4 BLIND= 5 fatal= 10.2%
+   INT frame, bit of an UNUSED routing mux      n= 34 DEAD= 0 BLIND= 0 fatal=  0.0%
+   INT frame, bit not in the pip database       n=  2 DEAD= 0 BLIND= 0 fatal=  0.0%
+   CLB frame (minor >= 26; use not decoded)     n= 76 DEAD= 5 BLIND= 0 fatal=  6.6%
+   base rate, bottom columns 19-27/35-41: 33218/111800 INT muxes used = 29.7%; 30.1% of INT select bits

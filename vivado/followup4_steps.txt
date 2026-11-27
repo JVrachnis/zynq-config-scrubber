@@ -1,0 +1,6 @@
+18a_s4_1508    s4g64  campaign_v2s.tcl 141 s41508a 141
+18b_s4_1508    s4g64  campaign_v2s.tcl 141 s41508b 141
+19_prod_v3     prod   campaign_v3.tcl 150 prodv3
+20_s4_v3       s4g64  campaign_v3.tcl 150 s4v3
+19b_prod_v3    prod   campaign_v3.tcl 150 prodv3b
+20b_s4_v3      s4g64  campaign_v3.tcl 150 s4v3b

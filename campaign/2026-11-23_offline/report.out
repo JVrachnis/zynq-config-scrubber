@@ -1,0 +1,74 @@
+
+== [prod] 0x401405 w66 b3
+   INT_L_X16Y32 bit 05_35 = 0 -> 1; muxes: ['WW4BEG2']
+    mux WW4BEG2: selected before = ['LOGIC_OUTS_L20']; sources whose select bits are all set after the flip = ['LOGIC_OUTS_L20', 'NN6END2']
+      net on mux output: INT_L_X16Y32/WW4BEG2: driver ['SLICE_X22Y32/AMUX']; 5 sink pins, 9 INT pips
+         sinks below this wire (3): ['SLICE_X15Y32/C4', 'SLICE_X15Y32/CX', 'SLICE_X15Y33/B3']
+      added source NN6END2: INT_L_X16Y32/NN6END2: driver ['SLICE_X24Y21/AMUX']; 65 sink pins, 115 INT pips
+         sinks below this wire (2): ['RAMB18_X1Y12/DIBDI13', 'RAMB36_X1Y6/DIBDI26']
+
+== [prod] 0x40150E w41 b5
+   INT_L_X18Y20 bit 14_37 = 1 -> 0; muxes: ['EL1BEG1']
+    mux EL1BEG1: selected before = ['LOGIC_OUTS_L2']; sources whose select bits are all set after the flip = []
+      net on mux output: INT_L_X18Y20/EL1BEG1: driver ['RAMB18_X1Y8/DO10', 'RAMB36_X1Y4/DOADO20']; 3 sink pins, 6 INT pips
+         sinks below this wire (3): ['SLICE_X29Y19/A5', 'SLICE_X29Y19/CE', 'SLICE_X28Y20/B3']
+
+== [prod] 0x40150F w41 b5
+   INT_L_X18Y20 bit 15_37 = 0 -> 1; muxes: ['EL1BEG1']
+    mux EL1BEG1: selected before = ['LOGIC_OUTS_L2']; sources whose select bits are all set after the flip = ['LOGIC_OUTS_L2', 'SE2END2']
+      net on mux output: INT_L_X18Y20/EL1BEG1: driver ['RAMB18_X1Y8/DO10', 'RAMB36_X1Y4/DOADO20']; 3 sink pins, 6 INT pips
+         sinks below this wire (3): ['SLICE_X29Y19/A5', 'SLICE_X29Y19/CE', 'SLICE_X28Y20/B3']
+      added source SE2END2: INT_L_X18Y20/SE2END2: driver ['SLICE_X24Y22/BQ']; 65 sink pins, 119 INT pips
+         sinks below this wire (49): ['RAMB18_X1Y0/DIADI14', 'RAMB18_X1Y1/DIADI14', 'RAMB36_X1Y0/DIADI28', 'RAMB36_X1Y0/DIADI29', 'RAMB18_X1Y4/DIADI14', 'RAMB18_X1Y5/DIADI14', 'RAMB36_X1Y2/DIADI28', 'RAMB36_X1Y2/DIADI29', 'RAMB18_X1Y6/DIADI14', 'RAMB18_X1Y7/DIADI14', 'RAMB36_X1Y3/DIADI28', 'RAMB36_X1Y3/DIADI29', 'RAMB18_X1Y8/DIADI14', 'RAMB36_X1Y4/DIADI28', 'RAMB18_X1Y10/DIADI14', 'RAMB18_X1Y11/DIADI14', 'RAMB36_X1Y5/DIADI28', 'RAMB36_X1Y5/DIADI29', 'RAMB18_X1Y12/DIADI14', 'RAMB18_X1Y13/DIADI14', 'RAMB36_X1Y6/DIADI28', 'RAMB36_X1Y6/DIADI29', 'RAMB18_X1Y2/DIADI14', 'RAMB18_X1Y3/DIADI14'] ...
+
+== [prod] 0x40158E w41 b5
+   INT_R_X19Y20 bit 14_37 = 0 -> 1; muxes: ['EL1BEG1']
+    mux EL1BEG1: selected before = ['LOGIC_OUTS14']; sources whose select bits are all set after the flip = ['LOGIC_OUTS10', 'LOGIC_OUTS14']
+      net on mux output: INT_R_X19Y20/EL1BEG1: driver ['SLICE_X26Y20/C']; 1 sink pins, 4 INT pips
+         sinks below this wire (1): ['SLICE_X31Y19/B1']
+      added source LOGIC_OUTS10: INT_R_X19Y20/LOGIC_OUTS10: driver ['SLICE_X27Y20/C']; 0 sink pins, 0 INT pips
+         sinks below this wire (0): []
+
+== [prod] 0x40150E w65 b3
+   INT_L_X18Y32 bit 14_03 = 0 -> 1; muxes: ['WR1BEG1']
+    mux WR1BEG1: selected before = ['NE6END0']; sources whose select bits are all set after the flip = ['LOGIC_OUTS_L4', 'NE6END0']
+      net on mux output: INT_L_X18Y32/WR1BEG1: driver ['SLICE_X23Y28/CMUX']; 1 sink pins, 4 INT pips
+         sinks below this wire (1): ['SLICE_X24Y31/B4']
+      added source LOGIC_OUTS_L4: INT_L_X18Y32/LOGIC_OUTS_L4: driver ['RAMB18_X1Y12/DO23', 'RAMB36_X1Y6/DOBDO14']; 2 sink pins, 4 INT pips
+         sinks below this wire (2): ['SLICE_X28Y31/D1', 'SLICE_X29Y31/C1']
+
+== [prod] 0x40150E w20 b3
+   INT_L_X18Y10 bit 14_03 = 1 -> 0; muxes: ['WR1BEG1']
+    mux WR1BEG1: selected before = ['LOGIC_OUTS_L8']; sources whose select bits are all set after the flip = []
+      net on mux output: INT_L_X18Y10/WR1BEG1: driver ['RAMB18_X1Y4/DO0', 'RAMB36_X1Y2/DOADO0']; 2 sink pins, 6 INT pips
+         sinks below this wire (2): ['SLICE_X27Y11/D1', 'SLICE_X27Y12/A5']
+
+== [test] 0x40150E w44 b11
+   INT_L_X18Y22 bit 14_11 = 1 -> 0; muxes: ['ER1BEG1']
+    mux ER1BEG1: selected before = ['LOGIC_OUTS_L8']; sources whose select bits are all set after the flip = []
+      net on mux output: INT_L_X18Y22/ER1BEG1: driver ['RAMB18_X1Y8/DO7', 'RAMB36_X1Y4/DOADO14']; 2 sink pins, 3 INT pips
+         sinks below this wire (2): ['SLICE_X27Y22/C6', 'SLICE_X27Y22/D6']
+
+== [s4g64] 0x400D16 w34 b11
+   INT_L_X8Y17 bit 22_11 = 0 -> 1; muxes: ['IMUX_L17']
+    mux IMUX_L17: selected before = ['LOGIC_OUTS_L4']; sources whose select bits are all set after the flip = ['LOGIC_OUTS_L4', 'LOGIC_OUTS_L8', 'LOGIC_OUTS_L18', 'GFAN0']
+      net on mux output: INT_L_X8Y17/IMUX_L17: driver ['SLICE_X10Y17/AQ']; 4 sink pins, 7 INT pips
+         net (Vivado): ['scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/algorithm/icap_if/frame_buffer/dpram_data_count_reg[1]']
+         sinks below this wire (1): ['SLICE_X10Y17/B3']
+      added source LOGIC_OUTS_L8: INT_L_X8Y17/LOGIC_OUTS_L8: driver ['SLICE_X11Y17/A']; 0 sink pins, 0 INT pips
+         net (Vivado): []
+         sinks below this wire (0): []
+      added source LOGIC_OUTS_L18: INT_L_X8Y17/LOGIC_OUTS_L18: driver ['SLICE_X11Y17/CMUX']; 0 sink pins, 0 INT pips
+         net (Vivado): []
+         sinks below this wire (0): []
+      added source GFAN0: wire INT_L_X8Y17/GFAN0 is NOT part of any routed net in s4g64 (idle wire)
+
+== [s4g64] 0x001508 w24 b13
+   INT_L_X18Y62 bit 08_13 = 0 -> 1; muxes: ['WL1BEG_N3']
+    mux WL1BEG_N3: selected before = ['LOGIC_OUTS_L0']; sources whose select bits are all set after the flip = ['LOGIC_OUTS_L0', 'LOGIC_OUTS_L22']
+      net on mux output: INT_L_X18Y62/WL1BEG_N3: driver ['RAMB18_X1Y24/DO15', 'RAMB36_X1Y12/DOADO30']; 2 sink pins, 4 INT pips
+         net (Vivado): ['scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/golden_par_mem/subgroup_mems_g[1].top_mems_g[0].row_mems_g[4].col_mems/sub_top_mem_rd_data[1][0][4]_20[15]']
+         sinks below this wire (2): ['SLICE_X23Y61/D4', 'SLICE_X24Y61/D5']
+      added source LOGIC_OUTS_L22: INT_L_X18Y62/LOGIC_OUTS_L22: driver ['RAMB18_X1Y24/DO31', 'RAMB36_X1Y12/DOBDO30']; 2 sink pins, 4 INT pips
+         net (Vivado): ['scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/golden_par_mem/subgroup_mems_g[1].top_mems_g[0].row_mems_g[4].col_mems/sub_top_mem_rd_data[1][0][4]_20[31]']
+         sinks below this wire (2): ['SLICE_X27Y61/D6', 'SLICE_X27Y62/B2']

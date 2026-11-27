@@ -1,0 +1,9 @@
+# one-off: scenario 8 on a scratch copy with frame_buffer_data_count added to the IFDBG state report (not part of run_all.sh)
+452340ns IFDBG state -> fetch_frame_s fbuf_count=0
+454650ns IFDBG state -> merge_s fbuf_count=101
+458730ns IFDBG state -> correct_with_parity_s fbuf_count=101
+519200ns IFDBG state -> idle_s fbuf_count=63
+595890ns IFDBG state -> fetch_frame_s fbuf_count=63
+598200ns IFDBG state -> merge_s fbuf_count=164
+602280ns IFDBG state -> correct_with_parity_s fbuf_count=164
+603390ns IFDBG state -> idle_s fbuf_count=62

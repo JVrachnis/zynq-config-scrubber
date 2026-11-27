@@ -1,0 +1,11 @@
+PD start 2026-11-25 17:44:58  17:44:58 up  3:50,  1 user,  load average: 16.22, 13.41, 11.25
+PD_sup_b001 rc=0 (BLOCK start=0 end=3 stop=DEAD) 17:46:16 load 12.31
+PD_rb_b001 after DEAD: rc=0 vs bitstream under .msk: 0 differing bits in 0 frames
+PD_sup_b002 rc=0 (BLOCK start=3 end=19 stop=PINALARM_SF) 17:57:43 load 51.95
+PD_rb_b002 after PINALARM_SF: rc=1 
+PD_sup_b003 rc=0 (BLOCK start=19 end=36 stop=BLIND) 18:12:31 load 18.46
+PD_rb_b003 after BLIND: rc=0 vs bitstream under .msk: 0 differing bits in 0 frames
+PD_sup_b004 rc=0 (BLOCK start=36 end=89 stop=BLIND) 18:34:59 load 12.93
+PD_rb_b004 after BLIND: rc=0 vs bitstream under .msk: 0 differing bits in 0 frames
+PD budget reached at trial 89 of 140
+PD trials done 2026-11-25 18:37:17  18:37:17 up  4:42,  1 user,  load average: 16.12, 22.49, 37.22: 89 of 140

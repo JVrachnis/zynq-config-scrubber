@@ -1,0 +1,6 @@
+### variant=base scen=4 S=2 G=64  (log: /tmp/claude-1000/rtl_audit/runs/base/scen4_S2G64.log)
+AUDIT RESULT scen=4 S=2 [golden upset + pending frame upset, 1 ms] t=1374275000000 fs commits=10 good=0 WORSE=0 noop=10 frames_dirty=1 skip_seen='0' init='1'
+AUDIT RESULT scen=4 S=2 [golden upset + pending frame upset, 5 ms] t=5374275000000 fs commits=58 good=0 WORSE=0 noop=58 frames_dirty=1 skip_seen='0' init='1'
+AUDIT RATE scen=4 write-backs in the last 1 ms: 11
+==== AUDIT SCENARIO DONE ====
+    commits: 69  violations: 0

@@ -1,0 +1,36 @@
+--- a/fault_injection/fault_Injection_axi_interface.vhd
++++ b/fault_injection/fault_Injection_axi_interface.vhd
+@@ -175,18 +175,17 @@
+
+      component fault_Injection
+          generic(
+-            total_groups: integer:=228;
+-            mem_addr_width : integer := 7;
+-            mem_data_width : integer := 32;
+-            group_size : integer := 64;
+-            group_width : integer :=7;
+-            word_width : integer := 32;
+-            frame_size : integer := 101;
+-            frame_width : integer := 7
++            frame_width : integer := 7;
++            words_per_frame: integer:=101;
++            bits_per_word: integer:=32;
++            max_frames_per_group: integer:=64;
++            subgroups_per_group: integer:=2;
++            frame_addr_width: integer:=26
+          );
+        Port (CLK         : in  std_logic;
+         Start       : in  std_logic;
+         desync       : in  std_logic;
++        request      : in  std_logic;
+         Busy        : out std_logic;
+         synced      : out std_logic;
+         Far_address_i : in  std_logic_vector(25 downto 0);
+@@ -616,6 +615,7 @@
+           Port map(CLK =>S_AXI_ACLK,
+                   Start=>Start,
+                   desync=>desync,
++                  request=>'0',
+                   Busy=>Busy,
+                   synced=>synced,
+                   Far_address_i=>Far_address,

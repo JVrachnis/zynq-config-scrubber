@@ -1,0 +1,10 @@
+01_guard        test   guardtest.tcl
+02_campaign_v2  test   campaign_v2.tcl 150 test
+03_campaign_v2  prod   campaign_v2.tcl 150 prod
+04_w091b        test   w091b.tcl
+05_supervised   test   selfupset_sup.tcl 200
+06_replay_S2    test   replay.tcl 2 655 301
+07_replay_S4    s4g64  replay.tcl 4 300
+08_campaign_S4  s4g64  campaign_v2.tcl 60 s4g64
+09_soak         test   soak.tcl 120
+10_ila13        -      ILA

@@ -1,0 +1,16 @@
+1. .ll anchors: 843 frames; (ll frame base) - (far_sequence index * 3232) = {0: 843}
+   using ebd word index = ll_offset//32 + 101  (selfupset_ebd.py uses + 0)
+   ebd words 403899 = 3999.00 frames; bitstream order index covers 5152 frames (+pads)
+2. block-0 bits (word 50 excluded): set&essential=348093  set&NOT-essential=5288  essential&clear=742247
+   -> 98.5% of the bitstream's 1-bits are marked essential under this alignment
+3. select bits of USED INT muxes: set bits 193298: essential 193298 (100.0%); UNSET bits 521349: essential 521349 (100.0%)
+   examples of unset, non-essential select bits of used muxes: []
+4. s4g64 0x400D16 w34 b11: bit=0 essential=True
+4. s4g64 0x001508 w24 b13: bit=0 essential=True
+4. s4g64 0x401405 w66 b3: bit=0 essential=False
+4. s4g64 0x40150E w41 b5: bit=0 essential=True
+4. s4g64 0x40150F w41 b5: bit=1 essential=True
+4. s4g64 0x40158E w41 b5: bit=0 essential=True
+4. s4g64 0x40150E w44 b11: bit=1 essential=True
+4. s4g64 0x40150E w65 b3: bit=0 essential=False
+4. s4g64 0x40150E w20 b3: bit=0 essential=False

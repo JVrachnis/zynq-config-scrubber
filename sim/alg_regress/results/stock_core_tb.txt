@@ -1,0 +1,20 @@
+S=2 G=64 base c60f688 (D1 unfixed): core_tb.vhd:698:5:@4896515ns:(report note): ==== CORE CLOSED-LOOP TB: ALL CHECKS PASSED ====
+--- fixed RTL + D1 one-line fix (scratch copy):
+S          G          RESULT
+-          -          ------
+2          64         PASS
+4          64         PASS
+4          128        PASS
+
+matrix green (restored to committed S=2 G=64)
+exit=0
+--- fixed RTL, D1 unfixed:
+S          G          RESULT
+-          -          ------
+2          64         FAIL   (see core_tb_S2_G64.log)
+           core_tb.vhd:490:9:@4714355ns:(assertion failure): TIMEOUT waiting for correction: cross-column frame (idx 36, far 0x80) adjacent double-bit
+           ./core_tb:error: assertion failed
+           ./core_tb:error: simulation failed
+
+matrix FAILED (restored to committed S=2 G=64)
+exit=1

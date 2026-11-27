@@ -1,0 +1,3 @@
+Vivado INT pips: 84951; decoded from bitstream: 76099; common: 76098 (89.58% of Vivado's)
+Vivado pips not decoded (by source wire class): [('BYP_ALT', 3463), ('FAN_ALT', 2452), ('VCC_WIRE', 2050), ('GCLK_L_B', 887)]
+decoded but not in Vivado's routed nets (by dst class): []

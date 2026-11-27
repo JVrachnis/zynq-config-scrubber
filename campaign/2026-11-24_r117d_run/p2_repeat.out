@@ -1,0 +1,16 @@
+P2 start 2026-11-24 18:26:33
+Terminated                 timeout ${RB_PREP_TMO:-300} $VIV/xsdb ${RB_PREP:-rb_prep.tcl} "$bit" "$@" >> "$L" 2>&1
+Terminated                 timeout 300 $VIV/xsdb rb_post.tcl $post >> "$L" 2>&1
+rb_event_cycle rc=1
+        ~~~~^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/jvra/Unipi/fpgaMaster-int/campaign/2026-11-24_r117d_run/P2_01_lastcol_10x7_r117d_test.bin'
+rb_compare rc=1
+P2_01 rc=1
+Terminated                 timeout ${TMO:-3000} $VIV/xsdb "$script" "$@" >> "$OUT/$name.log" 2>&1
+P2_02 rc=143
+Terminated                 $VIV/hw_server -d > /dev/null 2>&1
+   FAR 0x001BA8 word  50 xor 0x00000008  [EDGE]
+EXPECT FAILED: expected-but-absent []  unexpected [('0x1ba8', 50, '0x8')] (1 words)
+rb_compare rc=1
+P2_03 rc=1
+P2 done 2026-11-24 18:34:34

@@ -1,0 +1,39 @@
+### variant=base_frz scen=8 S=2 G=64  (log: /tmp/claude-1000/rtl_audit/runs/base_frz/scen8_S2G64.log)
+AUDIT VIOLATION never-write-worse: frame idx 5 written with 844 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 5 written with 196 bits that were correct before
+AUDIT RESULT scen=8 S=2 [core clock gated during the write burst (still frozen)] t=519130000000 fs commits=28 good=0 WORSE=2 noop=26 frames_dirty=1 skip_seen='0' init='1'
+AUDIT VIOLATION never-write-worse: frame idx 5 written with 429 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 5 written with 307 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 5 written with 629 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 5 written with 577 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 5 written with 481 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 5 written with 521 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 5 written with 537 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 5 written with 572 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 5 written with 513 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 5 written with 535 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 5 written with 475 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 5 written with 533 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 5 written with 512 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 5 written with 543 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 5 written with 542 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 5 written with 591 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 5 written with 518 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 5 written with 510 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 5 written with 524 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 5 written with 522 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 5 written with 534 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 5 written with 489 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 5 written with 469 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 5 written with 546 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 5 written with 511 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 5 written with 573 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 5 written with 486 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 5 written with 571 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 5 written with 523 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 5 written with 502 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 5 written with 549 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 5 written with 567 bits that were correct before
+AUDIT RESULT scen=8 S=2 [3 ms after thaw] t=3519130000000 fs commits=64 good=1 WORSE=37 noop=26 frames_dirty=1 skip_seen='0' init='1'
+==== AUDIT SCENARIO DONE ====
+    commits: 64  violations: 37

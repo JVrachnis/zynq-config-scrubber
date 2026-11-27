@@ -1,0 +1,14 @@
+readback ../campaign/2026-11-23_harness/B2_01_rb_planted_held.bin: 520453 words (5153.00 frames); bit sha256 21cb6453a8e0e6ad
+alignment candidates (score %, pad words): [(100.0, 101), (40.15, 0), (34.27, 99)]
+vs bitstream under .msk: 3 differing bits in 3 frames
+   by (half,col): 0/54:1 1/53:1 1/55:1
+   FAR 0x001B04 word  20 xor 0x00000008  [CFG-INT]
+   FAR 0x401A84 word  20 xor 0x00000008  [INT]
+   FAR 0x401B84 word  20 xor 0x00000008  [EDGE]
+   frame 0x400283: raw diff words []  nonzero words in readback: 0  masked bits: 3232/3232
+   frame 0x400603: raw diff words []  nonzero words in readback: 0  masked bits: 3232/3232
+   frame 0x400F03: raw diff words []  nonzero words in readback: 0  masked bits: 3232/3232
+   frame 0x000F03: raw diff words []  nonzero words in readback: 0  masked bits: 3232/3232
+   frame 0x40111B: raw diff words []  nonzero words in readback: 2  masked bits: 2962/3232
+   frame 0x001308: raw diff words []  nonzero words in readback: 8  masked bits: 18/3232
+EXPECT OK: diff is exactly the 3 expected word(s)

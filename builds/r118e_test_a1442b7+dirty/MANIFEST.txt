@@ -1,0 +1,17 @@
+name: r118e_test
+revision: a1442b7+dirty   (repo /home/jvra/Unipi/fpgaMaster-int, branch integ/rev1.17)
+archived: 2026-11-25 17:21:57   bitstream mtime: 2026-11-25 17:21:06
+tool: vivado v2025.2 (64-bit)
+bit_payload_sha256: 0210d98dbca215b516dc36e91297cc739ba8f42b2cc1f74fba61dffdc0f92e16
+maps: ok (payload identical to r118e_test.bit)
+wns: 0.303
+files:
+  ca830667c1d98ccf6dbfb4dfe74953cf89d762bf61b12770dcae53bff533b6a3  r118e_test.bit
+  c8114130fbd7914ef661c2926bd583404c402581d63c4f347bbdbd3b2b30991f  r118e_test.ebd.xz
+  ea7bbcf9d0f8ad92f307e6e02c2cba5f7e5b42486eab08fec92f63895f9c4de9  r118e_test.ll.xz
+  c8c4ac90e003caf0521ec285a6ed170fcb51ba7fc38757816c6b923818ccb10a  r118e_test_maps.log
+  eb2019505dcb2e1c57a47c308dff748e35b6276b17478fa1f3e8bbfc85ea688c  r118e_test.msk
+  2cdece92255eb41991380e475165e530c2c80626b2d9dca2a4b537403e77cb3e  r118e_test_routed.dcp
+  b806b88c95433db6dabec147e64bff479eca21421cc2de140facf22d3932b6ac  rtl.diff
+  962db27a3f07c2980e777eda966b49ceb2f05ae1d8a3713037aa1b017b4a6bda  timing_summary.rpt
+  ca4cf720eb88583d39ddb1e6edda15caabc2616d055ca2cf2bebed04b011bc41  utilization.rpt

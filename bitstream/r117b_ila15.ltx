@@ -1,0 +1,676 @@
+{
+    "ltx_root": {
+        "version": 4,
+        "minor": 0,
+        "ltx_data": [
+            {
+                "name": "EDA_PROBESET",
+                "active": true,
+                "debug_cores": [
+                    {
+                        "type": "XSDB_V3",
+                        "name": "dbg_hub",
+                        "spec": "labtools_xsdbm_v3",
+                        "clk_input_freq_hz": "100000000"
+                    },
+                    {
+                        "type": "ILA_V3",
+                        "name": "u_ila_0",
+                        "spec": "labtools_ila_v6",
+                        "core_location": {
+                            "user_chain": 1,
+                            "slave_index": 0,
+                            "bscan_switch_index": 0
+                        },
+                        "uuid": "23e7d65a79bc59f7bc47406c1714dfae",
+                        "pins": [
+                            {
+                                "name": "probe0",
+                                "id": 0,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 0,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/mem_write",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe1",
+                                "id": 1,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 1,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/fecc_syndromevalid",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe2",
+                                "id": 2,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 2,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/fecc_eccerror",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe3",
+                                "id": 3,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 25,
+                                "portIndex": 3,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/fecc_far",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/fecc_far[25]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/fecc_far[24]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/fecc_far[23]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/fecc_far[22]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/fecc_far[21]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/fecc_far[20]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/fecc_far[19]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/fecc_far[18]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/fecc_far[17]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/fecc_far[16]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/fecc_far[15]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/fecc_far[14]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/fecc_far[13]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/fecc_far[12]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/fecc_far[11]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/fecc_far[10]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/fecc_far[9]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/fecc_far[8]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/fecc_far[7]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/fecc_far[6]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/fecc_far[5]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/fecc_far[4]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/fecc_far[3]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/fecc_far[2]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/fecc_far[1]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/fecc_far[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe4",
+                                "id": 4,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 4,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/fecc_eccerror_filt",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe5",
+                                "id": 5,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 5,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/masked_hit",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe6",
+                                "id": 6,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 6,
+                                "portIndex": 6,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r_1",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r_1[6]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r_1[5]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r_1[4]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r_1[3]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r_1[2]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r_1[1]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r_1[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe7",
+                                "id": 7,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 9,
+                                "portIndex": 7,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r_2",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r_2[16]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r_2[15]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r_2[14]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r_2[13]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r_2[12]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r_2[11]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r_2[10]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r_2[9]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r_2[8]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r_2[7]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe8",
+                                "id": 8,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 8,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r[22]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe9",
+                                "id": 9,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 9,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/sh_busy",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe10",
+                                "id": 10,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 10,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/parity_calc_done",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe11",
+                                "id": 11,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 11,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/start_error_correction",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe12",
+                                "id": 12,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 12,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/error_correction_done",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe13",
+                                "id": 13,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 13,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/skip_active",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe14",
+                                "id": 14,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 14,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/injector/icap_busy",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe15",
+                                "id": 15,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 15,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/fifo_write_mem",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe16",
+                                "id": 16,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 16,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/fifo_read_mem",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe17",
+                                "id": 17,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 17,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/fifo_empty",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe18",
+                                "id": 18,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 18,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/fifo_progempty",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe19",
+                                "id": 19,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 19,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/start_parity_calc",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe20",
+                                "id": 20,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 20,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/pass_accepted",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe21",
+                                "id": 21,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 5,
+                                "portIndex": 21,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/syndromes_in_group",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/syndromes_in_group[5]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/syndromes_in_group[4]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/syndromes_in_group[3]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/syndromes_in_group[2]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/syndromes_in_group[1]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/syndromes_in_group[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe22",
+                                "id": 22,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 22,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/current_state_reg",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/current_state_reg[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe22",
+                                "id": 23,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 1,
+                                "rightIndex": 3,
+                                "portIndex": 22,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/FSM_hamming2_current_state_reg_n_0_[2]",
+                                        "isBus": false,
+                                        "parentNetId": 68
+                                    },
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/FSM_hamming2_current_state_reg_n_0_[1]",
+                                        "isBus": false,
+                                        "parentNetId": 69
+                                    },
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/FSM_hamming2_current_state_reg_n_0_[0]",
+                                        "isBus": false,
+                                        "parentNetId": 70
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "parent_nets": [
+                    {
+                        "id": 68,
+                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/FSM_hamming2_current_state_reg_n_0_[2]",
+                        "state_reg": [
+                            {
+                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/FSM_hamming2_current_state_reg[2]",
+                                "states": [
+                                    {
+                                        "name": "store_error",
+                                        "val": "011"
+                                    },
+                                    {
+                                        "name": "error_correction",
+                                        "val": "110"
+                                    },
+                                    {
+                                        "name": "parity_calc",
+                                        "val": "101"
+                                    },
+                                    {
+                                        "name": "idle",
+                                        "val": "000"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "id": 69,
+                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/FSM_hamming2_current_state_reg_n_0_[1]",
+                        "state_reg": [
+                            {
+                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/FSM_hamming2_current_state_reg[1]",
+                                "states": [
+                                    {
+                                        "name": "store_error",
+                                        "val": "011"
+                                    },
+                                    {
+                                        "name": "error_correction",
+                                        "val": "110"
+                                    },
+                                    {
+                                        "name": "parity_calc",
+                                        "val": "101"
+                                    },
+                                    {
+                                        "name": "idle",
+                                        "val": "000"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "id": 70,
+                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/FSM_hamming2_current_state_reg_n_0_[0]",
+                        "state_reg": [
+                            {
+                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/FSM_hamming2_current_state_reg[0]",
+                                "states": [
+                                    {
+                                        "name": "store_error",
+                                        "val": "011"
+                                    },
+                                    {
+                                        "name": "error_correction",
+                                        "val": "110"
+                                    },
+                                    {
+                                        "name": "parity_calc",
+                                        "val": "101"
+                                    },
+                                    {
+                                        "name": "idle",
+                                        "val": "000"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

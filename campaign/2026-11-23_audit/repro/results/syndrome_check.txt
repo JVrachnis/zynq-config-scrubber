@@ -1,0 +1,28 @@
+GHDL dump of the verbatim RTL decode vs python port: 0/8192 differ
+reference encoder vs night_prod.bit: 5152 frames, 1212 non-zero, ECC matches word50[12:0] in 1212, syndrome==0 in 1212
+
+exhaustive single-bit flips (3232 positions), RTL decode = GHDL dump of the RTL expressions
+  decoded to the flipped bit, odd=1 : 3219
+  decoded WRONGLY                   : 13
+    word  50 bit  0  syndrome 0x1001 -> RTL word 103 bit  1 odd=1   out of range (no flip possible)
+    word  50 bit  1  syndrome 0x1002 -> RTL word 103 bit  2 odd=1   out of range (no flip possible)
+    word  50 bit  2  syndrome 0x1004 -> RTL word 103 bit  4 odd=1   out of range (no flip possible)
+    word  50 bit  3  syndrome 0x1008 -> RTL word 103 bit  8 odd=1   out of range (no flip possible)
+    word  50 bit  4  syndrome 0x1010 -> RTL word 103 bit 16 odd=1   out of range (no flip possible)
+    word  50 bit  5  syndrome 0x1020 -> RTL word 104 bit  0 odd=1   out of range (no flip possible)
+    word  50 bit  6  syndrome 0x1040 -> RTL word 105 bit  0 odd=1   out of range (no flip possible)
+    word  50 bit  7  syndrome 0x1080 -> RTL word 107 bit  0 odd=1   out of range (no flip possible)
+    word  50 bit  8  syndrome 0x1100 -> RTL word 111 bit  0 odd=1   out of range (no flip possible)
+    word  50 bit  9  syndrome 0x1200 -> RTL word 119 bit  0 odd=1   out of range (no flip possible)
+    word  50 bit 10  syndrome 0x1400 -> RTL word   6 bit  0 odd=1   IN RANGE -> a different, correct bit would be flipped
+    word  50 bit 11  syndrome 0x1800 -> RTL word  37 bit  0 odd=1   IN RANGE -> a different, correct bit would be flipped
+    word  50 bit 12  syndrome 0x1000 -> RTL word 103 bit  0 odd=0   out of range (no flip possible)
+
+all 8192 syndromes under the RTL decode:
+  single data bit, decoded right                              3219
+  single data bit, decoded WRONG                                 0
+  odd, not a data-bit position, decoded IN RANGE (alias)        77
+  odd, not a data-bit position, decoded out of range           799
+  even/zero Hamming part (odd=0)                              4097
+  alias target words: [6, 37, 50]
+  silicon cross-check (ILA 2026-11-23, CERN_0): w92 b27 -> 0x1EFB (captured 0x1EFB); w50 b2 -> 0x1004; w50 b1 -> 0x1002

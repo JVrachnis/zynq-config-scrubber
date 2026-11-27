@@ -1,0 +1,5 @@
+### variant=fixB scen=3 S=4 G=128  (log: /tmp/claude-1000/rtl_audit/runs/fixB/scen3_S4G128.log)
+AUDIT RESULT scen=3 S=4 [burst] t=634555000000 fs commits=16 good=16 WORSE=0 noop=0 frames_dirty=0 skip_seen='0' init='1'
+AUDIT RESULT scen=3 S=4 [burst +2 ms] t=2634555000000 fs commits=16 good=16 WORSE=0 noop=0 frames_dirty=0 skip_seen='0' init='1'
+==== AUDIT SCENARIO DONE ====
+    commits: 16  violations: 0

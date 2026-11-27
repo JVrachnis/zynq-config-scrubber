@@ -1,0 +1,7 @@
+### variant=base scen=3 S=4 G=64  (log: /tmp/claude-1000/rtl_audit/runs/base/scen3_S4G64.log)
+AUDIT VIOLATION never-write-worse: frame idx 52 written with 1118 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 52 written with 651 bits that were correct before
+AUDIT RESULT scen=3 S=4 [burst] t=20374550000000 fs commits=16 good=14 WORSE=2 noop=0 frames_dirty=2 skip_seen='1' init='1'
+AUDIT RESULT scen=3 S=4 [burst +2 ms] t=22374550000000 fs commits=16 good=14 WORSE=2 noop=0 frames_dirty=2 skip_seen='1' init='1'
+==== AUDIT SCENARIO DONE ====
+    commits: 16  violations: 2

@@ -1,0 +1,3 @@
+27_sup_known_prod   prod   sup_known.tcl 40 0x40150E 41 5 0x40158E 41 5
+27b_sup_known_test  test   sup_known.tcl 40 0x40150E 44 11
+27c_sup_known_s4    s4g64  sup_known.tcl 40 0x001508 24 13

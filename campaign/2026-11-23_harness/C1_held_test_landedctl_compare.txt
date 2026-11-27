@@ -1,0 +1,54 @@
+readback /home/jvra/Unipi/fpgaMaster/campaign/2026-11-23_harness/C1_held_test_landedctl.bin: 520453 words (5153.00 frames); bit sha256 a90e4023dbcaf85f
+alignment candidates (score %, pad words): [(100.0, 101), (39.66, 0), (36.36, 99)]
+vs bitstream under .msk: 24 differing bits in 24 frames
+   by (half,col): 0/38:4 1/26:4 1/40:4 1/44:4 1/53:4 1/54:4
+   FAR 0x001310 word  60 xor 0x04000000  [INT]
+   FAR 0x001311 word  60 xor 0x04000000  [INT]
+   FAR 0x00131C word  77 xor 0x20000000  [CLB]
+   FAR 0x00131D word  77 xor 0x10000000  [CLB]
+   FAR 0x400D08 word  74 xor 0x00008000  [INT]
+   FAR 0x400D09 word  74 xor 0x00004000  [INT]
+   FAR 0x400D0E word  20 xor 0x00000800  [INT]
+   FAR 0x400D0F word  20 xor 0x00000400  [INT]
+   FAR 0x401404 word   7 xor 0x00020000  [INT]
+   FAR 0x401405 word   7 xor 0x00010000  [INT]
+   FAR 0x401408 word  20 xor 0x08000000  [INT]
+   FAR 0x401409 word  20 xor 0x04000000  [INT]
+   FAR 0x401600 word  92 xor 0x00000080  [INT]
+   FAR 0x401601 word  92 xor 0x00000080  [INT]
+   FAR 0x401602 word   8 xor 0x00100000  [INT]
+   FAR 0x401603 word   8 xor 0x00080000  [INT]
+   FAR 0x401A86 word  92 xor 0x00080000  [INT]
+   FAR 0x401A87 word  92 xor 0x00040000  [INT]
+   FAR 0x401A8A word  59 xor 0x00000008  [INT]
+   FAR 0x401A8B word  59 xor 0x00000008  [INT]
+   FAR 0x401B08 word  50 xor 0x00000004  [CFG-INT]
+   FAR 0x401B09 word  50 xor 0x00000002  [CFG-INT]
+   FAR 0x401B1A word  92 xor 0x08000000  [CFG]
+   FAR 0x401B1B word  92 xor 0x08000000  [CFG]
+   frame 0x001310: raw diff words [(60, '0x4000000')]  nonzero words in readback: 3  masked bits: 18/3232
+   frame 0x001311: raw diff words [(60, '0x4000000')]  nonzero words in readback: 5  masked bits: 18/3232
+   frame 0x00131C: raw diff words [(77, '0x20000000')]  nonzero words in readback: 4  masked bits: 18/3232
+   frame 0x00131D: raw diff words [(77, '0x10000000')]  nonzero words in readback: 4  masked bits: 18/3232
+   frame 0x400D08: raw diff words [(74, '0x8000')]  nonzero words in readback: 62  masked bits: 18/3232
+   frame 0x400D09: raw diff words [(74, '0x4000')]  nonzero words in readback: 61  masked bits: 18/3232
+   frame 0x400D0E: raw diff words [(20, '0x800')]  nonzero words in readback: 70  masked bits: 18/3232
+   frame 0x400D0F: raw diff words [(20, '0x400')]  nonzero words in readback: 69  masked bits: 18/3232
+   frame 0x401404: raw diff words [(7, '0x20000')]  nonzero words in readback: 38  masked bits: 0/3232
+   frame 0x401405: raw diff words [(7, '0x10000')]  nonzero words in readback: 34  masked bits: 0/3232
+   frame 0x401408: raw diff words [(20, '0x8000000')]  nonzero words in readback: 63  masked bits: 18/3232
+   frame 0x401409: raw diff words [(20, '0x4000000')]  nonzero words in readback: 68  masked bits: 18/3232
+   frame 0x401600: raw diff words [(92, '0x80')]  nonzero words in readback: 68  masked bits: 0/3232
+   frame 0x401601: raw diff words [(92, '0x80')]  nonzero words in readback: 64  masked bits: 0/3232
+   frame 0x401602: raw diff words [(8, '0x100000')]  nonzero words in readback: 48  masked bits: 0/3232
+   frame 0x401603: raw diff words [(8, '0x80000')]  nonzero words in readback: 54  masked bits: 0/3232
+   frame 0x401A86: raw diff words [(92, '0x80000')]  nonzero words in readback: 1  masked bits: 18/3232
+   frame 0x401A87: raw diff words [(92, '0x40000')]  nonzero words in readback: 1  masked bits: 18/3232
+   frame 0x401A8A: raw diff words [(59, '0x8')]  nonzero words in readback: 1  masked bits: 18/3232
+   frame 0x401A8B: raw diff words [(59, '0x8')]  nonzero words in readback: 4  masked bits: 18/3232
+   frame 0x401B08: raw diff words [(50, '0x4')]  nonzero words in readback: 1  masked bits: 18/3232
+   frame 0x401B09: raw diff words [(50, '0x2')]  nonzero words in readback: 1  masked bits: 18/3232
+   frame 0x401B1A: raw diff words [(92, '0x8000000')]  nonzero words in readback: 2  masked bits: 0/3232
+   frame 0x401B1B: raw diff words [(92, '0x8000000')]  nonzero words in readback: 2  masked bits: 0/3232
+EXPECT OK: diff is exactly the 24 expected word(s)
+rb_compare rc=0

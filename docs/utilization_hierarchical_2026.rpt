@@ -1,0 +1,71 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Fri Aug 28 18:49:21 2026
+| Host         : fedora running 64-bit Fedora Linux 44 (Workstation Edition)
+| Command      : report_utilization -hierarchical -hierarchical_depth 8 -file /tmp/hier_util.rpt
+| Design       : scrubber_injection_wrapper
+| Device       : xc7z010clg400-1
+| Speed File   : -1
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++----------------------------------------------------------+------------------------------------------------------------------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+|                         Instance                         |                                                      Module                                                      | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++----------------------------------------------------------+------------------------------------------------------------------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+| scrubber_injection_wrapper                               |                                                                                                            (top) |       2133 |       2048 |      22 |   63 | 2597 |      0 |     37 |          0 |
+|   scrubber_injection_i                                   |                                                                                               scrubber_injection |       2133 |       2048 |      22 |   63 | 2597 |      0 |     37 |          0 |
+|     scrubber_wrapper_0                                   |                                                                          scrubber_injection_scrubber_wrapper_0_0 |       1762 |       1737 |      22 |    3 | 2138 |      0 |     37 |          0 |
+|       inst                                               |                                                         scrubber_injection_scrubber_wrapper_0_0_scrubber_wrapper |       1762 |       1737 |      22 |    3 | 2138 |      0 |     37 |          0 |
+|         scrubber                                         |                                                              scrubber_injection_scrubber_wrapper_0_0_scrubber_ip |       1613 |       1588 |      22 |    3 | 1746 |      0 |     36 |          0 |
+|           syndr_handler                                  |                                                         scrubber_injection_scrubber_wrapper_0_0_syndrome_handler |        237 |        237 |       0 |    0 |  288 |      0 |      2 |          0 |
+|             (syndr_handler)                              |                                                         scrubber_injection_scrubber_wrapper_0_0_syndrome_handler |        171 |        171 |       0 |    0 |  195 |      0 |      0 |          0 |
+|             fifo                                         |                                                                scrubber_injection_scrubber_wrapper_0_0_fwft_fifo |         66 |         66 |       0 |    0 |   93 |      0 |      1 |          0 |
+|               (fifo)                                     |                                                                scrubber_injection_scrubber_wrapper_0_0_fwft_fifo |         38 |         38 |       0 |    0 |   93 |      0 |      0 |          0 |
+|           algorithm                                      |                                                            scrubber_injection_scrubber_wrapper_0_0_edc_algorithm |        449 |        427 |      22 |    0 |  592 |      0 |      1 |          0 |
+|             icap_if                                      |                                                        scrubber_injection_scrubber_wrapper_0_0_algorithm_icap_if |        148 |        148 |       0 |    0 |  257 |      0 |      1 |          0 |
+|               (icap_if)                                  |                                                        scrubber_injection_scrubber_wrapper_0_0_algorithm_icap_if |         78 |         78 |       0 |    0 |  156 |      0 |      0 |          0 |
+|               frame_buffer                               |                                                scrubber_injection_scrubber_wrapper_0_0_fwft_fifo__parameterized2 |         70 |         70 |       0 |    0 |  101 |      0 |      1 |          0 |
+|                 (frame_buffer)                           |                                                scrubber_injection_scrubber_wrapper_0_0_fwft_fifo__parameterized2 |         70 |         70 |       0 |    0 |  101 |      0 |      0 |          0 |
+|             algorithm                                    |                                                  scrubber_injection_scrubber_wrapper_0_0_algorithm_state_machine |        244 |        236 |       8 |    0 |  257 |      0 |      0 |          0 |
+|               (algorithm)                                |                                                  scrubber_injection_scrubber_wrapper_0_0_algorithm_state_machine |        116 |        116 |       0 |    0 |  165 |      0 |      0 |          0 |
+|               frames_for_scan_g[0].frames_subgr_fifo     |                                                scrubber_injection_scrubber_wrapper_0_0_fwft_fifo__parameterized0 |         50 |         46 |       4 |    0 |   46 |      0 |      0 |          0 |
+|               frames_for_scan_g[1].frames_subgr_fifo     |                                             scrubber_injection_scrubber_wrapper_0_0_fwft_fifo__parameterized0_31 |         83 |         79 |       4 |    0 |   46 |      0 |      0 |          0 |
+|                 (frames_for_scan_g[1].frames_subgr_fifo) |                                             scrubber_injection_scrubber_wrapper_0_0_fwft_fifo__parameterized0_31 |         73 |         73 |       0 |    0 |   40 |      0 |      0 |          0 |
+|             err_corr_fifo                                |                                                scrubber_injection_scrubber_wrapper_0_0_fwft_fifo__parameterized1 |         47 |         33 |      14 |    0 |   74 |      0 |      0 |          0 |
+|               (err_corr_fifo)                            |                                                scrubber_injection_scrubber_wrapper_0_0_fwft_fifo__parameterized1 |         13 |         13 |       0 |    0 |   55 |      0 |      0 |          0 |
+|           golden_par_mem                                 |                                                        scrubber_injection_scrubber_wrapper_0_0_golden_parity_mem |        435 |        432 |       0 |    3 |  434 |      0 |     32 |          0 |
+|             (golden_par_mem)                             |                                                        scrubber_injection_scrubber_wrapper_0_0_golden_parity_mem |        417 |        414 |       0 |    3 |  434 |      0 |      0 |          0 |
+|           icap_arb                                       |                                                             scrubber_injection_scrubber_wrapper_0_0_icap_arbiter |         77 |         77 |       0 |    0 |   13 |      0 |      0 |          0 |
+|           icap_ctrl                                      |                                                          scrubber_injection_scrubber_wrapper_0_0_icap_controller |        294 |        294 |       0 |    0 |  143 |      0 |      0 |          0 |
+|           par_calculator                                 |                                                        scrubber_injection_scrubber_wrapper_0_0_parity_calculator |         99 |         99 |       0 |    0 |  204 |      0 |      0 |          0 |
+|         injector                                         |                                             scrubber_injection_scrubber_wrapper_0_0_Fault_Injection_v1_0_S00_AXI |        150 |        150 |       0 |    0 |  392 |      0 |      1 |          0 |
+|           (injector)                                     |                                             scrubber_injection_scrubber_wrapper_0_0_Fault_Injection_v1_0_S00_AXI |         84 |         84 |       0 |    0 |  292 |      0 |      0 |          0 |
+|           fault_Injection_inst                           |                                                          scrubber_injection_scrubber_wrapper_0_0_fault_Injection |         67 |         67 |       0 |    0 |  100 |      0 |      1 |          0 |
+|     ps7_0_axi_periph                                     |                                                                            scrubber_injection_ps7_0_axi_periph_0 |        354 |        295 |       0 |   59 |  426 |      0 |      0 |          0 |
+|       s00_couplers                                       |                                                                                         s00_couplers_imp_1IZZXEF |        354 |        295 |       0 |   59 |  426 |      0 |      0 |          0 |
+|         auto_pc                                          |                                                                scrubber_injection_ps7_0_axi_periph_imp_auto_pc_0 |        354 |        295 |       0 |   59 |  426 |      0 |      0 |          0 |
+|           inst                                           |          scrubber_injection_ps7_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_37_axi_protocol_converter |        354 |        295 |       0 |   59 |  426 |      0 |      0 |          0 |
+|             gen_axilite.gen_b2s_conv.axilite_b2s         |                             scrubber_injection_ps7_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_37_b2s |        354 |        295 |       0 |   59 |  426 |      0 |      0 |          0 |
+|               WR.aw_channel_0                            |                  scrubber_injection_ps7_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_37_b2s_aw_channel |         71 |         71 |       0 |    0 |   74 |      0 |      0 |          0 |
+|                 cmd_translator_0                         |              scrubber_injection_ps7_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_37_b2s_cmd_translator |         31 |         31 |       0 |    0 |   56 |      0 |      0 |          0 |
+|               RD.ar_channel_0                            |                  scrubber_injection_ps7_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_37_b2s_ar_channel |         62 |         62 |       0 |    0 |   70 |      0 |      0 |          0 |
+|                 cmd_translator_0                         |            scrubber_injection_ps7_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_37_b2s_cmd_translator_1 |         30 |         30 |       0 |    0 |   56 |      0 |      0 |          0 |
+|               RD.r_channel_0                             |                   scrubber_injection_ps7_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_37_b2s_r_channel |         59 |         14 |       0 |   45 |   24 |      0 |      0 |          0 |
+|               SI_REG                                     |                  scrubber_injection_ps7_0_axi_periph_imp_auto_pc_0_axi_register_slice_v2_1_36_axi_register_slice |        131 |        131 |       0 |    0 |  240 |      0 |      0 |          0 |
+|                 ar.ar_pipe                               |                 scrubber_injection_ps7_0_axi_periph_imp_auto_pc_0_axi_register_slice_v2_1_36_axic_register_slice |         44 |         44 |       0 |    0 |   58 |      0 |      0 |          0 |
+|                 aw.aw_pipe                               |               scrubber_injection_ps7_0_axi_periph_imp_auto_pc_0_axi_register_slice_v2_1_36_axic_register_slice_0 |         50 |         50 |       0 |    0 |   60 |      0 |      0 |          0 |
+|                 r.r_pipe                                 | scrubber_injection_ps7_0_axi_periph_imp_auto_pc_0_axi_register_slice_v2_1_36_axic_register_slice__parameterized2 |         27 |         27 |       0 |    0 |   92 |      0 |      0 |          0 |
++----------------------------------------------------------+------------------------------------------------------------------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

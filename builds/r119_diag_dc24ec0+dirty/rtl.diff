@@ -1,0 +1,47 @@
+diff --git a/rtl/modules/canary/scrubber_canary.vhd b/rtl/modules/canary/scrubber_canary.vhd
+index 7896d4f..0ac92c9 100644
+--- a/rtl/modules/canary/scrubber_canary.vhd
++++ b/rtl/modules/canary/scrubber_canary.vhd
+@@ -215,6 +215,8 @@ g_on : if canary_period /= 0 generate
+   -- plant -> seen-clean latency of the LAST window in us (live while a window
+   -- is open; Rev. 1.19b: the separate copy latched on PASS is gone)
+   signal lat   : unsigned(16 downto 0) := (others => '0');
++  signal syn_r : std_logic_vector(12 downto 0) := (others => '0');   -- DIAG
++  signal dg    : std_logic_vector(31 downto 0) := (others => '0');   -- DIAG
+   signal rl_cnt: unsigned(4 downto 0)  := (others => '0');
+   signal relearn_r : std_logic := '0';
+   -- accounting
+@@ -295,6 +297,7 @@ begin
+       evx    <= sv_d and not mine_r and not stat_r;       -- aligned with ev (same registers)
+       ev_ecc <= fecc_ecc;
+       ev_own <= b2s(fecc_syndrome = ('1' & exp_w & act_bit));
++      syn_r  <= fecc_syndrome;   -- DIAG
+       hold_out <= hold_in or (quiet_i and not sim_defeat(2));
+     end if;
+   end process;
+@@ -568,7 +571,11 @@ begin
+               scnt <= scnt - 1;
+             elsif ev = '1' then
+               if ev_ecc = '1' then
+-                if ev_own = '1' then det_seen <= '1'; else foreign <= '1'; end if;
++                if ev_own = '1' then det_seen <= '1'; else foreign <= '1';
++                  if foreign = '0' then   -- DIAG: first foreign event of this window
++                    dg <= det_seen & clean_seen & sh_busy_r & '1' & syn_r & std_logic_vector(lat(14 downto 0));
++                  end if;
++                end if;
+               else
+                 clean_seen <= '1';
+               end if;
+@@ -655,8 +662,7 @@ begin
+              & planted & tgt_ok & '1' & en_r;
+   status1 <= aborted & restored & timed_out & foreign & det_seen & taint & tgt_far;
+   status2 <= fdirty & qsw & std_logic_vector(lat) & tgt_bit & '0' & tgt_word;
+-  status3 <= std_logic_vector(pre_tot) & std_logic_vector(inc_tot)
+-             & std_logic_vector(miss_tot) & std_logic_vector(raw_cnt);
++  status3 <= dg;   -- DIAG BUILD: [31] det before [30] clean before [29] sh_busy [28] 1 [27:15] syndrome [14:0] us since plant
+ end generate;
+ 
+ end rtl;
+diff --git a/vivado/scrubber2025/scrubber2025.srcs/utils_1/imports/synth_1/scrubber_wrapper.dcp b/vivado/scrubber2025/scrubber2025.srcs/utils_1/imports/synth_1/scrubber_wrapper.dcp
+index b79baa2..fa18ce5 100755
+Binary files a/vivado/scrubber2025/scrubber2025.srcs/utils_1/imports/synth_1/scrubber_wrapper.dcp and b/vivado/scrubber2025/scrubber2025.srcs/utils_1/imports/synth_1/scrubber_wrapper.dcp differ

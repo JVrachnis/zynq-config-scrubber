@@ -1,0 +1,103 @@
+{
+ "bits_per_lut": 221.0963956277718,
+ "break_even": {
+  "CERN-like (MBU-rich heavy ions, normal + 45 deg) | ECC-only, SEM-sized (509 LUT) | 2-D S2G64 core": [
+   3.9206016728734734,
+   1.1983556912966877,
+   19.404983447064115,
+   21.040587226551825
+  ],
+  "CERN-like (MBU-rich heavy ions, normal + 45 deg) | ECC-only, SEM-sized (509 LUT) | 2-D S4G64 core": [
+   2.9214703703894207,
+   0.8731073298003017,
+   9.073134827643395,
+   9.837889595735732
+  ],
+  "CERN-like (MBU-rich heavy ions, normal + 45 deg) | SEM enhanced repair (863 LUT) | 2-D S2G64 core": [
+   1.02866154883894,
+   0.2860342534147142,
+   7.733414745639931,
+   9.195296433923422
+  ],
+  "CERN-like (MBU-rich heavy ions, normal + 45 deg) | SEM enhanced repair (863 LUT) | 2-D S4G64 core": [
+   0.7340687068137575,
+   0.20465056786156316,
+   2.5525684533208666,
+   3.0350917890961435
+  ],
+  "GSI-like (MBU-poor) | ECC-only, SEM-sized (509 LUT) | 2-D S2G64 core": [
+   0.06666626655974536,
+   0.020376948901014037,
+   0.3299640991382018,
+   1.1914092546753108
+  ],
+  "GSI-like (MBU-poor) | ECC-only, SEM-sized (509 LUT) | 2-D S4G64 core": [
+   0.0496769472416293,
+   0.014846396252510318,
+   0.15428040781017757,
+   0.5570639538065001
+  ],
+  "GSI-like (MBU-poor) | SEM enhanced repair (863 LUT) | 2-D S2G64 core": [
+   0.0,
+   0.0,
+   0.0,
+   1.0844168723474985
+  ],
+  "GSI-like (MBU-poor) | SEM enhanced repair (863 LUT) | 2-D S4G64 core": [
+   0.0,
+   0.0,
+   0.0,
+   0.35793351186340044
+  ]
+ },
+ "ness": {
+  "2-D S2G64 core": [
+   436265.1968887631,
+   642050.6671193118,
+   674976.3423561994
+  ],
+  "2-D S4G64 core": [
+   740827.692829975,
+   823141.8809221945,
+   905456.069014414
+  ],
+  "ECC-only, SEM-sized (509 LUT)": [
+   56269.03268726793,
+   112538.06537453586,
+   168807.0980618038
+  ],
+  "SEM enhanced repair (863 LUT)": [
+   95403.09471338354,
+   190806.1894267671,
+   286209.2841401506
+  ]
+ },
+ "shapes": {
+  "CERN-like (MBU-rich heavy ions, normal + 45 deg)": {
+   "b_ev": 1.5533581887934296,
+   "ecc": 591,
+   "ecc_M": 126,
+   "frames": 27657,
+   "mb": 841,
+   "n": 18507,
+   "s1": 466,
+   "s2": 23,
+   "s4": 23,
+   "sem_enh": 150,
+   "und": 23
+  },
+  "GSI-like (MBU-poor)": {
+   "b_ev": 1.0221497252747254,
+   "ecc": 2,
+   "ecc_M": 0,
+   "frames": 5951,
+   "mb": 2,
+   "n": 5824,
+   "s1": 4,
+   "s2": 0,
+   "s4": 0,
+   "sem_enh": 0,
+   "und": 0
+  }
+ }
+}

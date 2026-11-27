@@ -1,0 +1,10 @@
+S1 start 2026-11-25 21:56:41  21:56:41 up  8:02,  1 user,  load average: 16.93, 21.23, 23.18
+S1_01 rc=0 21:59:25  21:59:25 up  8:04,  1 user,  load average: 21.87, 21.04, 22.76
+vs bitstream under .msk: 0 differing bits in 0 frames
+EXPECT OK: diff is exactly the 0 expected word(s)
+rb_compare rc=0
+S1_02 rc=0 22:00:15
+S1_03 rc=0 22:03:32  22:03:32 up  8:08,  1 user,  load average: 15.31, 18.02, 21.17
+S1_04 rc=0 22:03:37
+S1_05 rc=0 22:05:31  22:05:31 up  8:10,  1 user,  load average: 12.67, 16.07, 20.08
+S1 done 2026-11-25 22:05:31  22:05:31 up  8:10,  1 user,  load average: 12.67, 16.07, 20.08

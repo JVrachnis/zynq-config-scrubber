@@ -1,0 +1,97 @@
+
+=== test: 436231 'essential' + 15076 control entries; columns (half,col): top [] bottom [19, 20, 21, 23, 24, 26, 27, 35, 36, 37, 38, 40, 41]
+   list entries tagged ebd1 that are TRULY essential: 339206/416919 = 81.4%  (undeterminable, last minor: 19312)
+   control entries (tagged ebd0) that are truly essential: 1135/14726 = 7.7%
+   by resource class (tagged list): {'INT routing': '60.4%', 'CLB (LUT/FF/carry cfg)': '39.6%'}
+   supervisor trials (05_supervised.log+05b_supervised.log): 400
+     tagged ebd1              n=400 alive=384 DEAD=12 BLIND= 4 fatal=  4.0%
+     TRULY essential          n=316 alive=301 DEAD=11 BLIND= 4 fatal=  4.7%
+     truly NON-essential      n= 72 alive= 71 DEAD= 1 BLIND= 0 fatal=  1.4%
+     undeterminable           n= 12 alive= 12 DEAD= 0 BLIND= 0 fatal=  0.0%
+   fatal trials by (half,col) / class / true-essential:
+     0x40118D w 68 b13 DEAD  tag=ebd1 true_ess=True h1 col35 m13 INT routing ['CLBLL_R_X11Y33', 'INT_R_X11Y33']
+     0x401287 w 65 b11 DEAD  tag=ebd1 true_ess=False h1 col37 m 7 INT routing ['CLBLL_R_X13Y32', 'INT_R_X13Y32']
+     0x401313 w 55 b11 DEAD  tag=ebd1 true_ess=True h1 col38 m19 INT routing ['CLBLM_L_X14Y27', 'INT_L_X14Y27']
+     0x400D93 w 82 b28 DEAD  tag=ebd1 true_ess=True h1 col27 m19 INT routing ['CLBLM_R_X9Y40', 'INT_R_X9Y40']
+     0x40119E w 57 b 3 BLIND tag=ebd1 true_ess=True h1 col35 m30 CLB (LUT/FF/carry cfg) ['CLBLL_R_X11Y28']
+     0x400D1C w 92 b 7 DEAD  tag=ebd1 true_ess=True h1 col26 m28 CLB (LUT/FF/carry cfg) ['CLBLM_L_X8Y45']
+     0x401313 w 56 b26 DEAD  tag=ebd1 true_ess=True h1 col38 m19 INT routing ['CLBLM_L_X14Y27', 'INT_L_X14Y27']
+     0x40129C w 84 b 5 DEAD  tag=ebd1 true_ess=True h1 col37 m28 CLB (LUT/FF/carry cfg) ['CLBLL_R_X13Y41']
+     0x400D16 w 78 b 7 DEAD  tag=ebd1 true_ess=True h1 col26 m22 INT routing ['CLBLM_L_X8Y38', 'INT_L_X8Y38']
+     0x40121D w 58 b 2 BLIND tag=ebd1 true_ess=True h1 col36 m29 CLB (LUT/FF/carry cfg) ['CLBLM_L_X12Y28']
+     0x400D1C w 76 b 7 DEAD  tag=ebd1 true_ess=True h1 col26 m28 CLB (LUT/FF/carry cfg) ['CLBLM_L_X8Y37']
+     0x401313 w 55 b11 DEAD  tag=ebd1 true_ess=True h1 col38 m19 INT routing ['CLBLM_L_X14Y27', 'INT_L_X14Y27']
+     0x40119E w 57 b 3 BLIND tag=ebd1 true_ess=True h1 col35 m30 CLB (LUT/FF/carry cfg) ['CLBLL_R_X11Y28']
+     0x401313 w 56 b26 DEAD  tag=ebd1 true_ess=True h1 col38 m19 INT routing ['CLBLM_L_X14Y27', 'INT_L_X14Y27']
+     0x400D9D w 30 b16 DEAD  tag=ebd1 true_ess=True h1 col27 m29 CLB (LUT/FF/carry cfg) ['CLBLM_R_X9Y15']
+     0x40121D w 58 b 2 BLIND tag=ebd1 true_ess=True h1 col36 m29 CLB (LUT/FF/carry cfg) ['CLBLM_L_X12Y28']
+   per column fatal/trials: {'h1c26': '3/36', 'h1c27': '2/66', 'h1c35': '3/42', 'h1c36': '2/66', 'h1c37': '2/68', 'h1c38': '4/42', 'h1c40': '0/48', 'h1c41': '0/32'}
+
+=== prod: 517385 'essential' + 14250 control entries; columns (half,col): top [] bottom [19, 20, 21, 23, 24, 26, 27, 35, 36, 37, 38, 40, 41]
+   list entries tagged ebd1 that are TRULY essential: 405999/494105 = 82.2%  (undeterminable, last minor: 23280)
+   control entries (tagged ebd0) that are truly essential: 1255/13954 = 9.0%
+   by resource class (tagged list): {'INT routing': '61.5%', 'CLB (LUT/FF/carry cfg)': '38.5%'}
+   supervisor trials (05c_supervised_prod.log): 200
+     tagged ebd1              n=200 alive=176 DEAD=15 BLIND= 9 fatal= 12.0%
+     TRULY essential          n=159 alive=136 DEAD=15 BLIND= 8 fatal= 14.5%
+     truly NON-essential      n= 31 alive= 31 DEAD= 0 BLIND= 0 fatal=  0.0%
+     undeterminable           n= 10 alive=  9 DEAD= 0 BLIND= 1 fatal= 10.0%
+   fatal trials by (half,col) / class / true-essential:
+     0x40128D w 24 b23 BLIND tag=ebd1 true_ess=True h1 col37 m13 INT routing ['CLBLL_R_X13Y12', 'INT_R_X13Y12']
+     0x40128B w 55 b23 DEAD  tag=ebd1 true_ess=True h1 col37 m11 INT routing ['CLBLL_R_X13Y27', 'INT_R_X13Y27']
+     0x4014A3 w 75 b12 BLIND tag=ebd1 true_ess=None h1 col41 m35 CLB (LUT/FF/carry cfg) ['CLBLM_R_X17Y37']
+     0x400D9B w 93 b20 DEAD  tag=ebd1 true_ess=True h1 col27 m27 CLB (LUT/FF/carry cfg) ['CLBLM_R_X9Y46', 'INT_R_X9Y46']
+     0x401491 w 86 b11 DEAD  tag=ebd1 true_ess=True h1 col41 m17 INT routing ['CLBLM_R_X17Y42', 'INT_R_X17Y42']
+     0x400D01 w 77 b29 DEAD  tag=ebd1 true_ess=True h1 col26 m 1 INT routing ['CLBLM_L_X8Y38', 'INT_L_X8Y38']
+     0x40128A w 75 b10 BLIND tag=ebd1 true_ess=True h1 col37 m10 INT routing ['CLBLL_R_X13Y37', 'INT_R_X13Y37']
+     0x401190 w 47 b 1 BLIND tag=ebd1 true_ess=True h1 col35 m16 INT routing ['CLBLL_R_X11Y23', 'INT_R_X11Y23']
+     0x400D9D w 29 b13 DEAD  tag=ebd1 true_ess=True h1 col27 m29 CLB (LUT/FF/carry cfg) ['CLBLM_R_X9Y14']
+     0x40120F w 40 b29 BLIND tag=ebd1 true_ess=True h1 col36 m15 INT routing ['CLBLM_L_X12Y20', 'INT_L_X12Y20']
+     0x401421 w 89 b27 DEAD  tag=ebd1 true_ess=True h1 col40 m33 CLB (LUT/FF/carry cfg) ['CLBLL_L_X16Y44']
+     0x40118B w 81 b 1 DEAD  tag=ebd1 true_ess=True h1 col35 m11 INT routing ['CLBLL_R_X11Y40', 'INT_R_X11Y40']
+     0x401492 w 40 b 2 DEAD  tag=ebd1 true_ess=True h1 col41 m18 INT routing ['CLBLM_R_X17Y20', 'INT_R_X17Y20']
+     0x40121B w 72 b27 BLIND tag=ebd1 true_ess=True h1 col36 m27 CLB (LUT/FF/carry cfg) ['CLBLM_L_X12Y35', 'INT_L_X12Y35']
+     0x40149E w 57 b23 BLIND tag=ebd1 true_ess=True h1 col41 m30 CLB (LUT/FF/carry cfg) ['CLBLM_R_X17Y28']
+     0x40121E w 60 b15 BLIND tag=ebd1 true_ess=True h1 col36 m30 CLB (LUT/FF/carry cfg) ['CLBLM_L_X12Y29']
+     0x401301 w 46 b25 DEAD  tag=ebd1 true_ess=True h1 col38 m 1 INT routing ['CLBLM_L_X14Y23', 'INT_L_X14Y23']
+     0x401488 w 32 b 8 DEAD  tag=ebd1 true_ess=True h1 col41 m 8 INT routing ['CLBLM_R_X17Y16', 'INT_R_X17Y16']
+     0x401222 w 61 b 4 DEAD  tag=ebd1 true_ess=True h1 col36 m34 CLB (LUT/FF/carry cfg) ['CLBLM_L_X12Y30']
+     0x40148F w 52 b 6 DEAD  tag=ebd1 true_ess=True h1 col41 m15 INT routing ['CLBLM_R_X17Y25', 'INT_R_X17Y25']
+     0x40148E w 43 b 3 DEAD  tag=ebd1 true_ess=True h1 col41 m14 INT routing ['CLBLM_R_X17Y21', 'INT_R_X17Y21']
+     0x400D8D w 37 b11 DEAD  tag=ebd1 true_ess=True h1 col27 m13 INT routing ['CLBLM_R_X9Y18', 'INT_R_X9Y18']
+     0x401488 w 57 b22 BLIND tag=ebd1 true_ess=True h1 col41 m 8 INT routing ['CLBLM_R_X17Y28', 'INT_R_X17Y28']
+     0x400D98 w 38 b18 DEAD  tag=ebd1 true_ess=True h1 col27 m24 INT routing ['CLBLM_R_X9Y19', 'INT_R_X9Y19']
+   per column fatal/trials: {'h1c26': '1/20', 'h1c27': '4/28', 'h1c35': '2/16', 'h1c36': '4/37', 'h1c37': '3/21', 'h1c38': '1/24', 'h1c40': '1/23', 'h1c41': '8/31'}
+
+=== s4g64: 660761 'essential' + 38798 control entries; columns (half,col): top [21, 23, 24, 26, 27, 35, 36, 37, 38, 40, 41, 43, 44, 45, 47, 48, 50] bottom [19, 20, 21, 23, 24, 26, 27, 35, 36, 37, 38, 40, 41]
+   list entries tagged ebd1 that are TRULY essential: 509821/631641 = 80.7%  (undeterminable, last minor: 29120)
+   control entries (tagged ebd0) that are truly essential: 1856/37845 = 4.9%
+   by resource class (tagged list): {'INT routing': '62.8%', 'CLB (LUT/FF/carry cfg)': '37.2%'}
+   supervisor trials (05d_supervised_s4.log): 200
+     tagged ebd1              n=200 alive=186 DEAD= 9 BLIND= 5 fatal=  7.0%
+     TRULY essential          n=151 alive=139 DEAD= 7 BLIND= 5 fatal=  7.9%
+     truly NON-essential      n= 42 alive= 41 DEAD= 1 BLIND= 0 fatal=  2.4%
+     undeterminable           n=  7 alive=  6 DEAD= 1 BLIND= 0 fatal= 14.3%
+   fatal trials by (half,col) / class / true-essential:
+     0x40128B w 68 b 5 BLIND tag=ebd1 true_ess=True h1 col37 m11 INT routing ['CLBLL_R_X13Y33', 'INT_R_X13Y33']
+     0x400D8C w 69 b 1 DEAD  tag=ebd1 true_ess=True h1 col27 m12 INT routing ['CLBLM_R_X9Y34', 'INT_R_X9Y34']
+     0x4011A1 w 42 b11 DEAD  tag=ebd1 true_ess=True h1 col35 m33 CLB (LUT/FF/carry cfg) ['CLBLL_R_X11Y21']
+     0x400D95 w 87 b11 DEAD  tag=ebd1 true_ess=True h1 col27 m21 INT routing ['CLBLM_R_X9Y43', 'INT_R_X9Y43']
+     0x40149A w 69 b21 DEAD  tag=ebd1 true_ess=True h1 col41 m26 CLB (LUT/FF/carry cfg) ['CLBLM_R_X17Y34', 'INT_R_X17Y34']
+     0x00148B w  4 b 3 BLIND tag=ebd1 true_ess=True h0 col41 m11 INT routing ['CLBLM_R_X17Y52', 'INT_R_X17Y52']
+     0x000D1A w 11 b 1 DEAD  tag=ebd1 true_ess=True h0 col26 m26 CLB (LUT/FF/carry cfg) ['CLBLM_L_X8Y55', 'INT_L_X8Y55']
+     0x40148B w 55 b31 BLIND tag=ebd1 true_ess=True h1 col41 m11 INT routing ['CLBLM_R_X17Y27', 'INT_R_X17Y27']
+     0x401323 w 47 b12 DEAD  tag=ebd1 true_ess=None h1 col38 m35 CLB (LUT/FF/carry cfg) ['CLBLM_L_X14Y23']
+     0x401181 w 48 b21 DEAD  tag=ebd1 true_ess=True h1 col35 m 1 INT routing ['CLBLL_R_X11Y24', 'INT_R_X11Y24']
+     0x400D17 w 46 b10 BLIND tag=ebd1 true_ess=True h1 col26 m23 INT routing ['CLBLM_L_X8Y23', 'INT_L_X8Y23']
+     0x40121E w 83 b19 DEAD  tag=ebd1 true_ess=False h1 col36 m30 CLB (LUT/FF/carry cfg) ['CLBLM_L_X12Y41']
+     0x40140A w 80 b24 BLIND tag=ebd1 true_ess=True h1 col40 m10 INT routing ['CLBLL_L_X16Y39', 'INT_L_X16Y39']
+     0x401288 w 58 b 0 DEAD  tag=ebd1 true_ess=True h1 col37 m 8 INT routing ['CLBLL_R_X13Y28', 'INT_R_X13Y28']
+   per column fatal/trials: {'h0c26': '1/9', 'h0c27': '0/5', 'h0c35': '0/10', 'h0c36': '0/5', 'h0c37': '0/4', 'h0c38': '0/3', 'h0c40': '0/1', 'h0c41': '1/1', 'h1c26': '1/22', 'h1c27': '2/16', 'h1c35': '2/25', 'h1c36': '1/17', 'h1c37': '2/25', 'h1c38': '1/26', 'h1c40': '1/17', 'h1c41': '2/14'}
+
+=== directed bits: true essential flag rebuilt from each build's own list
+   prod  0x401405 w66 b3: script said NON-essential; corrected (entry of frame+1): True
+   prod  0x40158E w41 b5: script said NON-essential; corrected (entry of frame+1): False
+   s4g64 0x400D16 w34 b11: script said essential; corrected (entry of frame+1): True
+   test  0x401405 w66 b3: script said NON-essential; corrected (entry of frame+1): False
+   s4g64 0x401405 w66 b3: script said essential; corrected (entry of frame+1): False

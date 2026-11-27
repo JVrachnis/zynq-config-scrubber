@@ -1,0 +1,27 @@
+P6 start 2026-11-25 23:23:30  23:23:30 up  9:28,  1 user,  load average: 8.66, 8.79, 10.17
+P6_sup_b001 rc=0 (BLOCK start=0 end=15 stop=ALIVE_UNHEALED) 23:27:37 load 8.47
+P6_rb_b001 after ALIVE_UNHEALED: rc=0 vs bitstream under .msk: 0 differing bits in 0 frames
+P6_sup_b002 rc=0 (BLOCK start=15 end=18 stop=ALIVE_UNHEALED) 23:29:07 load 8.13
+P6_rb_b002 after ALIVE_UNHEALED: rc=0 vs bitstream under .msk: 0 differing bits in 0 frames
+P6_sup_b003 rc=0 (BLOCK start=18 end=36 stop=ALIVE_UNHEALED) 23:34:16 load 8.82
+P6_rb_b003 after ALIVE_UNHEALED: rc=0 vs bitstream under .msk: 0 differing bits in 0 frames
+P6_sup_b004 rc=0 (BLOCK start=36 end=38 stop=ALIVE_UNHEALED) 23:35:40 load 11.88
+P6_rb_b004 after ALIVE_UNHEALED: rc=0 vs bitstream under .msk: 0 differing bits in 0 frames
+P6_sup_b005 rc=0 (BLOCK start=38 end=50 stop=ALIVE_UNHEALED) 23:39:48 load 9.33
+P6_rb_b005 after ALIVE_UNHEALED: rc=0 vs bitstream under .msk: 0 differing bits in 0 frames
+P6_sup_b006 rc=0 (BLOCK start=50 end=53 stop=ALIVE_UNHEALED) 23:41:36 load 11.97
+P6_rb_b006 after ALIVE_UNHEALED: rc=0 vs bitstream under .msk: 0 differing bits in 0 frames
+P6_sup_b007 rc=0 (BLOCK start=53 end=58 stop=BLIND) 23:43:39 load 11.23
+P6_rb_b007 after BLIND: rc=0 vs bitstream under .msk: 0 differing bits in 0 frames
+P6_sup_b008 rc=0 (BLOCK start=58 end=67 stop=BLIND) 23:46:38 load 6.62
+P6_rb_b008 after BLIND: rc=0 vs bitstream under .msk: 0 differing bits in 0 frames
+P6_sup_b009 rc=0 (BLOCK start=67 end=71 stop=DEAD) 23:48:27 load 5.77
+P6_rb_b009 after DEAD: rc=0 vs bitstream under .msk: 0 differing bits in 0 frames
+P6_sup_b010 rc=0 (BLOCK start=71 end=75 stop=BLIND) 23:50:07 load 6.05
+P6_rb_b010 after BLIND: rc=0 vs bitstream under .msk: 0 differing bits in 0 frames
+P6_sup_b011 rc=0 (BLOCK start=75 end=91 stop=CTRL_FP) 23:54:44 load 8.26
+P6_rb_b011 after CTRL_FP: rc=0 vs bitstream under .msk: 0 differing bits in 0 frames
+P6_sup_b012 rc=0 (BLOCK start=91 end=130 stop=BLIND) 00:05:09 load 6.65
+P6_rb_b012 after BLIND: rc=0 vs bitstream under .msk: 0 differing bits in 0 frames
+P6 budget reached at trial 130 of 140
+P6 trials done 2026-11-26 00:05:39  00:05:39 up 10:10,  1 user,  load average: 8.22, 7.56, 8.13: 130 of 140

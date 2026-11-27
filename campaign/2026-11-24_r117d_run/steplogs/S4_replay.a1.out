@@ -1,0 +1,2 @@
+replay rc=0
+S4 complete: 300 events; JTAG after replay rc=0; JTAG 20-event block rc=2

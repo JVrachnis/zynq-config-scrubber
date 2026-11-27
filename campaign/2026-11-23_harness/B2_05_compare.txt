@@ -1,0 +1,19 @@
+readback /home/jvra/Unipi/fpgaMaster/campaign/2026-11-23_harness/B2_05_rb_phantom_sweep.bin: 520453 words (5153.00 frames); bit sha256 21cb6453a8e0e6ad
+alignment candidates (score %, pad words): [(100.0, 101), (40.15, 0), (34.27, 99)]
+vs bitstream under .msk: 3 differing bits in 3 frames
+   by (half,col): 0/54:1 1/53:1 1/55:1
+   FAR 0x001B04 word  20 xor 0x00000008  [CFG-INT]
+   FAR 0x401A84 word  20 xor 0x00000008  [INT]
+   FAR 0x401B84 word  30 xor 0x00000010  [EDGE]
+EXPECT OK: diff is exactly the 3 expected word(s)
+readback /home/jvra/Unipi/fpgaMaster/campaign/2026-11-23_harness/B2_05_rb_phantom_sweep.bin: 520453 words (5153.00 frames); bit sha256 21cb6453a8e0e6ad
+alignment candidates (score %, pad words): [(99.99, 101), (40.21, 0), (34.42, 99)]
+vs bitstream (NO MASK: dynamic and unimplemented bits included): 35 differing bits in 7 frames
+   by (half,col): 0/54:1 1/19:32 1/53:1 1/55:1
+   FAR 0x001B04 word  20 xor 0x00000008  [CFG-INT]
+   FAR 0x4009A0 word  28 xor 0x000000FF  [dynamic]
+   FAR 0x4009A1 word  28 xor 0x000000FF  [dynamic]
+   FAR 0x4009A2 word  28 xor 0x000000FF  [dynamic]
+   FAR 0x4009A3 word  28 xor 0x000000FF  [dynamic]
+   FAR 0x401A84 word  20 xor 0x00000008  [INT]
+   FAR 0x401B84 word  30 xor 0x00000010  [EDGE]

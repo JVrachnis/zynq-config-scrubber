@@ -1,0 +1,4 @@
+21_sup_known_prod   prod   sup_known.tcl 3 0x401405 66 3 0x40150E 41 5 0x40158E 41 5
+21b_sup_known_s4    s4g64  sup_known.tcl 3 0x400D16 34 11 0x001508 24 13
+05c_supervised_prod prod   selfupset_sup_prod.tcl 200
+05d_supervised_s4   s4g64  selfupset_sup_s4g64.tcl 200

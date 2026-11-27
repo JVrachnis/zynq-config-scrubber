@@ -1,0 +1,25 @@
+## ICAPE2 inputs: driver cell (type)
+   CLK    <- const (None)
+   CSIB   <- const (None)
+   I[0]   <- const (None)
+   I[31]  <- const (None)
+   RDWRB  <- const (None)
+## fan-in two levels before the I-bus registers (driver cell pattern, type): count
+## INT columns used by the nets on ICAPE2 input pins (pip count per INT column): {'INT_L_X10': 85, 'INT_R_X9': 35, 'INT_L_X8': 21, 'INT_R_X11': 15, 'INT_L_X6': 14, 'INT_R_X7': 8, 'INT_R_X5': 4}
+## s4g64 signal nets with >=1 pip in INT_L_X18 (bottom, FAR 0x4015xx): 1219
+    839  scrubber/golden_par_mem
+    104  scrubber/syndr_handler
+     86  scrubber/algorithm
+     42  scrubber/calc_par_mem
+     13  scrubber/par_calculator
+      1  scrubber/alg_word_rd_data[30]
+      1  scrubber/alg_word_rd_data[27]
+      1  scrubber/alg_word_rd_data[25]
+      1  inject_data_out[26]
+      1  inject_data_out[17]
+## s4g64 signal nets with >=1 pip in INT_L_X18 (top, FAR 0x0015xx): 393
+    377  scrubber/golden_par_mem
+     13  scrubber/syndr_handler
+      1  scrubber/core_reset
+      1  scrubber/attr_r[7]
+      1  core_live[10]

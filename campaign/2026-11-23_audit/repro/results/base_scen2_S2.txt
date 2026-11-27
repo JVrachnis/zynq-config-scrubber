@@ -1,0 +1,26 @@
+### variant=base scen=2 S=2 G=64  (log: /tmp/claude-1000/rtl_audit/runs/base/scen2_S2G64.log)
+AUDIT VIOLATION never-write-worse: frame idx 36 written with 1187 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 36 written with 580 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 36 written with 570 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 36 written with 703 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 36 written with 568 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 36 written with 611 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 36 written with 652 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 36 written with 590 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 36 written with 650 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 36 written with 561 bits that were correct before
+AUDIT RESULT scen=2 S=2 [B idx36 adjacent double (last column)] t=1344255000000 fs commits=11 good=1 WORSE=10 noop=0 frames_dirty=0 skip_seen='0' init='1'
+AUDIT VIOLATION never-write-worse: frame idx 60 written with 1188 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 60 written with 602 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 60 written with 559 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 60 written with 626 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 60 written with 700 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 60 written with 605 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 60 written with 616 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 60 written with 628 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 60 written with 647 bits that were correct before
+AUDIT VIOLATION never-write-worse: frame idx 60 written with 608 bits that were correct before
+AUDIT RESULT scen=2 S=2 [B idx60 single bit (last column)] t=2494275000000 fs commits=22 good=2 WORSE=20 noop=0 frames_dirty=0 skip_seen='0' init='1'
+AUDIT RESULT scen=2 S=2 [control idx10 single bit (column 0)] t=2774295000000 fs commits=23 good=3 WORSE=20 noop=0 frames_dirty=0 skip_seen='0' init='1'
+==== AUDIT SCENARIO DONE ====
+    commits: 23  violations: 20

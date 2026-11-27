@@ -1,0 +1,1546 @@
+{
+    "ltx_root": {
+        "version": 4,
+        "minor": 0,
+        "ltx_data": [
+            {
+                "name": "EDA_PROBESET",
+                "active": true,
+                "debug_cores": [
+                    {
+                        "type": "XSDB_V3",
+                        "name": "dbg_hub",
+                        "spec": "labtools_xsdbm_v3",
+                        "clk_input_freq_hz": "100000000"
+                    },
+                    {
+                        "type": "ILA_V3",
+                        "name": "u_ila_0",
+                        "spec": "labtools_ila_v6",
+                        "core_location": {
+                            "user_chain": 1,
+                            "slave_index": 0,
+                            "bscan_switch_index": 0
+                        },
+                        "uuid": "23e7d65a79bc59f7bc47406c1714dfae",
+                        "pins": [
+                            {
+                                "name": "probe0",
+                                "id": 0,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 0,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/sh_busy",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe1",
+                                "id": 1,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 1,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/fifo_empty",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe2",
+                                "id": 2,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 2,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/start_error_correction",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe3",
+                                "id": 3,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 3,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/error_correction_done",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe4",
+                                "id": 4,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 4,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/alg_icap_req_i",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe5",
+                                "id": 5,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 5,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/alg_dbg_1",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/alg_dbg_1[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe6",
+                                "id": 6,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 6,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/alg_dbg_2",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/alg_dbg_2[1]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe7",
+                                "id": 7,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 7,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/alg_dbg_3",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/alg_dbg_3[2]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe8",
+                                "id": 8,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 8,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/alg_dbg_4",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/alg_dbg_4[3]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe9",
+                                "id": 9,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 9,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/alg_dbg_5",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/alg_dbg_5[4]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe10",
+                                "id": 10,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 10,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/alg_dbg_6",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/alg_dbg_6[5]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe11",
+                                "id": 11,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 11,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/alg_dbg_7",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/alg_dbg_7[6]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe12",
+                                "id": 12,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 12,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/alg_dbg",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/alg_dbg[7]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe13",
+                                "id": 13,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 13,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/skip_active",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe14",
+                                "id": 14,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 5,
+                                "portIndex": 14,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/injector/us_timer_reg_1",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/injector/us_timer_reg_1[5]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/injector/us_timer_reg_1[4]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/injector/us_timer_reg_1[3]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/injector/us_timer_reg_1[2]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/injector/us_timer_reg_1[1]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/injector/us_timer_reg_1[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe15",
+                                "id": 15,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 15,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/injector/us_timer_reg_2",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/injector/us_timer_reg_2[6]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe16",
+                                "id": 16,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 10,
+                                "portIndex": 16,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/injector/us_timer_reg",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/injector/us_timer_reg[17]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/injector/us_timer_reg[16]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/injector/us_timer_reg[15]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/injector/us_timer_reg[14]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/injector/us_timer_reg[13]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/injector/us_timer_reg[12]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/injector/us_timer_reg[11]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/injector/us_timer_reg[10]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/injector/us_timer_reg[9]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/injector/us_timer_reg[8]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/injector/us_timer_reg[7]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe17",
+                                "id": 17,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 17,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/fifo_read_mem",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe18",
+                                "id": 18,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 18,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/fifo_write_mem",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe19",
+                                "id": 19,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 19,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/mem_write",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe20",
+                                "id": 20,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 20,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/mem_read",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe21",
+                                "id": 21,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 21,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/start_parity_calc",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe22",
+                                "id": 22,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 22,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/pass_accepted",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe23",
+                                "id": 23,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 23,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/fifo_progempty",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe24",
+                                "id": 24,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 24,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/ep_had_write",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe25",
+                                "id": 25,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 25,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/fecc_eccerror_filt",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe26",
+                                "id": 26,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 26,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/fecc_syndromevalid",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe27",
+                                "id": 27,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 27,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/parity_calc_done",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe28",
+                                "id": 28,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 28,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/algorithm/algorithm/err_corr_fifo_write",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe29",
+                                "id": 29,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 29,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/algorithm/algorithm/err_corr_single_frame",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe30",
+                                "id": 30,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 30,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/algorithm/icap_if/correct_using_parity",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe31",
+                                "id": 31,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 31,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/icap_ctrl/start",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe32",
+                                "id": 32,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 32,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/hold_correction",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe33",
+                                "id": 33,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 33,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/test_freeze",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe34",
+                                "id": 34,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 34,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/fecc_eccerror",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe35",
+                                "id": 35,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 35,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/masked_hit",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe36",
+                                "id": 36,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 36,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/injector/Next_framme_ecc",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe37",
+                                "id": 37,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 37,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/injector/ecc_captured",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe38",
+                                "id": 38,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 1,
+                                "portIndex": 38,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/fail_cnt",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/fail_cnt[1]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/fail_cnt[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe39",
+                                "id": 39,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 6,
+                                "portIndex": 39,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/sm_last_a",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/sm_last_a[6]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/sm_last_a[5]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/sm_last_a[4]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/sm_last_a[3]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/sm_last_a[2]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/sm_last_a[1]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/sm_last_a[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe40",
+                                "id": 40,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 6,
+                                "portIndex": 40,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/sg_first_a",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/sg_first_a[6]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/sg_first_a[5]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/sg_first_a[4]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/sg_first_a[3]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/sg_first_a[2]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/sg_first_a[1]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/sg_first_a[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe41",
+                                "id": 41,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 5,
+                                "portIndex": 41,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/syndromes_in_group",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/syndromes_in_group[5]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/syndromes_in_group[4]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/syndromes_in_group[3]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/syndromes_in_group[2]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/syndromes_in_group[1]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/syndromes_in_group[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe42",
+                                "id": 42,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 1,
+                                "portIndex": 42,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/single_frame_subgroup_flag",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/single_frame_subgroup_flag[1]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/single_frame_subgroup_flag[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe43",
+                                "id": 43,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 1,
+                                "portIndex": 43,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/multiple_frame_subgroup_flag",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/multiple_frame_subgroup_flag[1]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/multiple_frame_subgroup_flag[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe44",
+                                "id": 44,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 6,
+                                "portIndex": 44,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/mem_wr_addr",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/mem_wr_addr[6]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/mem_wr_addr[5]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/mem_wr_addr[4]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/mem_wr_addr[3]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/mem_wr_addr[2]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/mem_wr_addr[1]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/mem_wr_addr[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe45",
+                                "id": 45,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 5,
+                                "portIndex": 45,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/mem_wr_data_1",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/mem_wr_data_1[31]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/mem_wr_data_1[30]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/mem_wr_data_1[29]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/mem_wr_data_1[28]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/mem_wr_data_1[27]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/mem_wr_data_1[26]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe46",
+                                "id": 46,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 12,
+                                "portIndex": 46,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/mem_wr_data",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/mem_wr_data[12]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/mem_wr_data[11]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/mem_wr_data[10]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/mem_wr_data[9]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/mem_wr_data[8]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/mem_wr_data[7]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/mem_wr_data[6]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/mem_wr_data[5]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/mem_wr_data[4]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/mem_wr_data[3]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/mem_wr_data[2]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/mem_wr_data[1]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/mem_wr_data[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe47",
+                                "id": 47,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 5,
+                                "portIndex": 47,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/err_frame_address",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/err_frame_address[5]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/err_frame_address[4]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/err_frame_address[3]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/err_frame_address[2]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/err_frame_address[1]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/err_frame_address[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe48",
+                                "id": 48,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 5,
+                                "portIndex": 48,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/err_frame_count",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/err_frame_count[5]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/err_frame_count[4]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/err_frame_count[3]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/err_frame_count[2]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/err_frame_count[1]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/err_frame_count[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe49",
+                                "id": 49,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 1,
+                                "portIndex": 49,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/single_frame_in_subgr",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/single_frame_in_subgr[1]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/single_frame_in_subgr[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe50",
+                                "id": 50,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 5,
+                                "portIndex": 50,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndromes_mem_offset",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndromes_mem_offset[5]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndromes_mem_offset[4]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndromes_mem_offset[3]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndromes_mem_offset[2]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndromes_mem_offset[1]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndromes_mem_offset[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe51",
+                                "id": 51,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 6,
+                                "portIndex": 51,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/err_frame_synword",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/err_frame_synword[6]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/err_frame_synword[5]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/err_frame_synword[4]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/err_frame_synword[3]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/err_frame_synword[2]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/err_frame_synword[1]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/err_frame_synword[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe52",
+                                "id": 52,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 4,
+                                "portIndex": 52,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/err_frame_synbit",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/err_frame_synbit[4]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/err_frame_synbit[3]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/err_frame_synbit[2]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/err_frame_synbit[1]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/err_frame_synbit[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe53",
+                                "id": 53,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 53,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/syndr_handler/odd_errors_in_frame",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe54",
+                                "id": 54,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 5,
+                                "portIndex": 54,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/algorithm/algorithm/err_corr_frame_address",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/algorithm/algorithm/err_corr_frame_address[5]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/algorithm/algorithm/err_corr_frame_address[4]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/algorithm/algorithm/err_corr_frame_address[3]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/algorithm/algorithm/err_corr_frame_address[2]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/algorithm/algorithm/err_corr_frame_address[1]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/algorithm/algorithm/err_corr_frame_address[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe55",
+                                "id": 55,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 5,
+                                "portIndex": 55,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/algorithm/algorithm/frames_counter",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/algorithm/algorithm/frames_counter[5]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/algorithm/algorithm/frames_counter[4]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/algorithm/algorithm/frames_counter[3]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/algorithm/algorithm/frames_counter[2]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/algorithm/algorithm/frames_counter[1]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/algorithm/algorithm/frames_counter[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe56",
+                                "id": 56,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 6,
+                                "portIndex": 56,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r_1",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r_1[6]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r_1[5]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r_1[4]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r_1[3]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r_1[2]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r_1[1]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r_1[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe57",
+                                "id": 57,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 9,
+                                "portIndex": 57,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r_2",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r_2[16]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r_2[15]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r_2[14]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r_2[13]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r_2[12]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r_2[11]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r_2[10]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r_2[9]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r_2[8]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r_2[7]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe58",
+                                "id": 58,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 58,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/attr_r[22]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe59",
+                                "id": 59,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 6,
+                                "portIndex": 59,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/icap_ctrl/frame_addr_1",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/icap_ctrl/frame_addr_1[6]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/icap_ctrl/frame_addr_1[5]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/icap_ctrl/frame_addr_1[4]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/icap_ctrl/frame_addr_1[3]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/icap_ctrl/frame_addr_1[2]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/icap_ctrl/frame_addr_1[1]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/icap_ctrl/frame_addr_1[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe60",
+                                "id": 60,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 9,
+                                "portIndex": 60,
+                                "nets": [
+                                    {
+                                        "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/icap_ctrl/frame_addr",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/icap_ctrl/frame_addr[16]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/icap_ctrl/frame_addr[15]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/icap_ctrl/frame_addr[14]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/icap_ctrl/frame_addr[13]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/icap_ctrl/frame_addr[12]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/icap_ctrl/frame_addr[11]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/icap_ctrl/frame_addr[10]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/icap_ctrl/frame_addr[9]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/icap_ctrl/frame_addr[8]"
+                                            },
+                                            {
+                                                "name": "scrubber_injection_i/scrubber_wrapper_0/inst/scrubber/icap_ctrl/frame_addr[7]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

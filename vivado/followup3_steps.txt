@@ -1,0 +1,8 @@
+16_loop40150E      prod   loop401405.tcl 0x40150E 41 0x00000020
+16b_loop40150E_test test   loop401405.tcl 0x40150E 41 0x00000020
+17a_freeze_s4      s4g64  campaign_freeze.tcl 1 fzA
+17b_freeze_s4      s4g64  campaign_freeze.tcl 1 fzB
+17c_freeze_s4      s4g64  campaign_freeze.tcl 1 fzC
+17d_freeze_prod    prod   campaign_freeze.tcl 1 fzP
+15b_S4_tail        s4g64  campaign_v2s.tcl 150 s4tail 131
+03d_prod_noself    prod   campaign_noself.tcl 148 prodns

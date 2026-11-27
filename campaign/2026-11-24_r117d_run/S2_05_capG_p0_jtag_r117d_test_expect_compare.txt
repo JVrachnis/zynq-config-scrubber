@@ -1,0 +1,10 @@
+readback /home/jvra/Unipi/fpgaMaster-int/campaign/2026-11-24_r117d_run/S2_05_capG_p0_jtag_r117d_test.bin: 520453 words (5153.00 frames); bit sha256 079b67a359195e93
+alignment candidates (score %, pad words): [(100.0, 101), (35.55, 0), (34.83, 99)]
+vs bitstream under .msk: 8 differing bits in 4 frames
+   by (half,col): 1/35:8
+   FAR 0x401186 word  73 xor 0x00000600  [INT]
+   FAR 0x401187 word  14 xor 0x00001800  [INT]
+   FAR 0x401188 word  84 xor 0x0C000000  [INT]
+   FAR 0x401189 word  88 xor 0x00060000  [INT]
+EXPECT OK: diff is exactly the 4 expected word(s)
+rb_compare rc=0

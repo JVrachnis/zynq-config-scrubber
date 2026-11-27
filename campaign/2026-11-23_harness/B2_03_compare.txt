@@ -1,0 +1,9 @@
+vs bitstream under .msk: 5 differing bits in 4 frames
+   by (half,col): 0/54:3 1/53:1 1/55:1
+   FAR 0x001B04 word  20 xor 0x00000008  [CFG-INT]
+   FAR 0x001B05 word  44 xor 0x00000018  [CFG-INT]
+   FAR 0x401A84 word  20 xor 0x00000008  [INT]
+   FAR 0x401B84 word  30 xor 0x00000010  [EDGE]
+   frame 0x400283: raw diff words []  nonzero words in readback: 0  masked bits: 3232/3232
+   frame 0x400F03: raw diff words []  nonzero words in readback: 0  masked bits: 3232/3232
+EXPECT OK: diff is exactly the 4 expected word(s)

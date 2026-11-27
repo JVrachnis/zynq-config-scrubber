@@ -1,0 +1,28 @@
+{
+ "bottom": 898494,
+ "cells": {
+  "AXI interconnect, reset, other": {
+   "FF": 459,
+   "LUT": 416,
+   "RAMB": 0
+  },
+  "scrubber core (inst/scrubber)": {
+   "FF": 2287,
+   "LUT": 3723,
+   "RAMB": 73
+  },
+  "wrapper + injector + test logic": {
+   "FF": 728,
+   "LUT": 488,
+   "RAMB": 1
+  }
+ },
+ "essential_block0": 1091036,
+ "essential_total": 1091073,
+ "share": {
+  "AXI interconnect, reset, other": 0.08522790216762473,
+  "scrubber core (inst/scrubber)": 0.7544589554535271,
+  "wrapper + injector + test logic": 0.1603131423788481
+ },
+ "top": 192542
+}

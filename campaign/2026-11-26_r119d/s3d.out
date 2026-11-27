@@ -1,0 +1,11 @@
+S3D start 2026-11-26 11:56:09  11:56:09 up 22:01,  1 user,  load average: 4.44, 5.50, 5.89
+S3_10 rc=0 11:59:03  11:59:03 up 22:04,  1 user,  load average: 5.63, 5.48, 5.81
+S3D class bits: 0x40148A:13:19 0x401490:47:4 0x40189A:46:19  (screen hits:  | pins block: 0x40189A:46:19
+0x40148A:13:19)
+S3_11 rc=0 12:00:58  12:00:58 up 22:06,  1 user,  load average: 5.40, 5.37, 5.73
+S3_12 rc=0 12:03:46  12:03:46 up 22:09,  1 user,  load average: 5.73, 5.43, 5.68
+vs bitstream under .msk: 0 differing bits in 0 frames
+EXPECT OK: diff is exactly the 0 expected word(s)
+rb_compare rc=0
+S3_13 rc=0 12:04:11
+S3D done 2026-11-26 12:04:11  12:04:11 up 22:09,  1 user,  load average: 4.96, 5.26, 5.62

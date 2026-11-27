@@ -1,0 +1,17 @@
+name: night_test
+revision: 9573965   (repo /home/jvra/Unipi/fpgaMaster-rebuild, branch HEAD)
+archived: 2026-11-23 16:47:26   bitstream mtime: 2026-09-03 23:49:32
+tool: vivado v2025.2 (64-bit)
+bit_payload_sha256: 199d81595d127392adc93d712589d5c41f51fc82aa7d9259be72f744d13efab6
+maps: ok (payload identical to night_test.bit)
+wns: 0.242
+files:
+  a90e4023dbcaf85ff11968e966aa6ba7a6fbae6c866f63febd91cbcb691a491f  night_test.bit
+  841bb96c371cf37702a4e447bf551ce98b0dc4903f57a3ef25895e376d2ded0e  night_test.ebd.xz
+  ff30e9050b901742ced4f349b2786a342c2d913554ccfa122f0c939f3d12be1d  night_test.ll.xz
+  a338e869310f1ed0284154617b6322af5403fd333f07e005c5d3c72c471b29ad  night_test_maps.log
+  7e1fe07101490a99cdc9ffc1bb3e28bd7e582ea8a6c11c2827abaec27e8196fc  night_test.msk
+  d674654f58674d6c96c1e7d55be9403d53f8f589d00339f96385d318e671be0e  night_test_routed.dcp
+  d6c2d2484f6b45cf0c54a7986fb8bc9080e6e983e5003f883caf98a7ed70c448  rtl.diff
+  db9422a4ca039bfecb166bbbb36a9f67dc581af6c08fbbebaa47adfadd38af3d  timing_summary.rpt
+  ff4b6d1f6fcbd032c32131c4e3fd5e47b095ad4bc72fac77d3147ac0d1ec5884  utilization.rpt

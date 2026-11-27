@@ -1,0 +1,1 @@
+# wd_targets: 5815 candidate bits near flip-flops matching 'scrubber/(scan_state|parity_calc/.*current_state|icap_ctrl/.*current_state|icap_arb/|scan_accepted|scan_start)' in ../builds/r117d_test_b606a3c+dirty/r117d_test.bit

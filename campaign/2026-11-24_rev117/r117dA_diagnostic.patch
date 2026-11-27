@@ -1,0 +1,14 @@
+diff --git a/rtl/v1.8/scrubber_ip.vhd b/rtl/v1.8/scrubber_ip.vhd
+index 9d85bf1..3b0fb9b 100644
+--- a/rtl/v1.8/scrubber_ip.vhd
++++ b/rtl/v1.8/scrubber_ip.vhd
+@@ -1601,7 +1601,8 @@ begin
+     scan_last_addr <= std_logic_vector(unsigned(end_frame_addr) - 1);
+   else
+     last := unsigned(end_frame_addr);
+-    last(6 downto 0) := to_unsigned(m - 1, 7);
++    -- DIAGNOSTIC r117dA (not a fix): take end_frame_addr itself as the last frame (0x401BA9 is the last REAL frame of column 55; the table's 43rd entry is the row pad frame)
++    -- last(6 downto 0) := to_unsigned(m - 1, 7);
+     scan_last_addr <= std_logic_vector(last);
+     scan_end_excl  <= std_logic_vector(last + 1);
+     -- synthesis translate_off

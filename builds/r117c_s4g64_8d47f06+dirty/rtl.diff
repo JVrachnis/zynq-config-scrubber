@@ -1,0 +1,16 @@
+diff --git a/rtl/v1.8/scrubber_ip_pkg.vhd b/rtl/v1.8/scrubber_ip_pkg.vhd
+index 277ccb9..e61aec4 100644
+--- a/rtl/v1.8/scrubber_ip_pkg.vhd
++++ b/rtl/v1.8/scrubber_ip_pkg.vhd
+@@ -51,7 +51,7 @@ constant masked_frames_c               : masked_frames_arr_t := (
+   0 => "00" & x"001C02",
+   1 => "00" & x"01EB9A"
+ );
+-constant subgroups_per_group_c         : integer := 2;
++constant subgroups_per_group_c         : integer := 4;
+ constant syndromes_mem_entries_c       : integer := 2*max_frames_per_group_c;  -- 2026-09-03: was a fixed 128; G=128 then hung the handler from the first entry (matrix S4G128). The bench always used 2*G.
+ constant scanned_groups_without_err_c  : integer := 128;
+ constant fault_injection_c             : boolean := true;
+diff --git a/vivado/scrubber2025/scrubber2025.srcs/utils_1/imports/synth_1/scrubber_wrapper.dcp b/vivado/scrubber2025/scrubber2025.srcs/utils_1/imports/synth_1/scrubber_wrapper.dcp
+index 41de8c5..f675990 100755
+Binary files a/vivado/scrubber2025/scrubber2025.srcs/utils_1/imports/synth_1/scrubber_wrapper.dcp and b/vivado/scrubber2025/scrubber2025.srcs/utils_1/imports/synth_1/scrubber_wrapper.dcp differ

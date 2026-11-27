@@ -1,0 +1,2 @@
+alignment of ebd vs r119d_test.bit (shift in words: score): +101:99.25%  +0:84.95%  +202:81.58%  -101:75.81%
+/home/jvra/Unipi/fpgaMaster-int/campaign/2026-11-26_r119d_run/lists/replay_events_S2_pne_r119d_test.tcl: 655 events: plantable 655

@@ -1,0 +1,19 @@
+readback /home/jvra/Unipi/fpgaMaster/vivado/../campaign/2026-11-23_harness/C11_rb_phantom_wide_s4g64.bin: 520453 words (5153.00 frames); bit sha256 21cb6453a8e0e6ad
+alignment candidates (score %, pad words): [(100.0, 101), (40.15, 0), (34.27, 99)]
+vs bitstream under .msk: 2 differing bits in 2 frames
+   by (half,col): 0/54:1 1/53:1
+   FAR 0x001B04 word  20 xor 0x00000008  [CFG-INT]
+   FAR 0x401A84 word  20 xor 0x00000008  [INT]
+   frame 0x400003: raw diff words []  nonzero words in readback: 0  masked bits: 3232/3232
+   frame 0x400283: raw diff words []  nonzero words in readback: 0  masked bits: 3232/3232
+   frame 0x400483: raw diff words []  nonzero words in readback: 0  masked bits: 3232/3232
+   frame 0x400603: raw diff words []  nonzero words in readback: 0  masked bits: 3232/3232
+   frame 0x400883: raw diff words []  nonzero words in readback: 0  masked bits: 3232/3232
+   frame 0x400E03: raw diff words []  nonzero words in readback: 0  masked bits: 3232/3232
+   frame 0x400F03: raw diff words []  nonzero words in readback: 0  masked bits: 3232/3232
+   frame 0x401083: raw diff words []  nonzero words in readback: 0  masked bits: 3232/3232
+   frame 0x000E03: raw diff words []  nonzero words in readback: 0  masked bits: 3232/3232
+   frame 0x000F83: raw diff words []  nonzero words in readback: 0  masked bits: 3232/3232
+   frame 0x001083: raw diff words []  nonzero words in readback: 0  masked bits: 3232/3232
+EXPECT OK: diff is exactly the 2 expected word(s)
+rb_compare rc=0

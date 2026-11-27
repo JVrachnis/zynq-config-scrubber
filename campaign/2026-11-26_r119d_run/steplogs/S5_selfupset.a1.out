@@ -1,0 +1,27 @@
+S5_sup_b001 rc=0 (BLOCK start=0 end=11 stop=DEAD) load 5.01 5.29 5.40
+S5_sup_b002 rc=0 (BLOCK start=11 end=19 stop=DEAD) load 4.46 5.15 5.33
+S5_sup_b003 rc=0 (BLOCK start=19 end=23 stop=BLIND) load 4.38 5.09 5.30
+S5_sup_b004 rc=0 (BLOCK start=23 end=32 stop=BLIND) load 6.13 5.24 5.30
+S5_sup_b005 rc=0 (BLOCK start=32 end=35 stop=BLIND) load 4.20 4.83 5.15
+S5_sup_b006 rc=0 (BLOCK start=35 end=123 stop=DEAD) load 3.74 4.45 4.75
+S5_sup_b007 rc=0 (BLOCK start=123 end=131 stop=BLIND) load 5.05 5.12 4.98
+S5_sup_b008 rc=0 (BLOCK start=131 end=172 stop=BLIND) load 4.75 4.84 4.95
+S5_sup_b009 rc=0 (BLOCK start=172 end=192 stop=DEAD) load 4.14 4.98 5.04
+S5_sup_b010 rc=0 (BLOCK start=192 end=233 stop=BLIND) load 4.67 5.75 5.53
+S5_sup_b011 rc=0 (BLOCK start=233 end=247 stop=BLIND) load 4.47 5.30 5.41
+S5_sup_b012 rc=0 (BLOCK start=247 end=292 stop=DEAD) load 5.90 5.22 5.29
+S5_sup_b013 rc=0 (BLOCK start=292 end=295 stop=BLIND) load 4.50 4.85 5.14
+S5_sup_b014 rc=0 (BLOCK start=295 end=327 stop=DEAD) load 4.72 4.81 5.01
+S5_sup_b015 rc=0 (BLOCK start=327 end=333 stop=BLIND) load 6.05 5.19 5.12
+S5_sup_b016 rc=0 (BLOCK start=333 end=339 stop=DEAD) load 5.14 4.98 5.05
+S5_sup_b017 rc=0 (BLOCK start=339 end=343 stop=BLIND) load 3.83 4.72 4.96
+S5_sup_b018 rc=0 (BLOCK start=343 end=349 stop=BLIND) load 3.69 4.63 4.91
+S5_sup_b019 rc=0 (BLOCK start=349 end=369 stop=DEAD) load 5.74 5.11 5.01
+S5_sup_b020 rc=0 (BLOCK start=369 end=375 stop=BLIND) load 5.04 5.18 5.05
+S5_sup_b021 rc=0 (BLOCK start=375 end=412 stop=BLIND) load 6.14 5.47 5.20
+S5_sup_b022 rc=0 (BLOCK start=412 end=417 stop=BLIND) load 5.33 5.39 5.20
+S5_sup_b023 rc=0 (BLOCK start=417 end=429 stop=BLIND) load 4.37 5.16 5.16
+S5_sup_b024 rc=0 (BLOCK start=429 end=453 stop=BLIND) load 4.36 5.07 5.18
+S5_sup_b025 rc=0 (BLOCK start=453 end=463 stop=BLIND) load 5.53 5.53 5.37
+S5_sup_b026 rc=0 (BLOCK start=463 end=500 stop=none) load 5.01 4.98 5.10
+S5 complete: 500 of 500 trials, VOID 0 %; blocks ended by a fatal / pin alarm this attempt: 25, JTAG baseline not clean / not obtained: 0

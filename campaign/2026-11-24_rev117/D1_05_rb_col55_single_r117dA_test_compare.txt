@@ -1,0 +1,7 @@
+readback /home/jvra/Unipi/fpgaMaster-int/campaign/2026-11-24_rev117/D1_05_rb_col55_single_r117dA_test.bin: 520453 words (5153.00 frames); bit sha256 7d8cbca320f76894
+alignment candidates (score %, pad words): [(100.0, 101), (38.32, 0), (36.65, 99)]
+vs bitstream under .msk: 1 differing bits in 1 frames
+   by (half,col): 1/55:1
+   FAR 0x401B84 word  30 xor 0x00000010  [EDGE]
+EXPECT FAILED: expected-but-absent []  unexpected [('0x401b84', 30, '0x10')] (1 words)
+rb_compare rc=1

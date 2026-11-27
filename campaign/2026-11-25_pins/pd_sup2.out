@@ -1,0 +1,11 @@
+PD start 2026-11-25 18:38:32  18:38:32 up  4:43,  1 user,  load average: 14.91, 20.79, 35.48
+PD_sup_b005 rc=0 (BLOCK start=89 end=92 stop=DEAD) 18:39:42 load 10.31
+PD_rb_b005 after DEAD: rc=0 vs bitstream under .msk: 0 differing bits in 0 frames
+PD_sup_b006 rc=0 (BLOCK start=92 end=100 stop=BLIND) 18:43:46 load 27.09
+PD_rb_b006 after BLIND: rc=0 vs bitstream under .msk: 0 differing bits in 0 frames
+PD_sup_b007 rc=0 (BLOCK start=100 end=106 stop=DEAD) 18:48:43 load 41.74
+PD_rb_b007 after DEAD: rc=0 vs bitstream under .msk: 0 differing bits in 0 frames
+PD_sup_b008 rc=0 (BLOCK start=106 end=134 stop=DEAD) 18:59:46 load 36.72
+PD_rb_b008 after DEAD: rc=0 vs bitstream under .msk: 0 differing bits in 0 frames
+PD_sup_b009 rc=0 (BLOCK start=134 end=140 stop=none) 19:03:01 load 40.10
+PD trials done 2026-11-25 19:03:01  19:03:01 up  5:08,  1 user,  load average: 40.10, 38.26, 36.94: 140 of 140

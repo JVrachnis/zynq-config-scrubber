@@ -1,0 +1,7 @@
+S2P start 2026-11-25 21:40:30  21:40:30 up  7:45,  1 user,  load average: 19.61, 24.02, 22.78
+S2_03 rc=0 21:56:19  21:56:19 up  8:01,  1 user,  load average: 18.45, 21.77, 23.40
+        ~~~~^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/jvra/Unipi/fpgaMaster-int/campaign/2026-11-25_rev119/S2_04_rb_after_stratA_r119_prod.bin'
+rb_compare rc=1
+S2_04 rc=1
+S2P done 2026-11-25 21:56:36  21:56:36 up  8:01,  1 user,  load average: 16.93, 21.23, 23.18

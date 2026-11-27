@@ -1,0 +1,20 @@
+diff --git a/sim/core_tb/core_tb.vhd b/sim/core_tb/core_tb.vhd
+index 21b78c8..ca27fab 100644
+--- a/sim/core_tb/core_tb.vhd
++++ b/sim/core_tb/core_tb.vhd
+@@ -955,6 +955,7 @@ begin
+     -- (a2) the same, landing while the correction write-back is in flight
+     wc0 := wr_commits;
+     inject(5, 10, x"00000008");
++    if core_live(5) = '1' then wait until core_live(5) = '0' for 100 us; end if;  -- merge fix: request of the PREVIOUS episode
+     if core_live(5) /= '1' then wait until core_live(5) = '1' for 3 ms; end if;
+     assert core_live(5) = '1' report "correction write never requested (a2)" severity failure;
+     inject(22, 30, x"00000040");
+@@ -974,6 +975,7 @@ begin
+     -- (b2) the same, landing while that frame's write-back is in flight
+     wc0 := wr_commits;
+     inject(9, 15, x"00000010");
++    if core_live(5) = '1' then wait until core_live(5) = '0' for 100 us; end if;  -- merge fix: request of the PREVIOUS episode
+     if core_live(5) /= '1' then wait until core_live(5) = '1' for 3 ms; end if;
+     assert core_live(5) = '1' report "correction write never requested (b2)" severity failure;
+     inject(9, 70, x"00000200");

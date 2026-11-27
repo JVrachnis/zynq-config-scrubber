@@ -1,0 +1,7 @@
+./wd_repro:error: bound check failure at wd_repro.vhd:58
+  instance: .wd_repro(tb).watchdog_p
+./wd_repro:error: simulation failed
+wd_repro.vhd:69:5:@3000ms:(report note): WD RESULT timeout=268435456 hw_wrap=true after 3000000000000000 fs of a hung scrubber: wd_fires=0
+wd_repro.vhd:53:9:@83886080ns:(report note): WATCHDOG fired at 83886080000000 fs
+wd_repro.vhd:53:9:@167772330ns:(report note): WATCHDOG fired at 167772330000000 fs
+wd_repro.vhd:69:5:@200ms:(report note): WD RESULT timeout=8388608 hw_wrap=false after 200000000000000 fs of a hung scrubber: wd_fires=2

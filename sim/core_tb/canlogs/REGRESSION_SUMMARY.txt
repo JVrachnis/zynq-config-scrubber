@@ -1,0 +1,20 @@
+Rev. 1.19b regression chain finished 2026-11-25 20:20:43
+S2G64 geom1: 2 64 PASS geom 1 AUDIT: 340 write-backs; 0 made a frame worse (0 of them in 0 XFAIL che
+S4G64 geom0: 4 64 PASS geom 0 AUDIT: 341 write-backs; 0 made a frame worse (0 of them in 0 XFAIL che
+S4G64 geom1: 4 64 PASS geom 1 AUDIT: 348 write-backs; 0 made a frame worse (0 of them in 0 XFAIL che
+alg_regress REF=HEAD: SUMMARY: 48 passed, 0 failed, 4 known limitation (XFAIL), 1 skipped  (RTL = HEAD)
+
+SKIP h1 garbage parity (D1 left active, last column): no bad write allowed :: D1 is already fixed in this RTL, the case cannot be staged
+XFAIL i3 residual hole: masked frame changed with a ZERO-syndrome pattern, then a double (whole-frame write) :: commits=1 good=0 worse=1 noop=0 dirty=1 rate=0 s
+XFAIL k2 KNOWN LIMITATION: invisible frame, then a double in its subgroup: whole-frame write imports the invisible bits :: commits=1 good=0 worse=1 noop=0 dirty
+XFAIL k4 KNOWN LIMITATION: invisible frame, then a single at one of its bit positions: parity fallback imports :: commits=1 good=0 worse=1 noop=0 dirty=2 rate=0
+XFAIL k5 KNOWN LIMITATION: invisible frame, then an unlocated three-bit error in its subgroup: whole-frame write imports :: commits=1 good=0 worse=1 noop=0 dirt
+== /home/jvra/Unipi/fpgaMaster-canary/sim/core_tb/canlogs/core_tb_S2_G64_geom1.log
+core_tb.vhd:2560:5:@127011015ns:(report note): AUDIT: 340 write-backs; 0 made a frame worse (0 of them in 0 XFAIL check(s)); 0 changed nothing; XPASS: 0
+core_tb.vhd:2574:7:@127011015ns:(report note): ==== CORE CLOSED-LOOP TB: ALL CHECKS PASSED ====
+== /home/jvra/Unipi/fpgaMaster-canary/sim/core_tb/canlogs/core_tb_S4_G64_geom0.log
+core_tb.vhd:2560:5:@120704545ns:(report note): AUDIT: 341 write-backs; 0 made a frame worse (0 of them in 0 XFAIL check(s)); 0 changed nothing; XPASS: 0
+core_tb.vhd:2574:7:@120704545ns:(report note): ==== CORE CLOSED-LOOP TB: ALL CHECKS PASSED ====
+== /home/jvra/Unipi/fpgaMaster-canary/sim/core_tb/canlogs/core_tb_S4_G64_geom1.log
+core_tb.vhd:2560:5:@127201535ns:(report note): AUDIT: 348 write-backs; 0 made a frame worse (0 of them in 0 XFAIL check(s)); 0 changed nothing; XPASS: 0
+core_tb.vhd:2574:7:@127201535ns:(report note): ==== CORE CLOSED-LOOP TB: ALL CHECKS PASSED ====

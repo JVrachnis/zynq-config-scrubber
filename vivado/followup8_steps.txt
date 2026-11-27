@@ -1,0 +1,8 @@
+24_sup_known_prod   prod   sup_known.tcl 20 0x40150E 41 5 0x40158E 41 5
+24b_sup_known_s4    s4g64  sup_known.tcl 20 0x001508 24 13
+24c_sup_known_test  test   sup_known.tcl 20 0x40150E 44 11
+25a_prod_tail140    prod   campaign_v3.tcl 150 pt140a 140
+25b_prod_tail140    prod   campaign_v3.tcl 150 pt140b 140
+25c_prod_tail140    prod   campaign_v3.tcl 150 pt140c 140
+25d_prod_tail140    prod   campaign_v3.tcl 150 pt140d 140
+25e_prod_tail140    prod   campaign_v3.tcl 150 pt140e 140

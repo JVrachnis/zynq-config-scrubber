@@ -1,0 +1,97 @@
+
+== 0x401405 w66 b3  {'block': 0, 'half': 1, 'row': 0, 'col': 40, 'minor': 5}
+   tile CLBLL_L_X16Y32 (CLBLL_L) tile-relative bit 05_35: 0 known feature(s) use it
+   tile INT_L_X16Y32 (INT_L) tile-relative bit 05_35: 4 known feature(s) use it: WW4BEG2 (destinations)
+   [test ] bit=1->0; dest mux now: ['INT_L.WW4BEG2.NE2END2']; features lost: ['INT_L.WW4BEG2.NE2END2']; gained: []
+            WW4BEG2: mux bits set after flip = ['02_33']
+   [prod ] bit=0->1; dest mux now: ['INT_L.WW4BEG2.LOGIC_OUTS_L20']; features lost: []; gained: ['INT_L.WW4BEG2.NN6END2']
+            WW4BEG2: mux bits set after flip = ['04_34', '05_35', '06_32']
+   [s4g64] bit=0->1; dest mux now: UNUSED; features lost: []; gained: []
+            WW4BEG2: mux bits set after flip = ['05_35']
+
+== 0x40150E w41 b5  {'block': 0, 'half': 1, 'row': 0, 'col': 42, 'minor': 14}
+   tile BRAM_L_X18Y20 (BRAM_L) tile-relative bit 14_37: 0 known feature(s) use it
+   tile INT_L_X18Y20 (INT_L) tile-relative bit 14_37: 5 known feature(s) use it: EL1BEG1 (destinations)
+   [test ] bit=0->1; dest mux now: ['INT_L.EL1BEG1.NR1END2']; features lost: []; gained: ['INT_L.EL1BEG1.LOGIC_OUTS_L6']
+            EL1BEG1: mux bits set after flip = ['07_36', '13_37', '14_37']
+   [prod ] bit=1->0; dest mux now: ['INT_L.EL1BEG1.LOGIC_OUTS_L2']; features lost: ['INT_L.EL1BEG1.LOGIC_OUTS_L2']; gained: []
+            EL1BEG1: mux bits set after flip = ['11_37']
+   [s4g64] bit=0->1; dest mux now: ['INT_L.EL1BEG1.NW2END2']; features lost: []; gained: ['INT_L.EL1BEG1.LOGIC_OUTS_L16']
+            EL1BEG1: mux bits set after flip = ['08_36', '14_37', '15_37']
+
+== 0x40150F w41 b5  {'block': 0, 'half': 1, 'row': 0, 'col': 42, 'minor': 15}
+   tile BRAM_L_X18Y20 (BRAM_L) tile-relative bit 15_37: 0 known feature(s) use it
+   tile INT_L_X18Y20 (INT_L) tile-relative bit 15_37: 5 known feature(s) use it: EL1BEG1 (destinations)
+   [test ] bit=0->1; dest mux now: ['INT_L.EL1BEG1.NR1END2']; features lost: []; gained: ['INT_L.EL1BEG1.EE2END2']
+            EL1BEG1: mux bits set after flip = ['07_36', '13_37', '15_37']
+   [prod ] bit=0->1; dest mux now: ['INT_L.EL1BEG1.LOGIC_OUTS_L2']; features lost: []; gained: ['INT_L.EL1BEG1.SE2END2']
+            EL1BEG1: mux bits set after flip = ['11_37', '14_37', '15_37']
+   [s4g64] bit=1->0; dest mux now: ['INT_L.EL1BEG1.NW2END2']; features lost: ['INT_L.EL1BEG1.NW2END2']; gained: []
+            EL1BEG1: mux bits set after flip = ['08_36']
+
+== 0x40158E w41 b5  {'block': 0, 'half': 1, 'row': 0, 'col': 43, 'minor': 14}
+   tile CLBLL_R_X19Y20 (CLBLL_R) tile-relative bit 14_37: 0 known feature(s) use it
+   tile INT_R_X19Y20 (INT_R) tile-relative bit 14_37: 5 known feature(s) use it: EL1BEG1 (destinations)
+   [test ] bit=0->1; dest mux now: UNUSED; features lost: []; gained: []
+            EL1BEG1: mux bits set after flip = ['14_37']
+   [prod ] bit=0->1; dest mux now: ['INT_R.EL1BEG1.LOGIC_OUTS14']; features lost: []; gained: ['INT_R.EL1BEG1.LOGIC_OUTS10']
+            EL1BEG1: mux bits set after flip = ['10_37', '13_37', '14_37']
+   [s4g64] bit=0->1; dest mux now: ['INT_R.EL1BEG1.EE2END2']; features lost: []; gained: ['INT_R.EL1BEG1.LOGIC_OUTS6']
+            EL1BEG1: mux bits set after flip = ['07_36', '14_37', '15_37']
+
+== 0x40150E w65 b3  {'block': 0, 'half': 1, 'row': 0, 'col': 42, 'minor': 14}
+   tile BRAM_L_X18Y30 (BRAM_L) tile-relative bit 14_131: 0 known feature(s) use it
+   tile INT_L_X18Y32 (INT_L) tile-relative bit 14_03: 5 known feature(s) use it: WR1BEG1 (destinations)
+   [test ] bit=0->1; dest mux now: UNUSED; features lost: []; gained: []
+            WR1BEG1: mux bits set after flip = ['14_03']
+   [prod ] bit=0->1; dest mux now: ['INT_L.WR1BEG1.NE6END0']; features lost: []; gained: ['INT_L.WR1BEG1.LOGIC_OUTS_L4']
+            WR1BEG1: mux bits set after flip = ['07_02', '12_03', '14_03']
+   [s4g64] bit=0->1; dest mux now: UNUSED; features lost: []; gained: []
+            WR1BEG1: mux bits set after flip = ['14_03']
+
+== 0x40150E w20 b3  {'block': 0, 'half': 1, 'row': 0, 'col': 42, 'minor': 14}
+   tile BRAM_L_X18Y10 (BRAM_L) tile-relative bit 14_03: 0 known feature(s) use it
+   tile INT_L_X18Y10 (INT_L) tile-relative bit 14_03: 5 known feature(s) use it: WR1BEG1 (destinations)
+   [test ] bit=0->1; dest mux now: UNUSED; features lost: []; gained: []
+            WR1BEG1: mux bits set after flip = ['14_03']
+   [prod ] bit=1->0; dest mux now: ['INT_L.WR1BEG1.LOGIC_OUTS_L8']; features lost: ['INT_L.WR1BEG1.LOGIC_OUTS_L8']; gained: []
+            WR1BEG1: mux bits set after flip = ['10_03']
+   [s4g64] bit=0->1; dest mux now: UNUSED; features lost: []; gained: []
+            WR1BEG1: mux bits set after flip = ['14_03']
+
+== 0x40150E w44 b11  {'block': 0, 'half': 1, 'row': 0, 'col': 42, 'minor': 14}
+   tile BRAM_L_X18Y20 (BRAM_L) tile-relative bit 14_139: 0 known feature(s) use it
+   tile INT_L_X18Y22 (INT_L) tile-relative bit 14_11: 5 known feature(s) use it: ER1BEG1 (destinations)
+   [test ] bit=1->0; dest mux now: ['INT_L.ER1BEG1.LOGIC_OUTS_L8']; features lost: ['INT_L.ER1BEG1.LOGIC_OUTS_L8']; gained: []
+            ER1BEG1: mux bits set after flip = ['10_11']
+   [prod ] bit=0->1; dest mux now: ['INT_L.ER1BEG1.ER1END0']; features lost: []; gained: ['INT_L.ER1BEG1.LOGIC_OUTS_L18']
+            ER1BEG1: mux bits set after flip = ['08_10', '13_11', '14_11']
+   [s4g64] bit=1->0; dest mux now: ['INT_L.ER1BEG1.LOGIC_OUTS_L4']; features lost: ['INT_L.ER1BEG1.LOGIC_OUTS_L4']; gained: []
+            ER1BEG1: mux bits set after flip = ['07_10']
+
+== 0x400D16 w34 b11  {'block': 0, 'half': 1, 'row': 0, 'col': 26, 'minor': 22}
+   tile CLBLM_L_X8Y17 (CLBLM_L) tile-relative bit 22_11: 0 known feature(s) use it
+   tile INT_L_X8Y17 (INT_L) tile-relative bit 22_11: 24 known feature(s) use it: IMUX_L17 (destinations)
+   [test ] bit=0->1; dest mux now: ['INT_L.IMUX_L17.ER1END0']; features lost: ['INT_L.IMUX_L17.ER1END0']; gained: []
+            IMUX_L17: mux bits set after flip = ['16_11', '22_11', '23_11', '24_11', '25_11']
+   [prod ] bit=1->0; dest mux now: ['INT_L.IMUX_L17.WL1END0']; features lost: ['INT_L.IMUX_L17.WL1END0']; gained: []
+            IMUX_L17: mux bits set after flip = ['16_11', '24_11', '25_11']
+   [s4g64] bit=0->1; dest mux now: ['INT_L.IMUX_L17.LOGIC_OUTS_L4']; features lost: ['INT_L.IMUX_L17.LOGIC_OUTS_L4']; gained: []
+            IMUX_L17: mux bits set after flip = ['20_11', '22_11', '23_11', '24_11', '25_11']
+
+== 0x001508 w24 b13  {'block': 0, 'half': 0, 'row': 0, 'col': 42, 'minor': 8}
+   tile BRAM_L_X18Y60 (BRAM_L) tile-relative bit 08_141: 0 known feature(s) use it
+   tile INT_L_X18Y62 (INT_L) tile-relative bit 08_13: 4 known feature(s) use it: WL1BEG_N3 (destinations)
+   [test ] bit=0->1; dest mux now: UNUSED; features lost: []; gained: []
+            WL1BEG_N3: mux bits set after flip = ['08_13']
+   [prod ] bit=0->1; dest mux now: UNUSED; features lost: []; gained: []
+            WL1BEG_N3: mux bits set after flip = ['08_13']
+   [s4g64] bit=0->1; dest mux now: ['INT_L.WL1BEG_N3.LOGIC_OUTS_L0']; features lost: []; gained: ['INT_L.WL1BEG_N3.LOGIC_OUTS_L22']
+            WL1BEG_N3: mux bits set after flip = ['08_13', '11_13', '14_13']
+
+== 0x40111B w33 b27  {'block': 0, 'half': 1, 'row': 0, 'col': 34, 'minor': 27}
+   tile CFG_CENTER_MID_X67Y32 (CFG_CENTER_MID) tile-relative bit 27_1083: 0 known feature(s) use it
+   tile INT_L_X10Y16 (INT_L) tile-relative bit 27_59: 0 known feature(s) use it
+
+== 0x001308 w50 b18  {'block': 0, 'half': 0, 'row': 0, 'col': 38, 'minor': 8}
+   tile HCLK_L_X79Y78 (HCLK_L) tile-relative bit 08_18: 0 known feature(s) use it

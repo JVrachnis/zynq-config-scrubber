@@ -1,0 +1,17 @@
+name: night_prod
+revision: 9573965   (repo /home/jvra/Unipi/fpgaMaster-rebuild, branch HEAD)
+archived: 2026-11-23 16:58:37   bitstream mtime: 2026-09-03 23:51:41
+tool: vivado v2025.2 (64-bit)
+bit_payload_sha256: ebf8ed3cde951cc3ef10e98271776613f8143c8f4c111a2a0e1b30184726980b
+maps: ok (payload identical to night_prod.bit)
+wns: 0.448
+files:
+  dede06873168946c9e5b279c6e3a610e9ba418409d5b06e31fa04e825ddee8c3  night_prod.bit
+  96e5e55817c6f5b76cb071fe319e675b6b2c4c45d6411f6c03f2a269662c5ddf  night_prod.ebd.xz
+  833752376bf2834f453c905e9800beb155c4f3b05d0ce9fe3922424f4ff088d3  night_prod.ll.xz
+  76e7112edc4d666a0ca8c4a79e6a0ad7544b6dc66ba19c35fa724f3bb2a60f85  night_prod_maps.log
+  1c5995127aa19c1ab6210de30d8c6c964754242c1cb775de48e65085b34b2ce6  night_prod.msk
+  f05b0147152e952b57e43f794e71d495cf3b8d4a901e8929257e6b9a8ad53ea0  night_prod_routed.dcp
+  2cf871e6913f1086d488438e753460efa0e4ada90421343077b9319736ab743d  rtl.diff
+  deb28a540b5dd2ce9ae3210acae89c535df6a7c325a50ef010271ea4bdc04050  timing_summary.rpt
+  731e5b25e9be73c21afa0516bb8086aed3abd2da74e7e26949a31f38f3b3c67a  utilization.rpt

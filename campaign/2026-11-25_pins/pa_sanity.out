@@ -1,0 +1,9 @@
+PA start 2026-11-25 17:23:31  17:23:31 up  3:28,  1 user,  load average: 4.86, 5.90, 7.23
+PA_01 rc=0 17:25:31  17:25:31 up  3:30,  1 user,  load average: 4.57, 5.46, 6.91
+vs bitstream under .msk: 0 differing bits in 0 frames
+EXPECT OK: diff is exactly the 0 expected word(s)
+rb_compare rc=0
+PA_02 rc=0 17:26:07
+PA_03 rc=0 17:28:30  17:28:30 up  3:33,  1 user,  load average: 16.41, 9.81, 8.30
+PB_01 rc=0 17:28:53  17:28:53 up  3:34,  1 user,  load average: 15.64, 10.15, 8.45
+PA done 2026-11-25 17:28:53  17:28:53 up  3:34,  1 user,  load average: 15.64, 10.15, 8.45

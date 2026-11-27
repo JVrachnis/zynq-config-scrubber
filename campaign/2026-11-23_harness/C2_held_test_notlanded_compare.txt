@@ -1,0 +1,87 @@
+readback /home/jvra/Unipi/fpgaMaster/campaign/2026-11-23_harness/C2_held_test_notlanded.bin: 520453 words (5153.00 frames); bit sha256 a90e4023dbcaf85f
+alignment candidates (score %, pad words): [(100.0, 101), (39.66, 0), (36.36, 99)]
+vs bitstream under .msk: 276 differing bits in 20 frames
+   by (half,col): 0/55:262 1/46:4 1/51:4 1/52:6
+   FAR 0x001B86 word   0 xor 0x00000040  [EDGE]
+   FAR 0x001B87 word   0 xor 0x00000020  [EDGE]
+   FAR 0x001B96 word 100 xor 0x00100000  [EDGE]
+   FAR 0x001B97 word 100 xor 0x00100000  [EDGE]
+   FAR 0x001BA0 word  85 xor 0x80000000  [EDGE]
+   FAR 0x001BA0 word  99 xor 0x30000000  [EDGE]
+   FAR 0x001BA1 word   0 xor 0x10000800  [EDGE]
+   FAR 0x001BA1 word   1 xor 0x03004000  [EDGE]
+   FAR 0x001BA1 word   2 xor 0x02321010  [EDGE]
+   FAR 0x001BA1 word   3 xor 0x0D0A8000  [EDGE]
+   FAR 0x001BA1 word   4 xor 0x00000898  [EDGE]
+   FAR 0x001BA1 word   5 xor 0x08C11001  [EDGE]
+   FAR 0x001BA1 word   6 xor 0x01005002  [EDGE]
+   FAR 0x001BA1 word   7 xor 0x210C2224  [EDGE]
+   FAR 0x001BA1 word   8 xor 0x20108002  [EDGE]
+   FAR 0x001BA1 word   9 xor 0x03014304  [EDGE]
+   FAR 0x001BA1 word  10 xor 0x040A0060  [EDGE]
+   FAR 0x001BA1 word  11 xor 0x00042040  [EDGE]
+   FAR 0x001BA1 word  12 xor 0x00000020  [EDGE]
+   FAR 0x001BA1 word  13 xor 0x04400000  [EDGE]
+   FAR 0x001BA1 word  14 xor 0x00200014  [EDGE]
+   FAR 0x001BA1 word  15 xor 0x42044010  [EDGE]
+   FAR 0x001BA1 word  16 xor 0x09808406  [EDGE]
+   FAR 0x001BA1 word  17 xor 0x80800002  [EDGE]
+   FAR 0x001BA1 word  18 xor 0x40008000  [EDGE]
+   FAR 0x001BA1 word  19 xor 0x00088588  [EDGE]
+   FAR 0x001BA1 word  20 xor 0x00030808  [EDGE]
+   FAR 0x001BA1 word  21 xor 0x00212000  [EDGE]
+   FAR 0x001BA1 word  22 xor 0x003000E0  [EDGE]
+   FAR 0x001BA1 word  23 xor 0x00000800  [EDGE]
+   FAR 0x001BA1 word  24 xor 0x48020102  [EDGE]
+   FAR 0x001BA1 word  25 xor 0x00008040  [EDGE]
+   FAR 0x001BA1 word  26 xor 0x40000200  [EDGE]
+   FAR 0x001BA1 word  27 xor 0x08042080  [EDGE]
+   FAR 0x001BA1 word  28 xor 0x10000000  [EDGE]
+   FAR 0x001BA1 word  29 xor 0x10200001  [EDGE]
+   FAR 0x001BA1 word  30 xor 0x00212000  [EDGE]
+   FAR 0x001BA1 word  32 xor 0x08100000  [EDGE]
+   FAR 0x001BA1 word  37 xor 0x01000008  [EDGE]
+   FAR 0x001BA1 word  41 xor 0x00080000  [EDGE]
+   FAR 0x001BA1 word  62 xor 0x00400000  [EDGE]
+   FAR 0x001BA1 word  63 xor 0x00004000  [EDGE]
+   FAR 0x001BA1 word  64 xor 0x00008000  [EDGE]
+   FAR 0x001BA1 word  66 xor 0x80000000  [EDGE]
+   FAR 0x001BA1 word  67 xor 0x80300000  [EDGE]
+   FAR 0x001BA1 word  68 xor 0x30008100  [EDGE]
+   FAR 0x001BA1 word  69 xor 0x00082448  [EDGE]
+   FAR 0x001BA1 word  70 xor 0x01104000  [EDGE]
+   FAR 0x001BA1 word  71 xor 0x04020008  [EDGE]
+   FAR 0x001BA1 word  72 xor 0x04104000  [EDGE]
+   FAR 0x001BA1 word  73 xor 0x0C100C04  [EDGE]
+   FAR 0x001BA1 word  74 xor 0x08210011  [EDGE]
+   FAR 0x001BA1 word  75 xor 0x04229010  [EDGE]
+   FAR 0x001BA1 word  76 xor 0x00001009  [EDGE]
+   FAR 0x001BA1 word  77 xor 0x05100002  [EDGE]
+   FAR 0x001BA1 word  78 xor 0x00018420  [EDGE]
+   FAR 0x001BA1 word  79 xor 0x0400000A  [EDGE]
+   FAR 0x001BA1 word  82 xor 0x61000000  [EDGE]
+   FAR 0x001BA1 word  83 xor 0x00400000  [EDGE]
+   FAR 0x001BA1 word  84 xor 0x00080000  [EDGE]
+   ... 32 more words
+   frame 0x001B86: raw diff words [(0, '0x40')]  nonzero words in readback: 1  masked bits: 18/3232
+   frame 0x001B87: raw diff words [(0, '0x20')]  nonzero words in readback: 1  masked bits: 18/3232
+   frame 0x001B96: raw diff words [(100, '0x100000')]  nonzero words in readback: 1  masked bits: 18/3232
+   frame 0x001B97: raw diff words [(100, '0x100000')]  nonzero words in readback: 1  masked bits: 18/3232
+   frame 0x001BA0: raw diff words [(85, '0x80000000'), (99, '0x30000000')]  nonzero words in readback: 2  masked bits: 0/3232
+   frame 0x001BA1: raw diff words [(0, '0x10000800'), (1, '0x3004000'), (2, '0x2321010'), (3, '0xd0a8000'), (4, '0x898'), (5, '0x8c11001'), (6, '0x1005002'), (7, '0x210c2224'), (8, '0x20108002'), (9, '0x3014304'), (10, '0x40a0060'), (11, '0x42040'), (12, '0x20'), (13, '0x4400000'), (14, '0x200014'), (15, '0x42044010'), (16, '0x9808406'), (17, '0x80800002'), (18, '0x40008000'), (19, '0x88588'), (20, '0x30808'), (21, '0x212000'), (22, '0x3000e0'), (23, '0x800'), (24, '0x48020102'), (25, '0x8040'), (26, '0x40000200'), (27, '0x8042080'), (28, '0x10000000'), (29, '0x10200001'), (30, '0x212000'), (32, '0x8100000'), (37, '0x1000008'), (41, '0x80000'), (62, '0x400000'), (63, '0x4000'), (64, '0x8000'), (66, '0x80000000'), (67, '0x80300000'), (68, '0x30008100'), (69, '0x82448'), (70, '0x1104000'), (71, '0x4020008'), (72, '0x4104000'), (73, '0xc100c04'), (74, '0x8210011'), (75, '0x4229010'), (76, '0x1009'), (77, '0x5100002'), (78, '0x18420'), (79, '0x400000a'), (82, '0x61000000'), (83, '0x400000'), (84, '0x80000'), (85, '0x30000022'), (86, '0x8240300'), (87, '0x400002'), (88, '0x10003382'), (89, '0x20500800'), (90, '0x10093101'), (91, '0x244014'), (93, '0xe040000a'), (94, '0x300180'), (95, '0xa000010'), (96, '0x9000010'), (97, '0x2008020'), (98, '0x2800008'), (99, '0x60009284'), (100, '0x10000000')]  nonzero words in readback: 69  masked bits: 0/3232
+   frame 0x001BA2: raw diff words [(15, '0x100'), (25, '0x200')]  nonzero words in readback: 2  masked bits: 0/3232
+   frame 0x001BA3: raw diff words [(15, '0x200'), (25, '0x100'), (85, '0x10000000')]  nonzero words in readback: 3  masked bits: 0/3232
+   frame 0x40170A: raw diff words [(55, '0x40000000')]  nonzero words in readback: 32  masked bits: 18/3232
+   frame 0x40170B: raw diff words [(55, '0x40000000')]  nonzero words in readback: 43  masked bits: 18/3232
+   frame 0x40171A: raw diff words [(75, '0x40000000')]  nonzero words in readback: 1  masked bits: 18/3232
+   frame 0x40171B: raw diff words [(75, '0x80000000')]  nonzero words in readback: 1  masked bits: 18/3232
+   frame 0x40199A: raw diff words [(70, '0x8000000')]  nonzero words in readback: 6  masked bits: 18/3232
+   frame 0x40199B: raw diff words [(70, '0x10000000')]  nonzero words in readback: 6  masked bits: 18/3232
+   frame 0x4019A0: raw diff words [(82, '0x400')]  nonzero words in readback: 19  masked bits: 18/3232
+   frame 0x4019A1: raw diff words [(82, '0x800')]  nonzero words in readback: 18  masked bits: 18/3232
+   frame 0x401A00: raw diff words [(40, '0x4000')]  nonzero words in readback: 6  masked bits: 0/3232
+   frame 0x401A01: raw diff words [(40, '0x2000')]  nonzero words in readback: 6  masked bits: 0/3232
+   frame 0x401A1A: raw diff words [(35, '0xc00000')]  nonzero words in readback: 1  masked bits: 18/3232
+   frame 0x401A1B: raw diff words [(35, '0xc00000')]  nonzero words in readback: 1  masked bits: 18/3232
+EXPECT FAILED: expected-but-absent [('0x1ba1', 99, '0x60000000')]  unexpected [('0x1ba1', 0, '0x10000800'), ('0x1ba1', 1, '0x3004000'), ('0x1ba1', 2, '0x2321010'), ('0x1ba1', 3, '0xd0a8000'), ('0x1ba1', 4, '0x898'), ('0x1ba1', 5, '0x8c11001'), ('0x1ba1', 6, '0x1005002'), ('0x1ba1', 7, '0x210c2224'), ('0x1ba1', 8, '0x20108002'), ('0x1ba1', 9, '0x3014304')] (69 words)
+rb_compare rc=1

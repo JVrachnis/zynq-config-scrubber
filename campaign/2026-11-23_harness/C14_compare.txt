@@ -1,0 +1,5 @@
+readback ../campaign/2026-11-23_harness/C14_rb_final_state.bin: 520453 words (5153.00 frames); bit sha256 21cb6453a8e0e6ad
+alignment candidates (score %, pad words): [(100.0, 101), (40.15, 0), (34.27, 99)]
+vs bitstream under .msk: 0 differing bits in 0 frames
+EXPECT OK: diff is exactly the 0 expected word(s)
+rc=0

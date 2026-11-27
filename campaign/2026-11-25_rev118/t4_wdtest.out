@@ -1,0 +1,13 @@
+T4b start 2026-11-25 15:43:12  15:43:12 up  1:48,  1 user,  load average: 28.89, 35.95, 41.74
+T4_04 rc=0 15:44:48
+T4_05 rc=0 16:13:02  16:13:02 up  2:18,  1 user,  load average: 19.86, 18.82, 23.40
+T4_06 rc=0 16:20:08  16:20:08 up  2:25,  1 user,  load average: 16.91, 16.72, 20.66
+vs bitstream under .msk: 0 differing bits in 0 frames
+EXPECT OK: diff is exactly the 0 expected word(s)
+rb_compare rc=0
+T4_07 rc=0
+T2 prod start 2026-11-25 16:20:45  16:20:45 up  2:26,  1 user,  load average: 18.45, 17.08, 20.63
+T2_05 rc=0
+T2_06 rc=0
+T2 prod done 2026-11-25 16:30:29  16:30:29 up  2:35,  1 user,  load average: 33.59, 23.00, 20.59
+chain done 2026-11-25 16:59:33  16:59:33 up  3:04,  1 user,  load average: 11.48, 9.60, 11.32

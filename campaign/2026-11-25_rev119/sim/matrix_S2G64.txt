@@ -1,0 +1,6 @@
+S          G          RESULT
+-          -          ------
+2          64         PASS   geom 0  AUDIT: 335 write-backs; 0 made a frame worse (0 of them in 0 XFAIL che
+2          64         PASS   geom 1  AUDIT: 340 write-backs; 0 made a frame worse (0 of them in 0 XFAIL che
+
+matrix green (restored to committed S=2 G=64)

@@ -1,0 +1,2021 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+\usepackage{listings}
+\usepackage{float}
+\usepackage[font=small,labelfont={bf,color=NavyBlue},margin=6pt]{caption}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,urlcolor=NavyBlue,citecolor=NavyBlue]{hyperref}
+\hypersetup{pdftitle={Configuration Memory Scrubber IP Core - Technical Reference Manual},
+ pdfauthor={John Vrachnis},pdfsubject={Zynq-7000 internal scrubber TRM, 2026}}
+\usepackage[most]{tcolorbox}
+
+\definecolor{NavyBlue}{RGB}{16,58,110}
+\definecolor{Accent}{RGB}{0,120,150}
+\definecolor{LightGray}{RGB}{244,246,248}
+\definecolor{RuleGray}{RGB}{200,206,212}
+\definecolor{Ok}{RGB}{22,120,60}
+\definecolor{Warn}{RGB}{176,96,0}
+
+\titleformat{\section}{\Large\bfseries\color{NavyBlue}}{\thesection}{0.6em}{}[\vspace{-0.4em}\textcolor{RuleGray}{\rule{\linewidth}{0.8pt}}]
+\titleformat{\subsection}{\large\bfseries\color{Accent}}{\thesubsection}{0.6em}{}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textcolor{NavyBlue}{Configuration Memory Scrubber IP Core}}
+\rhead{\small\textcolor{NavyBlue}{Technical Documentation}}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newtcolorbox{keybox}[1][]{colback=LightGray,colframe=Accent,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=5pt,bottom=5pt,#1}
+
+\newcommand{\reg}[1]{\texttt{\small #1}}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,frame=single,rulecolor=\color{RuleGray},backgroundcolor=\color{LightGray},columns=fullflexible}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+
+\begin{document}
+
+% ---------- Title ----------
+\begin{titlepage}
+\centering
+\vspace*{1.5cm}
+{\Huge\bfseries\color{NavyBlue} Configuration Memory Scrubber\par}
+\vspace{0.3cm}
+{\LARGE\color{NavyBlue} IP Core for Xilinx Zynq-7000\par}
+\vspace{0.6cm}
+{\large A hybrid 2-D (Frame-ECC $+$ interleaved-parity) internal scrubber\\ with on-chip fault injection\par}
+\vspace{1.4cm}
+\textcolor{RuleGray}{\rule{0.7\linewidth}{1pt}}
+\vspace{1.0cm}
+
+{\large\bfseries Technical Documentation \& Functional Description\par}
+\vspace{0.4cm}
+{\normalsize Target device: \texttt{xc7z010clg400-1} (Digilent Zybo Z7-10)\\
+Toolchain: AMD Vivado ML 2025.2 \quad|\quad HDL: VHDL\par}
+\vspace{2.2cm}
+
+\begin{keybox}[width=0.82\linewidth]
+\centering\small
+This document describes the architecture, interfaces, and operation of the internal
+configuration-memory scrubber IP core, and reports its bring-up and characterization on
+silicon. Several results of Rev.~1.15 of this document were withdrawn or re-worded on 2026-11-23;
+the status box in Section~1 lists them. The core continuously scans the FPGA configuration memory, detects single-event
+upsets via the built-in Frame~ECC, and corrects them through the ICAP using a
+two-dimensional error-detection-and-correction scheme.
+\end{keybox}
+
+\vfill
+{\small Author: J.~Vrachnis \quad|\quad University of Piraeus, Embedded Systems Laboratory\\
+Original architecture: V.~Vlagkoulis, A.~Sari, M.~Psarakis et al. (SYSYFOS project)\par}
+\vspace{0.5cm}
+{\small\itshape Revision 1.15a --- 2026-11-23: documentation correction after the 2026-11-23 audits.\\
+No functional RTL change since Rev.~1.15 (2026-09-03); no new campaign.}
+\end{titlepage}
+
+\section*{Revision History}
+{\small
+\begin{longtable}{@{}llp{12.6cm}@{}}
+\toprule
+Rev. & Date & Summary \\ \midrule\endhead
+0.x & 2020--2021 & Original development (SYSYFOS); spec v10b; v1.0--v1.8 source trees (version numbers of 2020--21, unrelated to the document revisions below; the directory \texttt{rtl/v1.8/} holds the current RTL) \\
+1.0 & Aug 2026 & Recovery and modernization on Vivado 2025.2; continuous-scan loop \\
+1.1 & Aug 2026 & Observability layer; injector characterization; scan-pause control \\
+1.2 & Aug 2026 & Module implementation reference (TRM), diagnostics, programming model \\
+1.3 & Aug 2026 & Core closed-loop testbench: 2-D correction demonstrated in simulation; three RTL fixes (sensitivity list, scan-driver advance/wrap); live diag map (r\reg{64b0554}) \\
+1.4 & Aug 2026 & ILA-driven silicon bring-up of the correction path: five further RTL fixes (syndrome-mem indexing, frame attribution, subgroup pairing, start deadlock, sticky group-change exit); injector rehabilitated; \textbf{2-D correction verified on silicon under live scanning} (r\reg{1deaf5e}) \\
+1.5 & Aug 2026 & Hardening: masked-frames generic $+$ geometry validity filter (census: no dynamic frames, all \reg{0x0653} = invalid-space artifacts); handler empty-fifo bailout; \textbf{measured device column map} archived; 12/12 campaign incl. bottom-half frames (r\reg{8bf6622}) \\
+1.6 & Aug 2026 & Bounded scan passes from the measured geometry (column-last coverage hole closed); shared registered frame attribution $+$ minor-validity filter; entry-group latch (col-last corrections verified on silicon, 40\,$\mu$s); hardware correction-latency counter (r\reg{19441ca}) \\
+1.7 & Aug 2026 & Parameterised 2-D geometry ($G$/$S$ generics; two hard-coded assumptions removed) validated over $(2,64)/(4,64)/(4,128)$; self-hardening layers 1--4 (safe-state FSMs, golden byte parity $+$ regenerate-on-error, TMR feedback voters, progress watchdog); no LUTRAM/SRL in the core \\
+1.8 & Sep 2026 & ILA-proven fixes to two latent correction-path defects (handler consumed straggler \reg{parity\_calc\_done} pulses; parity merge raced the controller fetch phase --- replaced by a self-paced merge state). \textbf{Watchdog root cause}: its reset re-learned an injected upset as golden, making that frame permanently uncorrectable; hold-off list, $2^{28}$ timeout and \textbf{golden preservation across soft reset} added. Silicon: 28/28 stress, 12/12 campaign, first-injection 5/5. \emph{Corrected 2026-11-23:} the timeout was raised to $2^{28}$ without widening the 24-bit counter, so from this revision on the watchdog cannot expire and synthesis removes it. The hold-off list and the golden preservation of this row have only ever run in the bench (Section~\ref{sec:wd}) \\
+1.9 & Sep 2026 & Test mode \reg{HOLD\_CORRECTION} (CTRL bit 6) freezes the corrector so concurrent multi-frame upsets can be staged on silicon; 32-bit instrumentation words behind CTRL[10:8]. Coverage against the real CERN/GSI databases (Frame-ECC alone 96.7\,\% with mis-corrections, mixed code 99.45\,\% with none). \emph{Withdrawn 2026-09-03:} the ``150/150'' campaign of this round detected 2 of 150 upsets (its verdict did not require detection) and the ``3.30\,ms sweep'' was arithmetic on the frame rate, not a measurement --- see Rev.~1.10. \emph{Corrected 2026-11-23:} ``with none'' is a property of the coverage model, which has no mis-correction outcome for the mixed code; a mis-correction path exists (Rev.~1.15a). \\
+1.10 & Sep 2026 & \textbf{Geometry-aware scan.} The scan driver stepped the FAR linearly and spent 99.8\,\% of each pass on $\sim$2\,M addresses that do not exist on the part; a frame was revisited every \textbf{2.127\,s} (measured). It now jumps between device halves: pass $\approx$6\,ms by construction, $<$17\,ms measured (JTAG-bound); detection latency median 5\,ms. Cycle-exact test freeze: \reg{TEST\_FREEZE} (CTRL bit 7) with an ordered ICAP hand-off, \reg{FREEZE\_CLK} (CTRL bit 11, BUFGCE-gated core clock), \reg{ICAP\_FREE}/\reg{ICAP\_IDLE} (STATUS bits 4/5), recovery word at CAPFLAGS[23:19]. Honest campaign on measured-injectable frames: 147/150 detected \emph{and} corrected \emph{and} no golden re-init, on both scans. \emph{Corrected 2026-11-23:} the 5\,ms figure is the JTAG poll floor, not a latency measurement (supported statement: within one pass, $<$17\,ms); ``corrected'' in this verdict means detected and not re-captured. \\
+1.11 & Sep 2026 & Live core word at \reg{0x1C} (CTRL bit 12); \texttt{TEST\_MODE\_G} generic. \textbf{Capacity measured:} $N\le16$ singles, 8 even-multiplicity frames in 8 columns, corrected together; two even-multiplicity frames in one subgroup are beyond capacity by construction and produce a \emph{livelock} (no write, no watchdog, $\sim$90\,\% of scan time) --- mark-and-skip is the open design item. \emph{Corrected 2026-11-23:} for $N=16$ at most 7 of the 16 upsets were seen planted; ``no write'' was read from a live word sampled every $\sim$10\,ms and is not a property of the design. \\
+1.12 & Sep 2026 & \textbf{Configuration matrix on silicon} (S2G64, S4G64, S4G128, S2G64 wd-off; S8G64 does not fit the XC7Z010). Per-column capacity = $S$ even-multiplicity frames, one per subgroup, measured; syndrome store $2G$ derived in the package (a fixed 128 hung G=128 on the first correction). Algorithm-channel port hang fixed (bounded idle release; watchdog hold-off qualified with \texttt{err\_corr\_busy}); arbiter fields in the live word. \emph{Corrected 2026-11-23:} ``S2G64 wd-off'' is functionally the same design as S2G64 (the watchdog is absent from both); the capacity cases that pass have no landing check; the algorithm-channel hang was removed by the bounded idle release, not by a watchdog action. \\
+1.13 & Sep 2026 & \textbf{Mark-and-skip:} three consecutive write-less episodes on one group mask it for $2^{29}$ cycles and raise \texttt{beyond\_capacity} (live word bit 3); the livelock at the capacity limit becomes an idle handler and a full-rate scan; proven end-to-end. \textbf{Self-upset:} 300 essential bits of the scrubber's own fabric flipped --- 85\,\% self-corrected, $\sim$7\,\% fatal. \textbf{Beam replay:} 299/300 real multi-frame events corrected; the coverage model corrected to the sequential rule (single-bit peers first), 297/300 agreement; mixed code 99.80/100\,\% (S=2), 100/100\,\% (S=4) on CERN/GSI. One deterministic open defect: four single-bit frames in bottom column 19 (\texttt{cern0.tcl}). \textbf{Hardness ledger} (generics \texttt{GOLDEN\_PARITY\_G}, \texttt{tmr\_enable}, \texttt{wd\_timeout\_cycles}): golden byte parity demonstrated by bench A/B; watchdog covers logic hangs, recovers 0/19 configuration-induced failures; TMR demonstrated by a redesigned two-entry check (the original checks passed with TMR off); safe-state FSMs untested; self-upset 88\,\% healed, $\sim$4\,\% fatal once the AXI-FIFO frames are excluded, stochastic per bit. \emph{Corrected 2026-11-23:} \texttt{beyond\_capacity} has no reader (live word bit 3 is \texttt{skip\_active}); mark-and-skip covers the write-less livelock only; the replay figures (299/300, 297/300 agreement) are withdrawn pending a re-run with landing checks, and the sequential rule is a hypothesis; the self-upset percentages are per \emph{listed} bit of a target list that was built one frame early; ``recovers 0/19'' compared two builds that both lack the watchdog (FINDINGS~\S20.3--20.5). \\
+1.14 & Sep 2026 & \textbf{Frame readback}: the injector's frame buffer is exposed over AXI (CTRL bit 13, word in \reg{0x04}, data at \reg{0x1C}); a mask-0 injection reads a frame back unchanged, 101 words in $\sim$1.5\,s. Verified exact. It established that block-type-1 (BRAM) frames cannot be written by this injector, that \texttt{cern0} is a race, and that invalid minor addresses corrupt neighbouring frames. An ILA on the port then showed that frames of columns 19--24 hold the AXI interconnect's SRL read FIFO: a read-modify-write there restores a stale FIFO into the live bus (the DAP-wedge mechanism). Those columns are excluded from every target list. \textbf{TMR demonstrated}: a two-entry-episode bench check fails with the voters bypassed. \emph{Corrected 2026-11-23:} \texttt{cern0} is not an injector race; it is the partial-view mis-correction captured on 2026-11-23 (Section~\ref{sec:limits}). \\
+1.15 & Sep 2026 & \textbf{Injector FAR guard}: a \texttt{start} whose FAR is not a real frame (block $\neq$ 0, row $\neq$ 0, column $>$ 55, or a minor beyond the per-column table) is refused and flagged in STATUS bit 6; one in the dynamic columns 19--24 is refused and flagged in STATUS bit 7. Verified on silicon (\texttt{guardtest.tcl}): two invalid and two dynamic FARs refused, nothing corrupted, a valid FAR accepted. \textbf{Night run 2026-09-04} (Section~\ref{sec:night}) on three bitstreams of this RTL --- test, prod (\texttt{TEST\_MODE\_G} false), S4G64 --- with the v2 verdict (hardware-timed latency, bit-exact frame readback): test 148/150; prod 123/150 as first run and 146--147/150 with a re-program after each failed vector; S4G64 147/150; correction latency 60\,$\mu$s median. Two vectors never land on any build; the prod shortfall is a self-upset re-capture loop, not misses. A host-side supervisor script (heartbeat $+$ canary, then re-program) caught and recovered every fatal self-upset seen; it is not RTL. No RTL change after the guard. \emph{Corrected 2026-11-23:} the two vectors address readback-masked positions that are not configuration cells (valid vectors: 148 of 150); the ``bit-exact readback'' is the injector reading the injected frame through its own path; the guard also refused every column-19--24 event of the replay runs of that night. \\
+1.15a & 2026-11-23 & \textbf{Documentation correction; no functional RTL change} (commit \texttt{c60f688} adds \reg{mark\_debug} attributes only) \textbf{and no new campaign.} The only new silicon evidence is the logic-analyser hunt of 2026-11-23 on guard-less scratch bitstreams. Four audits (RTL, test methods, research, documentation) and an offline bit analysis are recorded in FINDINGS~\S20. This revision: (i) states that the progress watchdog is absent from every bitstream built from Rev.~1.8 to Rev.~1.15; (ii) records a mis-correction mechanism (partial-view parity write), captured once on silicon with an ILA on a guard-less scratch build and reproduced in simulation, the writing livelock that follows it, and the further correction-path defects found in simulation (Section~\ref{sec:limits}); (iii) withdraws the beam-replay results, re-qualifies the self-upset percentages, corrects the latency wording and qualifies the coverage figures; (iv) rewrites the register map, live core word, debug selects, programming listings, generics, clocking, porting and limits from the RTL. Fixes for the watchdog counter, the parity-calculator pass exit and a syndrome-consistency veto on parity writes are in progress on unmerged branches: not merged, not built, not on silicon. No silicon re-run has taken place. \\
+1.15b & 2026-11-24 & \textbf{Documentation only; no RTL change, no new build, no silicon run.} The coverage percentages of Rev.~1.9--1.12 are replaced by the event-level model of FINDINGS~\S21 (\texttt{coverage\_v2.py}): on the static bits of the CERN~2018 data, per single-particle event, the decision table at $S=2$ corrects 99.88\,\% of events (95\,\% interval 99.81--99.92) against 96.81\,\% for Frame-ECC repair alone and 99.19\,\% for a modelled SEM enhanced repair; 23 events are undetected (zero syndrome); $S=4$, $S=8$ and $G$ change nothing on single-particle events. The GSI~2019 device is identified as an XC7Z045/XC7Z035 die. A first-order break-even of the 2-D layer against its own logic is recorded with ranges (Section~\ref{sec:matrix}). The list of fixes on unmerged branches now also names the check-bit decode (D3) and a no-progress mark-and-skip; all are simulated only. \\
+\bottomrule
+\end{longtable}}
+
+\noindent\textbf{Conventions.} Register and signal names are set in \reg{monospace}; register
+offsets are relative to the AXI base \reg{0x43C0\_0000}; bit ranges are written \reg{[hi:lo]}.
+``2026'' marks additions of the modernization; all other logic is the inherited 2020--2021 design.
+
+\noindent\textbf{Evidence classes (from Rev.~1.15a).} \emph{Measured}: observed on silicon, with the
+log named. \emph{Simulated}: reproduced in the GHDL bench. \emph{Read from code}: follows from the RTL
+or a tool report, not run. \emph{Inferred}: reasoned from the above. One ILA capture is one capture.
+Where a proportion $k/n$ is given with an interval, it is the exact binomial (Clopper--Pearson)
+two-sided 95\,\% interval: lower $=B(0.025;\,k,\,n-k+1)$, upper $=B(0.975;\,k+1,\,n-k)$, with $B$ the
+Beta quantile (lower $=0$ for $k=0$, upper $=1$ for $k=n$). FINDINGS is
+\texttt{campaign/2026-09-01\_validation/FINDINGS.md}; \S20 of it is the record of 2026-11-23.
+
+\newpage
+\tableofcontents
+\newpage
+
+% ---------- 1 Overview ----------
+\section{Overview}
+
+The Configuration Memory Scrubber is a soft-IP core that detects and corrects
+radiation-induced soft errors (single-event upsets, SEUs) in the configuration memory of
+Xilinx 7-Series / Zynq-7000 FPGAs. SRAM-based FPGAs hold their routing and logic
+configuration in an SRAM configuration memory; a particle strike can flip a configuration
+bit and silently alter the implemented circuit. \emph{Scrubbing} is the process of
+continuously reading the configuration memory back, detecting such bit-flips, and rewriting
+the correct value before errors accumulate.
+
+The core builds on the device's built-in error-detection hardware and extends it. Its own
+scan driver reads every frame of the scrubbed range through the ICAP, and the
+\texttt{FRAME\_ECCE2} primitive produces a per-frame ECC syndrome for each frame read (the
+device's background Readback-CRC is not used: a frame is checked only when the core reads it).
+The syndrome flags all single-bit upsets (SBUs), odd-numbered and double multi-bit upsets (MBUs)
+and most even-numbered MBUs, and locates SBUs. Even patterns whose position codes cancel raise no
+flag at all --- an aligned run of four adjacent bits is one (mask \reg{0xF000}: ``not seen'' on
+silicon, FINDINGS~\S14.1) --- and, the detector being the Frame-ECC flag alone, such a frame is
+never repaired. This IP adds a \textbf{second correction phase}:
+it combines the Frame-ECC syndrome with an inter-frame, interleaved parity scheme --- a
+\emph{mixed two-dimensional (2-D) code} --- so that a class of multi-bit upsets that the
+built-in ECC alone cannot repair becomes correctable, while single-bit upsets are corrected
+directly.
+
+\begin{keybox}
+\textbf{Key capabilities}
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item Continuous, autonomous scan of a configurable frame-address range.
+  \item Single-bit upset detection and correction via Frame-ECC $+$ ICAP write-back.
+  \item Multi-bit upset detection, and correction of a wider class via the 2-D parity code.
+  \item Golden-parity self-initialization at power-up.
+  \item AXI observability layer (2026): scan-activity counter, sticky Frame-ECC event capture, internal diagnostics.
+  \item Built-in fault-injection block for validation and campaign testing.
+\end{itemize}
+\end{keybox}
+
+\begin{keybox}[colframe=Warn]
+\textbf{Status as of 2026-11-23 (Rev.~1.15a) --- read before relying on any figure below.}
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \textbf{The scrubber can write a wrong frame.} If an errored frame of a subgroup is not in
+  the syndrome list of the detecting pass, the single-frame parity correction XORs that frame's
+  error into the frame being repaired; a \emph{writing} livelock follows, which mark-and-skip does
+  not catch. Measured once on silicon (one clean ILA capture, 1 of 42 landed iterations on
+  guard-less scratch builds), reproduced in simulation; the general statement is inferred
+  (Section~\ref{sec:limits}; FINDINGS~\S20.1--20.2).
+  \item \textbf{The progress watchdog is bench-only.} It is absent from every bitstream built from
+  Rev.~1.8 to Rev.~1.15 (Section~\ref{sec:wd}).
+  \item \textbf{Campaign pass counts} mean ``detected and not re-captured''; where a readback is
+  used it is by the injector itself, on the injected frame. No independent golden readback of
+  the device exists yet.
+  \item \textbf{Withdrawn pending re-runs:} beam replay (299/300, 354/355, 300/300); the
+  test-build self-upset rates; the watchdog on/off comparison. \textbf{Replaced:} the coverage
+  percentages, by an event-level model with baselines (99.88\,\% of static single-particle events
+  at $S=2$, against 96.81\,\% ECC-only and 99.19\,\% for a modelled SEM enhanced repair; 23 events
+  undetected; Section~\ref{sec:matrix}). \textbf{Re-qualified:} self-upset percentages (per listed
+  bit), detection latency (JTAG poll floor).
+  \item Fixes for the watchdog counter (D9), the parity-calculator pass exit (D1), a
+  syndrome-consistency veto on parity writes (D2), the check-bit decode (D3) and a no-progress
+  mark-and-skip exist on unmerged branches, \emph{simulated only}: not merged, not built, not on
+  silicon. No silicon re-run has taken place. An independent JTAG readback and landing checks
+  were added to the harness on 23--24~November; their results are not reviewed and not quoted.
+\end{itemize}
+\end{keybox}
+
+% ---------- 2 System context ----------
+\section{System Context and Operating Principle}
+
+\subsection{Operating principle}
+The scan driver issues frame readbacks, one column at a time, through the \textbf{ICAP}
+(Internal Configuration Access Port); for each frame read, \texttt{FRAME\_ECCE2} emits a
+syndrome, the frame address (FAR) and error flags. Nothing reads frames in the background: the
+core has to drive the readback itself. When a frame is flagged, the scrubber re-reads the
+column to recompute its parity (the compare pass), reads the flagged frame once more, runs the
+2-D EDC algorithm, and writes the frame back through the ICAP.
+A frame is 101 32-bit words on the Zynq-7000; a readback presents one frame roughly
+every 101 clock cycles, so \texttt{SYNDROMEVALID} pulses once per frame.
+
+\subsection{Two-dimensional coding}
+Each frame carries the device's built-in Hamming-based ECC (the ``horizontal'' code). The
+scrubber additionally maintains an interleaved \emph{parity frame} per group of frames (the
+``vertical'' code): a golden parity, computed once at initialization and stored in on-chip
+Block RAM, is compared against a freshly recomputed parity during operation. The
+intersection of the ECC (which locates the word/bit within a frame) and the parity (which
+locates the frame within a group) yields the position of upsets that a single dimension
+cannot resolve, extending correction coverage to multiple-bit and multiple-frame cases.
+Multi-bit upsets beyond the internal core's reach are not corrected. The specification
+foresaw flagging them to a secondary, external mechanism; this revision has no fault output,
+interrupt or sticky flag for them (Section~\ref{sec:limits}).
+
+% ---------- 3 Architecture ----------
+\section{Architecture}
+
+The IP core is a hierarchy of cooperating blocks that share a single ICAP through an
+arbiter. Figure~\ref{fig:arch} shows the top-level structure.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[
+  font=\small,
+  block/.style={draw=NavyBlue,fill=LightGray,rounded corners=2pt,minimum height=8mm,minimum width=26mm,align=center,thick},
+  prim/.style={draw=Accent,fill=white,rounded corners=2pt,minimum height=8mm,minimum width=22mm,align=center,thick},
+  mem/.style={draw=Warn,fill=white,rounded corners=2pt,minimum height=8mm,minimum width=24mm,align=center,thick},
+  arr/.style={-{Stealth[length=2mm]},thick,NavyBlue},
+]
+\node[prim] (fecc) {FRAME\_ECCE2\\\scriptsize(syndrome, FAR)};
+\node[block,below=6mm of fecc] (sh) {Syndromes\\Handler};
+\node[block,below=6mm of sh] (edc) {2-D EDC\\Algorithm};
+\node[block,right=14mm of sh] (pc) {Parity\\Calculator};
+\node[mem,above=5mm of pc] (gpm) {Golden Parity\\Mem (BRAM)};
+\node[mem,below=5mm of pc] (cpm) {Calc.\ Parity\\Mem (BRAM)};
+\node[block,right=16mm of pc] (arb) {ICAP\\Arbiter};
+\node[block,below=6mm of arb] (fi) {Fault\\Injection};
+\node[prim,right=14mm of arb] (icap) {ICAPE2};
+\node[draw=RuleGray,dashed,rounded corners,fit=(icap)] (dev) {};
+\node[above=1mm of icap,font=\scriptsize\itshape,text=gray] {Config Engine};
+
+\draw[arr] (fecc) -- (sh);
+\draw[arr] (sh) -- (edc);
+\draw[arr] (sh) -- (pc);
+\draw[arr] (pc) -- (gpm);
+\draw[arr] (pc) -- (cpm);
+\draw[arr] (pc) -- (arb);
+\draw[arr] (edc.east) -- ($(edc.east)+(6mm,0)$) |- (arb.west);
+\draw[arr] (fi) -- (arb);
+\draw[arr] (arb) -- (icap);
+\draw[arr,dashed,Accent] (icap.north) to[out=90,in=0] (fecc.east);
+\end{tikzpicture}
+\caption{Top-level architecture. The Readback/Frame-ECC path (dashed) feeds syndromes to the
+Syndromes Handler; the Parity Calculator, 2-D EDC algorithm and Fault-Injection block all
+reach the configuration memory through the shared ICAP arbiter. Not drawn: the scan driver,
+mark-and-skip, the watchdog (bench only), the AXI register block and the injector's FAR guard.
+The ``Control / Status'' block of the 2020 specification was never built.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Block responsibilities}
+\begin{longtable}{@{}>{\raggedright}p{3.4cm} p{11.4cm}@{}}
+\toprule
+\textbf{Block} & \textbf{Responsibility} \\
+\midrule
+\endhead
+ICAP Controller & Drives the \texttt{ICAPE2} primitive: synchronization, frame read (RCFG/FDRO) and frame write (WCFG/FDRI) command sequences and de-sync (configuration-register access is not implemented: \reg{config\_reg\_access\_c} is false). Presents a simple read/write frame interface to the rest of the core. \\
+ICAP Arbiter & Grants the single physical ICAP to one requesting channel at a time (parity-calculator scan, EDC correction write-back, fault injection). Round-robin with grant held until the winner releases. \\
+Syndromes Handler & Consumes the per-frame Frame-ECC stream (\texttt{SYNDROMEVALID}, syndrome, FAR, ECC/CRC flags). Master control FSM: waits for an error, accumulates per-group syndromes, triggers parity recomputation and error correction. \\
+Parity Calculator & Reads frames of a group through the ICAP and computes the interleaved parity frame. At initialization it builds the golden parity for every group; during operation it recomputes parity for a group under inspection. \\
+Golden Parity Memory & On-chip BRAM holding the reference (golden) parity frame for each group, produced at initialization (\reg{golden\_pmem\_init} is tied to 1 in the wrapper; the preload-at-configuration path was not validated in 2026). \\
+Calculated Parity Memory & On-chip BRAM holding the freshly recomputed parity, compared against the golden parity to localize errors along the ``vertical'' dimension. \\
+2-D EDC Algorithm & Combines the Frame-ECC syndrome (word/bit within a frame) with the parity comparison (frame within a group) to determine exact upset positions and produce the corrected frame written back through the ICAP. \\
+Scan driver (2026) & Issues one bounded readback pass per column over the scrubbed range, jumping between device halves (Rev.~1.10); yields to the handler during a correction episode. \\
+Mark-and-skip (2026) & After three consecutive write-less episodes on one group, masks that group's Frame-ECC events for $2^{29}-1$ core-clock cycles (Section~\ref{sec:limits}). \\
+AXI register block & Register file, single-slot Frame-ECC capture, latency counters, injector FAR guard (Section~\ref{sec:regs}). The status code and heartbeat watchdog of the 2020 specification were never implemented. \\
+Fault Injection block & On command, reads a target frame, flips selected bit(s) via XOR mask, and writes it back --- used to validate detection and correction. \\
+\bottomrule
+\end{longtable}
+
+% ---------- 4 Interfaces ----------
+\section{Interfaces}
+
+\subsection{IP core interface (\reg{scrubber\_ip})}
+Ports of the core as declared at Rev.~1.15 (\nolinkurl{rtl/v1.8/scrubber_ip.vhd}), with what the
+AXI wrapper \reg{scrubber\_wrapper} connects to each. The 3-bit status code and the heartbeat watchdog of
+the 2020 specification were never implemented; the two ports that still carry those names output
+diagnostic bits and are left open in the wrapper.
+
+\begin{longtable}{@{}>{\ttfamily\small\raggedright}p{4.4cm} c p{9.0cm}@{}}
+\toprule
+\normalfont\textbf{Signal} & \textbf{Dir} & \textbf{Description / connection in the wrapper} \\
+\midrule\endhead
+clk & I & Core clock: handler, parity calculator, algorithm, scan driver, watchdog, mark-and-skip. In the wrapper it is \reg{S\_AXI\_ACLK} through a BUFGCE when \reg{TEST\_MODE\_G} is true (gate $=$ CTRL bit 11), \reg{S\_AXI\_ACLK} directly otherwise (Section~\ref{sec:clk}). \\
+clk\_free & I & Ungated clock of the ICAP arbiter, the ICAP controller and the freeze hand-off FSM; must be the same source as \reg{clk}. \\
+reset & I & Synchronous, active high ($=$ not \reg{S\_AXI\_ARESETN}). \\
+enable & I & $=$ not CTRL bit 5 (\reg{SCAN\_PAUSE}). Low also holds off the watchdog. \\
+icap\_ready & I & CTRL bit 0. Gates every \reg{start} of the ICAP controller. \\
+hold\_correction & I & CTRL bit 6; tied to 0 when \reg{TEST\_MODE\_G} is false. \\
+test\_freeze & I & CTRL bit 7; tied to 0 when \reg{TEST\_MODE\_G} is false. \\
+golden\_pmem\_init & I & Tied to 1: the golden parity is always computed from the configuration memory after a reset. The preload path is not validated. \\
+start\_frame\_addr[25:0] & I & Scrub window start. Wrapper literal \reg{0x000900} (top half, column 18). \\
+end\_frame\_addr[25:0] & I & Scrub window end. Wrapper literal \reg{0x401BA9} (bottom half, column 55, minor 41; the column has 43 frames --- see D7, Section~\ref{sec:limits}). \\
+status\_state[2:0] & O & Not a status code: \reg{diag(2:0)} $=$ \{\reg{parity\_calc\_done} seen, \reg{start\_parity\_calc} seen, \reg{parity\_initialized}\}. Open in the wrapper. \\
+heartbeat & O & Not a watchdog pulse: \reg{diag(4)}, the registered parity-calculator ICAP request. Open in the wrapper. \\
+scrub\_diag[7:0] & O & STATUS[23:16]. \\
+pcalc\_dbg[7:0] & O & CAPFLAGS[31:24]. \\
+test\_dbg[4:0] & O & Recovery word, CAPFLAGS[23:19]. \\
+core\_live[31:0] & O & Live core word (\reg{0x1C} with CTRL bit 12). \\
+icap\_idle, icap\_free & O & STATUS bits 5 and 4. \\
+detect\_pulse, correct\_pulse, diag\_pulses[4:0] & O & Single-cycle instrumentation pulses; \reg{diag\_pulses} feed the counters \reg{dcnt(0..4)} (\reg{0x1C}, selects 3--7). \\
+corr\_frame\_*, parity\_frame\_* & O & Address / data / valid of the correction write-back and of the parity stream (specification-era reporting ports). \\
+sim\_gm\_corrupt\_*, sim\_tmr\_flip, sim\_hang & I & Bench hooks; default 0, fold away in synthesis. \\
+icap\_csn, icap\_rd\_wrn, icap\_wrdata, icap\_rddata, icap\_clk & -- & ICAPE2 pins. \\
+fecc\_* & I & FRAME\_ECCE2 outputs (SYNDROMEVALID, ECCERROR, ECCERRORSINGLE, CRCERROR, SYNDROME, SYNWORD, SYNBIT, FAR). \\
+inject\_* & -- & Arbiter channel 2: the fault injector's request / grant / start / data bus. \\
+\bottomrule
+\end{longtable}
+
+\subsection{AXI4-Lite register interface (\reg{scrubber\_wrapper})}
+\label{sec:regs}
+AXI4-Lite slave, 5-bit address, eight 32-bit registers; base \reg{0x43C0\_0000} in the reference
+design. All register logic runs on \reg{S\_AXI\_ACLK}, which is never gated. Reset is
+\reg{S\_AXI\_ARESETN} (synchronous). Write strobes are honoured per byte; BRESP and RRESP are always
+OKAY. The tables of this subsection were extracted from the RTL
+(\reg{fault\_Injection\_axi\_interface.vhd}, \reg{scrubber\_ip.vhd}, \reg{scrubber\_wrapper.vhd}) by
+the documentation audit of 2026-11-23 and spot-checked against the committed RTL for this revision;
+they replace every earlier register description. The reference software for them is
+\reg{vivado/lib.tcl}. \textbf{There is no version or build-identification register}: a bitstream
+cannot be matched to a revision from software.
+
+\begin{longtable}{@{}l l c c p{8.5cm}@{}}
+\toprule
+\textbf{Off} & \textbf{Name} & \textbf{Acc} & \textbf{Reset} & \textbf{Contents} \\
+\midrule\endhead
+\reg{0x00} & FAR & RW & 0 & [25:0] injection target: [25:23] block type, [22] half (0 top, 1 bottom), [21:17] row, [16:7] column, [6:0] minor. Also the input of the injector guard, which is evaluated combinationally on this register. [31:26] stored, unused. \\
+\reg{0x04} & WORD & RW & 0 & [6:0] word index 0--100: the word XORed by an injection \emph{and} the read index of the frame buffer for readback. Values 101--127: the injection is a rewrite of the frame without a flip; the readback index is out of range. \\
+\reg{0x08} & MASK & RW & 0 & [31:0] XOR mask applied to the selected word during the read-modify-write. Mask 0 still rewrites the frame. \\
+\reg{0x0C} & CTRL & RW & 0 & Control bits, Table~\ref{tab:ctrl}. Reset value 0 means \reg{icap\_ready} $=0$: nothing runs until software sets bit 0. \\
+\reg{0x10} & STATUS & R & -- & Table~\ref{tab:status}. \\
+\reg{0x14} & CAPFLAGS & R & -- & Held capture flags, recovery word, calculator diagnostics, Table~\ref{tab:capflags}. \\
+\reg{0x18} & CAP\_FAR & R & -- & [25:0] FAR output of FRAME\_ECCE2 sampled in the SYNDROMEVALID cycle of the captured event. \textbf{It is not the address of the erroneous frame}: for an upset injected at frame $F$ the campaign scripts expect $F+2$ (\reg{campaign\_honest.tcl}, \reg{campaign\_v2.tcl}), which is why list vectors stay off the last two minors of a column. \\
+\reg{0x1C} & CAP\_SYN / debug & R & -- & CTRL[10:8] $=0$: [12:0] captured syndrome; [31:13] detection timer in $\mu$s from the rising edge of CTRL bit 2 to the capture latch (19 bits, saturating at 524\,ms; \reg{hw\_det\_us} in \reg{campaign\_v2.tcl}). CTRL[10:8] $\ne0$: a 32-bit debug word, Table~\ref{tab:dbgsel}. \\
+\bottomrule
+\end{longtable}
+
+\begin{longtable}{@{}l l p{11.6cm}@{}}
+\caption{CTRL (\reg{0x0C}), read/write, reset \reg{0x00000000}.\label{tab:ctrl}}\\
+\toprule
+\textbf{Bit} & \textbf{Name} & \textbf{Behaviour} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Bit} & \textbf{Name} & \textbf{Behaviour} \\
+\midrule\endhead
+0 & \reg{icap\_ready} & Gates every \reg{start} of the ICAP controller. \textbf{0 stops the scrubber as well as the injector.} Every CTRL write must carry this bit. \\
+1 & \reg{icap\_request} & Injector request to the arbiter. A level, held by software: while it is granted the scan is stopped (and the watchdog held off). Not guarded: with a refused FAR it still takes the grant. \\
+2 & \reg{start} & Start of the injector's read-modify-write. Forwarded only if the guard accepts the FAR in \reg{0x00}. \textbf{Self-clearing} when \reg{busy} rises. If the start is refused, \reg{busy} never rises and the bit \emph{stays set}; the guard being combinational on \reg{0x00}, a later write of a valid FAR then starts an injection at once. Always return CTRL to its base value after an injection. \\
+3 & \reg{desync} & Injector de-synchronisation request (level). \\
+4 & capture ack & Clears the capture latch, the flags, CAP\_FAR and CAP\_SYN. \textbf{Self-clearing} one cycle later; never reads back as 1. \\
+5 & \reg{SCAN\_PAUSE} & Core \reg{enable} low: no new scan pass is issued. Also holds off the watchdog. \\
+6 & \reg{HOLD\_CORRECTION} & Test mode. Frame-ECC error flags are withheld from the syndrome handler; the AXI capture stays live. Resets the mark-and-skip streak. \\
+7 & \reg{TEST\_FREEZE} & Test mode. Ordered ICAP hand-off: abort the burst, park the controller, withdraw the scrubber's requests. Poll STATUS bit 4. Resets the mark-and-skip streak. \\
+10:8 & debug select & Selects the word read at \reg{0x1C} (Table~\ref{tab:dbgsel}). \\
+11 & \reg{FREEZE\_CLK} & Test mode. Gates the core clock (BUFGCE). Assert only after bit 7 and STATUS bit 4 $=1$. \\
+12 & live-word select & With [10:8] $\ne0$: \reg{0x1C} returns the live core word. \\
+13 & readback select & With [10:8] $\ne0$: \reg{0x1C} returns frame-buffer word \reg{WORD}. Overrides bit 12. \\
+31:14 & -- & Stored, unused. (Bit 14 is the self-fault acknowledge on the unmerged branch \reg{feature/hit-storm}, Section~\ref{sec:hitstorm}.) \\
+\bottomrule
+\end{longtable}
+Bits 6, 7 and 11 have no effect when the wrapper generic \reg{TEST\_MODE\_G} is false.
+
+\begin{longtable}{@{}l l p{10.6cm}@{}}
+\caption{STATUS (\reg{0x10}), read-only.\label{tab:status}}\\
+\toprule
+\textbf{Bit} & \textbf{Name} & \textbf{Meaning} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Bit} & \textbf{Name} & \textbf{Meaning} \\
+\midrule\endhead
+0 & \reg{synced} & ICAP controller synchronised (registered). \\
+1 & \reg{busy} & Injector FSM in states 1--4. \textbf{While it is 1, AXI writes to \reg{0x00}--\reg{0x0C} are silently discarded} (the response is still OKAY). The injector FSM has no reset and no timeout: if it waits for a controller that never reports busy and synced, \reg{busy} stays 1 and CTRL can no longer be written. \\
+2 & \reg{fifo\_full} & Constant 0 (left over from the removed capture FIFO). \\
+3 & \reg{fifo\_empty} & 1 $=$ no capture held; 0 $=$ a capture is held. This is the ``held'' indicator. \\
+4 & \reg{ICAP\_FREE} & \reg{tf\_release} and not \reg{icap\_busy}: scrubber requests withdrawn \emph{and} controller parked. The condition for a frozen injection. \\
+5 & \reg{ICAP\_IDLE} & Not \reg{icap\_busy}. \\
+6 & \reg{inj\_reject\_invalid} & Rev.~1.15. The last \reg{start} was refused: FAR not block 0 / row 0, column $>55$, or minor beyond the per-column table. Nothing was read or written. \\
+7 & \reg{inj\_reject\_dynamic} & Rev.~1.15. The last \reg{start} was refused: valid FAR in columns 19--24 (both halves), whose frames hold the AXI interconnect's SRL FIFO. \\
+ & & Bits 6 and 7 are latched on the rising edge of CTRL bit 2. They are \emph{not} cleared by reset or by the capture acknowledge, only re-evaluated by the next rising edge of bit 2. \\
+15:8 & scan counter & SYNDROMEVALID rising edges from \emph{any} ICAP client, the injector included; 8 bits, wraps every 256 frames ($\approx$0.26\,ms). A frozen value means nothing is reading the port; an advancing value is not by itself proof of scrubber progress. \\
+23:16 & \reg{scrub\_diag} & b16 \reg{parity\_initialized}; [19:17] \reg{start\_error\_correction} count mod 8; [22:20] \reg{error\_correction\_done} count mod 8; b23 toggles on \reg{err\_corr\_busy} falling. \\
+31:24 & corr.\ latency & \reg{cor\_cnt[9:2]}: 4\,$\mu$s per LSB, saturates at \reg{0xFF} (1.02\,ms). Starts when the capture latch sets (so the previous capture must have been acknowledged); stops at the next change of the \reg{error\_correction\_done} counter, whichever correction caused it. Assumes a 100\,MHz AXI clock. \\
+\bottomrule
+\end{longtable}
+
+\begin{longtable}{@{}l l p{10.6cm}@{}}
+\caption{CAPFLAGS (\reg{0x14}), read-only.\label{tab:capflags}}\\
+\toprule
+\textbf{Bit} & \textbf{Name} & \textbf{Meaning} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Bit} & \textbf{Name} & \textbf{Meaning} \\
+\midrule\endhead
+0 & CRCERROR & of the held capture (0 when none is held). \\
+1 & ECCERROR & of the held capture. \\
+2 & ECCERRORSINGLE & of the held capture. A single-bit upset reads [2:0] $=$ \reg{0x6}; a double-bit one \reg{0x2}. \\
+18:3 & -- & Zero. (Bit 3 is the sticky self-fault on the unmerged branch \reg{feature/hit-storm}.) \\
+19 & wd-fire parity & Parity of the watchdog fire count. Constant 0 in every bitstream built so far (the watchdog is absent, Section~\ref{sec:wd}). \\
+21:20 & \reg{init\_drops} & Count of \reg{parity\_initialized} $1\to0$ edges (golden re-initialisations), mod 4. \\
+22 & \reg{handoff\_timeout} & \reg{TEST\_FREEZE} held longer than $2^{16}$ free-clock cycles (655\,$\mu$s) without the controller parking. Clears when \reg{TEST\_FREEZE} drops. \\
+23 & \reg{tf\_release} & Live: scrubber requests withdrawn. \textbf{0 in normal operation.} It is not a build sentinel (earlier revisions of this document described a constant-1 ``stale-build tell'' here; that layout was replaced on 2026-09-03). \\
+28:24 & \reg{pcalc\_dbg[4:0]} & Parity-calculator diagnostics. \\
+29 & & \reg{start\_error\_correction} (live). \\
+30 & & \reg{error\_correction\_done} (live). \\
+31 & & \reg{sh\_busy}: syndrome handler busy (live). \\
+\bottomrule
+\end{longtable}
+Because [31:19] are non-zero in normal operation, the register never reads as a bare flag value:
+mask with \reg{0x7}. \reg{lib.tcl} tests ``capture held'' as \reg{CAPFLAGS \& 2} (ECCERROR); a
+capture with CRCERROR only, or with a non-zero syndrome and no ECCERROR, is invisible to that test
+and still occupies the latch. STATUS bit 3 is the general indicator.
+
+\begin{longtable}{@{}l p{4.0cm} p{9.4cm}@{}}
+\caption{Word read at \reg{0x1C} when CTRL[10:8] $\ne0$. Priority: bit 13, then bit 12, then the select.\label{tab:dbgsel}}\\
+\toprule
+\textbf{Condition} & \textbf{Word} & \textbf{Notes} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Condition} & \textbf{Word} & \textbf{Notes} \\
+\midrule\endhead
+bit 13 $=1$ & frame-buffer word \reg{WORD} & Frame readback (Rev.~1.14): the injector's buffer after its last read-modify-write. The buffer holds the frame \emph{after} the XOR. \\
+bit 12 $=1$ & live core word & Table~\ref{tab:live}. \\
+select 1 & \reg{us\_timer} & 32-bit free-running microsecond timer (prescaler fixed at 100 cycles). \\
+select 2 & \reg{frames\_ctr} & 32-bit count of SYNDROMEVALID rising edges (frames read by any client). \\
+select 3 & \reg{dcnt(0)} & Raw ECCERROR at the SYNDROMEVALID rising edge. \\
+select 4 & \reg{dcnt(1)} & Raw ECCERROR one cycle later. \\
+select 5 & \reg{dcnt(2)} & Filtered error at the edge. \\
+select 6 & \reg{dcnt(3)} & Filtered error one cycle later: the handler's own sampling point (the condition of \reg{detect\_pulse}). \\
+select 7 & \reg{dcnt(4)} & Rising edges of \reg{error\_correction\_done}. \\
+\bottomrule
+\end{longtable}
+With CTRL[10:8] $=0$ bits 12 and 13 have no effect and \reg{0x1C} returns the capture layout. The
+counters \reg{det\_ctr}, \reg{cor\_ctr}, \reg{t\_det} and \reg{t\_cor}, which earlier revisions listed
+at selects 3--6, are still computed in the RTL but nothing reads them.
+
+\begin{longtable}{@{}l p{12.6cm}@{}}
+\caption{Live core word (Rev.~1.13 layout; \reg{livestr} in \reg{lib.tcl} decodes it).\label{tab:live}}\\
+\toprule
+\textbf{Bits} & \textbf{Field} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Bits} & \textbf{Field} \\
+\midrule\endhead
+2:0 & \reg{wd\_fires} mod 8. Constant 0 in every bitstream built so far (synthesis removed the three bits with the watchdog counter). \\
+3 & \reg{skip\_active}: a mark-and-skip mask is in force. Clears on expiry; it is not a sticky beyond-capacity flag (\reg{beyond\_capacity} exists in the RTL and has no reader). \\
+4 & \reg{sh\_busy}: syndrome handler busy. \\
+5 / 6 & Algorithm (correction) ICAP request / grant. \\
+7 / 8 & Parity-calculator ICAP request / grant. \\
+9 & \reg{icap\_busy}. \\
+10 & \reg{parity\_initialized}. \\
+11 & \reg{parity\_poisoned}. \\
+13:12 & Scan state: 0 WAIT\_INIT, 1 ISSUE, 2 RUN, 3 ADVANCE. \\
+15:14 & Arbiter state: 0 IDLE, 1 ARBITRATE, 2 GRANT, 3 END. \\
+17:16 & Arbiter selected channel (0 parity calculator, 1 algorithm, 2 injector). \\
+20:18 & Arbiter one-hot register. \\
+23:21 & Arbiter grant register. \\
+24 & \reg{icap\_granted}. \\
+25 / 26 & Injector ICAP request / grant. \\
+31:27 & \reg{alg\_dbg[4:0]} (bit 31 $=$ \reg{err\_corr\_busy}). \\
+\bottomrule
+\end{longtable}
+
+\textbf{Capture.} One slot. It latches when the slot is empty \emph{and} SYNDROMEVALID \emph{and}
+(ECCERROR or CRCERROR or syndrome $\ne0$), from the raw FRAME\_ECCE2 outputs: it is not filtered by the
+geometry filter, the masked-frames list, the skip mask, \reg{HOLD\_CORRECTION} or \reg{TEST\_FREEZE},
+and it also sees the injector's own readback. It holds the first qualifying event until CTRL bit 4 is
+written. ``Captured'' therefore means ``seen by Frame-ECC on the port'', not ``accepted by the
+handler''.
+
+\textbf{What a driver must know} (read from code; none of it was in earlier revisions):
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+  \item Every CTRL write must carry bit 0. An acknowledge written as a bare \reg{0x10} then \reg{0x0}
+  stops the scan.
+  \item CTRL bits 2 and 4 self-clear; bit 1 does not. A CTRL value left at \reg{0x7} keeps the
+  injector request asserted (consequence inferred: the arbiter holds the grant and the scan starves).
+  \item Writes while STATUS bit 1 is set are lost without an error response.
+  \item A refused start leaves CTRL bit 2 set and the reject flag latched until the next start.
+  \item ``Readback'' is a read-modify-write with a zero mask: the frame is rewritten. It is refused in
+  columns 19--24 and is not a passive observation anywhere.
+  \item The latency fields (\reg{0x10}[31:24], \reg{0x1C}[31:13], \reg{us\_timer}) assume
+  \reg{S\_AXI\_ACLK} $=100$\,MHz.
+\end{enumerate}
+
+% ---------- 5 Operation ----------
+\section{Operation}
+
+\subsection{Startup sequence (PS-managed)}
+On the Zynq-7000 the configuration interface is owned by the PCAP after boot; it must be
+handed to the fabric ICAP before the scrubber can drive it. The processor performs:
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+  \item Configure the PL and release it from reset. All four writable registers reset to 0, so
+  \reg{icap\_ready} is 0 and the core does nothing yet.
+  \item Hand over PCAP\,$\rightarrow$\,ICAP: write \reg{devcfg.CTRL} (\reg{0xF8007000}) $=$
+  \reg{0x4600E07F} (clears \texttt{PCAP\_PR}). This has to be repeated after every PL configuration.
+  While \texttt{PCAP\_PR} is cleared the PS cannot configure or read back the PL through the PCAP; a
+  PS-driven re-program has to set it again first. That return path was not exercised in this
+  project: every re-program here is over JTAG.
+  \item Write CTRL bit 0 (\reg{icap\_ready}). The parity calculator then synchronises the ICAP,
+  builds the golden parity and the scan driver starts. \reg{lib.tcl} follows this with a write of
+  \reg{0x7} and, 60\,ms later, \reg{0x1} (the historical ``sync kick''; Section~\ref{sec:prog}).
+\end{enumerate}
+There is no PS-less start: without step 2 every ICAP access hangs, and without step 3 the
+controller accepts no \reg{start}.
+
+\subsection{Steady-state loop}
+After golden-parity initialization completes (diagnostic bit \reg{scrub\_diag[0]}), the core
+continuously sweeps the configured range, reading frames
+through the ICAP so that Frame-ECC produces a syndrome per frame. On a flagged frame the handler
+commands a parity recompute and then error correction. A group the 2-D code cannot resolve is
+not corrected: write-less episodes on it engage mark-and-skip, and there is no fault output
+(Section~\ref{sec:limits}). (The specified 3-bit state code and heartbeat watchdog were
+never implemented as such --- see the Diagnostics Reference for the observability that exists.)
+
+% ---------- 6 Implementation ----------
+\section{Implementation and Build}
+
+\begin{longtable}{@{}p{4.6cm} p{10.4cm}@{}}
+\toprule
+\textbf{Item} & \textbf{Value} \\
+\midrule\endhead
+Target device & \texttt{xc7z010clg400-1} (Digilent Zybo Z7-10) \\
+Toolchain & AMD Vivado ML Standard 2025.2; bench: GHDL (\texttt{sim/core\_tb/build.sh} uses \texttt{--std=08 -fsynopsys -frelaxed}) \\
+Top wrapper & \texttt{scrubber\_wrapper} (AXI4-Lite $+$ scrubber IP $+$ fault injector $+$ ICAPE2/FRAME\_ECCE2) \\
+Clock & 100\,MHz from PS \reg{FCLK\_CLK0}. One domain when \reg{TEST\_MODE\_G} is false; a free clock plus a BUFGCE-gated core clock when it is true, which is the wrapper default (Section~\ref{sec:clk}) \\
+Timing (routed, Rev.~1.12, S2G64) & \textbf{WNS $+0.969$\,ns}; 0 failing of 8868 endpoints (\texttt{campaign/2026-09-03\_matrix/S2G64/timing.rpt}) \\
+Utilization (routed, Rev.~1.12, S2G64) & \textbf{3289 LUT (18.7\,\%), 3114 FF (8.9\,\%), 20 BRAM tiles (33.3\,\%, 40$\times$RAMB18)}, 0 LUT as distributed RAM. This is the \emph{whole test design}: PS wrapper, AXI interconnect, injector and scrubber (\texttt{.../S2G64/util.rpt}). Other configurations: Section~\ref{sec:matrix} \\
+Scrubber wrapper alone & 2911 LUT / 2577 FF / 20 BRAM tiles, \reg{TEST\_MODE\_G} false, out-of-context synthesis (\texttt{prod\_util\_testmode\_off.rpt}, FINDINGS~\S13.7) \\
+Night-run bitstreams (Rev.~1.15) & No timing or utilisation report is archived for \texttt{night\_test}, \texttt{night\_prod}, \texttt{night\_s4g64} (their build logs went to \texttt{/tmp}); the bitstreams are in \texttt{bitstream/} \\
+Historical, 28 Aug 2026 build & WNS $+1.971$\,ns, 8090 endpoints; 2133 LUT, 2597 FF, 18.5 BRAM tiles (37$\times$RAMB18). Before the correction-path fixes, the hardening layers and the instrumentation. Quoted as ``the'' build in revisions up to 1.15 \\
+Historical 2021 build & WNS $+1.75$\,ns; 6673 LUT / 39.5 BRAM incl.\ ILA debug core \\
+Primitives & 1$\times$ \texttt{ICAPE2}, 1$\times$ \texttt{FRAME\_ECCE2} \\
+\bottomrule
+\end{longtable}
+
+The reference block design instantiates the Zynq PS7 (Zybo preset, FCLK0 $=$ 100\,MHz), an
+AXI GP0 master, and the scrubber wrapper as an AXI4-Lite slave at \reg{0x43C0\_0000}
+(export: \texttt{vivado/scrubber\_injection\_bd.tcl}). The
+design builds through synthesis and implementation to a bitstream; the ICAP and Frame-ECC
+primitives are unchanged 7-Series hard blocks. How each configuration is built is described in
+the repository's \texttt{README.md} and \texttt{vivado/README.md}: the configurations are
+produced by scripts that edit package constants and the wrapper generic default, not by
+top-level generics. The committed RTL (HEAD \texttt{c60f688}) differs from the RTL of the
+Rev.~1.15 bitstreams only by \reg{mark\_debug} attributes added on 2026-11-23 for the logic
+analyser; a build from it will not reproduce the archived utilisation exactly.
+
+\subsection{Per-module resource breakdown (historical: 28 August 2026 build)}
+From \reg{report\_utilization -hierarchical} on the routed checkpoint of 28 August. No
+hierarchical report exists for a Rev.~1.12 or later build; the table is kept as the only
+per-module breakdown and does not describe the current design. Source:\\
+\nolinkurl{docs/utilization_hierarchical_2026.rpt}.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Module & LUT & FF & RAMB18 & Notes \\ \midrule
+\textbf{full design} & \textbf{2133} & \textbf{2597} & \textbf{37} & $=$ 18.5 BRAM tiles (30.8\%) \\
+\quad \reg{scrubber\_ip} & 1613 & 1746 & 36 & incl.\ 22 LUTRAM \\
+\qquad \reg{golden\_parity\_mem} & 435 & 434 & 32 & the dominant BRAM consumer \\
+\qquad \reg{edc\_algorithm} & 449 & 592 & 1 & subgroup-scan FIFOs; the 22 LUTRAM \\
+\qquad \reg{icap\_controller} & 294 & 143 & 0 & \\
+\qquad \reg{syndrome\_handler} & 237 & 288 & 2 & syndrome FIFO \\
+\qquad \reg{parity\_calculator} & 99 & 204 & 0 & \\
+\qquad \reg{icap\_arbiter} & 77 & 13 & 0 & \\
+\qquad \reg{fault\_Injection} (core) & 67 & 100 & 1 & frame buffer \\
+\quad injector AXI wrapper & 150 & 392 & 1 & register file $+$ capture \\
+\quad AXI protocol converter & 354 & 426 & 0 & interconnect-inserted \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In that build the footprint was dominated by the \emph{golden parity storage} (32 of 37
+RAMB18), which scales linearly with the protected range. The 22 LUTRAM cells of that report sit
+in \reg{edc\_algorithm}; distributed RAM was removed from the core in Rev.~1.7 and the Rev.~1.12
+reports show 0 LUT as distributed RAM. Earlier revisions of this document said the
+calculated-parity memory lived in LUTRAM; the report does not show that, and in current builds
+it is block RAM. At $S=2$ the golden store is 32 RAMB18 (FINDINGS~\S17.2) of the 40 in the
+Rev.~1.12 S2G64 design; $S=4$ costs 17 more BRAM tiles (20 $\to$ 37).
+
+\subsection{Clocking and reset}
+\label{sec:clk}
+There is one clock source, the PS7 \reg{FCLK\_CLK0} (100\,MHz) $=$ \reg{S\_AXI\_ACLK}. What runs on
+which version of it depends on the wrapper generic \reg{TEST\_MODE\_G}. \textbf{Its default is true}:
+an integrator who instantiates the wrapper as it stands builds the test design.
+
+\begin{center}\small
+\begin{tabular}{@{}p{6.4cm}p{4.4cm}p{3.6cm}@{}}
+\toprule
+Logic & \reg{TEST\_MODE\_G} $=$ true (default; ``test'' build) & false (``prod'' build) \\ \midrule
+AXI register block, capture latch, latency counters, injector FSM & \reg{S\_AXI\_ACLK} & \reg{S\_AXI\_ACLK} \\
+ICAP arbiter, ICAP controller, ICAPE2 \reg{CLK}, freeze hand-off FSM (\reg{clk\_free}) & \reg{S\_AXI\_ACLK} & \reg{S\_AXI\_ACLK} \\
+\reg{scrubber\_ip} core (\reg{clk}): syndrome handler, parity calculator, algorithm, scan driver, watchdog, mark-and-skip timer, \reg{init\_drops} & BUFGCE(\reg{S\_AXI\_ACLK}), enable $=$ not CTRL bit 11 & \reg{S\_AXI\_ACLK}; no BUFGCE is generated \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In the test build there are therefore two clock domains. With the gate open they are the same
+clock, one of them through a buffer: the paths between the core and the arbiter, controller and AXI
+block are synchronous but not delay-matched, and this document has no record of a dedicated
+constraint for them. With the gate closed the core holds its state while the arbiter and controller
+keep executing whatever level-\reg{start} they were last given; the watchdog, the skip timer and
+the scan driver stop. Gating inside a compare pass or a write burst makes the controller write
+garbage frames, and the frame buffer keeps a residue that corrupts later corrections (simulated:
+D4, Section~\ref{sec:limits}). \reg{FREEZE\_CLK} is safe only after the ordered \reg{TEST\_FREEZE}
+hand-off has completed (STATUS bit 4); over JTAG the check and the freeze are milliseconds apart. A
+reset pulse that falls entirely inside a gated period resets the arbiter and controller but not the
+core (read from code).
+
+\textbf{Frequency.} The clock must not exceed the ICAP $F_{max}$ (100\,MHz). The microsecond
+prescaler is hard-coded to 100 cycles: at any other frequency every latency field and
+\reg{us\_timer} are wrong by the clock ratio. The skip duration ($2^{29}-1$ cycles), the hand-off
+timeout ($2^{16}$ cycles) and the watchdog timeout are cycle counts.
+
+\textbf{Reset.} \reg{S\_AXI\_ARESETN} (active low, synchronous) is inverted to the active-high
+\reg{reset} of the core. FAR, WORD, MASK and CTRL reset to 0. The parity memories are not cleared,
+but \reg{initialized} is: after a raw reset the golden reference is rebuilt from whatever the
+configuration memory holds at that moment, so an upset present then is learned as golden (D6). Only
+the watchdog's soft reset preserves the reference (\reg{preserve\_init}), and that path runs only
+in the bench (Section~\ref{sec:wd}). Not affected by reset: the injector FSM (it has no reset and no
+timeout) and the two reject flags (STATUS bits 6, 7).
+
+\subsection{Performance budget (cycle-derived)}
+The following figures are derived from the documented cycle counts at 100\,MHz (10\,ns/cycle);
+they are design arithmetic, not measurements.
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Operation & Cycles (approx.) & Time \\ \midrule
+Frame-ECC syndrome cadence & 101 / frame & 1.01\,\textmu s per frame \\
+ICAP frame read (incl.\ dummy frame $+$ setup) & $\sim$225 & $\sim$2.3\,\textmu s \\
+ICAP frame write (incl.\ trailing dummy) & $\sim$215 & $\sim$2.2\,\textmu s \\
+Column pass (64 frame slots $+$ dummy $+$ sequences) & $\sim$6{,}600 & $\sim$66\,\textmu s \\
+Full scan pass (94 columns, 3251 frames) & $\sim$6$\times10^5$ & $\approx$6\,ms \\
+Single-frame correction write (read $+$ fix $+$ write) & $\sim$450 & $\sim$4.5\,\textmu s \\
+Golden-parity initialization (full range sweep) & $\sim$5.3$\times10^5$ & $\sim$5.3\,ms \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+How these compare with what was measured:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \textbf{Scan pass:} $94\times64\times1.01\,\mu\text{s}\approx6$\,ms by construction (a
+  column holds 28--43 real frames); $<$17\,ms measured, a bound set by the JTAG poll rate. The
+  ``$\sim$7.4\,ms, 112 column-groups'' of earlier revisions predates the measured geometry. Before
+  Rev.~1.10 the measured revisit period was 2.127\,s (Section~\ref{sec:testmode}).
+  \item \textbf{Detection:} within one scan pass, $<$17\,ms (JTAG-limited bound). No upset rate or
+  environment is modelled in this document, so no statement is made here about accumulation between
+  passes.
+  \item \textbf{Correction:} every episode runs the compare pass over the column before it writes
+  (read from code), so the cycle-derived floor is the $\sim$66\,\textmu s column pass, not the
+  $\sim$4.5\,\textmu s write. Measured by the hardware counter (capture latch to the next change of
+  the correction-done counter, 4\,$\mu$s steps): 60\,$\mu$s median / 88\,$\mu$s maximum on the
+  Rev.~1.15 night builds; 36\,$\mu$s mid-column / 40\,$\mu$s column-last on the August build
+  (Rev.~$\le$1.6). The two are different builds and the counter starts at the capture latch, not at
+  the upset. Earlier revisions said a fully located single-bit error ``can skip the vertical dimension
+  and complete in under 10\,\textmu s''; no such path exists in the RTL.
+  \item \textbf{Golden initialisation:} $<$15\,ms is the bound used in this document
+  ($\le$8--9\,ms measured through JTAG, FINDINGS~\S2).
+\end{itemize}
+
+% ---------- 7 Validation ----------
+\section{Validation Results}
+
+The core was brought up and characterized on one board (Zybo Z7-10, over JTAG), one placement
+per configuration. Faults were injected by the on-chip fault-injection block, which is a client of
+the same ICAP arbiter and writes through the same path the corrector uses; detection and
+correction were observed through the status/observability registers. Nothing in these results
+reads the device back independently (through JTAG or the PCAP) and compares it with the bitstream.
+
+\begin{keybox}[colframe=Ok]
+\textbf{Current figures (Rev.~1.15 bitstreams, night run 2026-09-04, Section~\ref{sec:night}; as
+re-qualified on 2026-11-23, FINDINGS~\S20.4).}
+Verdict per vector (\texttt{campaign\_v2}, \texttt{campaign\_v3}): detected (a capture at the
+injected FAR $+2$) $\wedge$ not re-captured afterwards $\wedge$ no golden re-initialisation $\wedge$
+frame read back identical to its pre-injection readback $\wedge$ not refused by the injector guard.
+Two limits of that verdict: the term ``no watchdog fire'' is vacuous (the watchdog is absent from
+every build), and the readback is by the injector itself, of the injected frame only --- a wrong
+write to another frame of the column is not seen. So a pass means \emph{detected and not
+re-captured}, with the injected frame restored as far as the injector can read it.
+
+150 single-bit vectors of the night list (frames eligible for that list: 1255 of the 3251 scanned,
+38.6\,\%): \textbf{test build 148/150} (98.7\,\%, 95\,\% interval 95.3--99.8); \textbf{prod build
+123/150} without re-programming (82.0\,\%, 74.9--87.8) and 146--147/150 with the board
+re-programmed after each failed vector, a protocol written after the first result; \textbf{S4G64
+147/150} with re-programming. Two of the 150 vectors address positions excluded by the vendor's
+readback mask that are not writable configuration cells: the list has 148 valid vectors.
+Correction latency by hardware counter (capture latch to the next change of the correction-done
+counter, 4\,$\mu$s steps): \textbf{60\,$\mu$s median, 88\,$\mu$s maximum}. Detection: within one scan
+pass, $<$17\,ms (JTAG-limited bound); the ``5\,ms median, 6--8\,ms maximum'' of earlier revisions is
+the JTAG poll floor, not a measurement. The boxes below are the bring-up record and are superseded
+where they differ.
+\end{keybox}
+
+\begin{keybox}[colframe=Ok]
+\textbf{Historical (Rev.~1.1). Autonomous fault campaign (single-bit upsets):}\\[2pt]
+24 injections across configuration frames and word positions.\\
+\textbf{Detection: 24/24 (100\%)} --- every injected upset flagged by the continuous scan
+with the correct frame address.\\
+\textbf{Correction: 24/24 (100\%)} --- the injected error was corrected autonomously by the
+core's EDC path under controlled, timing-isolated conditions; verified by re-scan showing the
+frame clean. \emph{The correction half was later found to have been re-checked with the scan
+paused, so it could not have failed; it is superseded by the live-scan campaigns below.}
+\end{keybox}
+
+\emph{Historical (Rev.~1.1 diagnosis, refuted in Rev.~1.4 --- see the last box of this section;
+kept for the record).} A separate finding concerns the \emph{injector}, not the scrubber. On silicon the captured Frame-ECC
+syndrome is invariant with both the target word and the bit mask, and appears even for a zero mask.
+The injector RTL datapath is verified correct in a GHDL simulation (clean, parameter-controlled
+single- and multi-bit injection against an idealized ICAP), and arbiter/scan contention was ruled out
+with an isolated-scan test (the fixed syndrome persists with the scan paused). The consistent
+explanation is that the injector's ICAP frame read-modify-write does not preserve the frame's embedded
+ECC on write-back, producing a fixed ECC-mismatch error rather than a parameter-addressed flip.
+
+\begin{keybox}[colframe=Ok]
+\textbf{Historical (Rev.~1.3--1.6). Multi-bit / multi-frame correction (2-D): demonstrated in
+closed-loop simulation and on silicon for the cases listed.} The self-checking GHDL bench \reg{sim/core\_tb} runs the complete \reg{scrubber\_ip}
+against a behavioral configuration-memory/ICAP model (ICAPE2-faithful timing, calibrated against
+ILA measurements of the real device; upsets injected by flipping model memory directly).
+Sim campaign: golden-parity init $\rightarrow$ clean scans with \emph{zero} false write-backs
+$\rightarrow$ single-bit corrected $\rightarrow$ \textbf{adjacent double-bit corrected by 2-D
+parity reconstruction} $\rightarrow$ two same-subgroup frames corrected. \emph{(Corrected
+2026-11-23: the bench's pass criterion is ``eventually clean''. A per-commit audit of the same bench
+shows frames in its second column written back wrong about ten times before they converge --- defect
+D1, Section~\ref{sec:limits} --- so ``write-backs bit-exact'' does not hold for the bench as a whole.)}
+Silicon campaign (r\reg{1deaf5e}, live-scan verification, 120\,ms polls; the sweep was then
+quoted as 10--20\,ms --- on that scan the measured revisit period was 2.127\,s,
+Section~\ref{sec:testmode}):
+12 injections across 6 frames, words 3--60, bits 0--31, single- and double-bit --- 8 observed
+(detected exactly once, then absent = corrected), 4 corrected before the first poll,
+\textbf{zero recurrences, zero false positives on static frames}. With bounded passes
+(r\reg{19441ca}): \textbf{column-last frames in both halves corrected} (13--14\,s live-scan
+silence); hardware-timed correction latency \textbf{36\,$\mu$s mid-column / 40\,$\mu$s
+column-last} on that August build (STATUS[31:24], 4\,$\mu$s units; the Rev.~1.15 builds measure
+60\,$\mu$s median); detection bounded by the sweep. The CAP\_SYN[31:13] detect counter was
+unreliable in that build (edge-source races); it was fixed afterwards (gated on CTRL bit 2) and is
+the \reg{hw\_det\_us} column of \texttt{campaign\_v2.tcl}.
+\end{keybox}
+
+\begin{keybox}[colframe=Warn]
+\textbf{Defects found and fixed during 2026 verification (closed-loop bench + ILA):}
+(i) \reg{algorithm\_icap\_if} sensitivity list (sim/synth mismatch, sim-only hang);
+(ii) scan-driver double group-advance on a wide \reg{parity\_calc\_done} pulse;
+(iii) scan-driver wrap test on the pre-step address;
+(iv) syndromes-handler index desync: first entry written at a stale address, next-slot off by
+one, minor-0 first entries never stored --- corrections consumed stale entries and rewrote the
+wrong (clean) frame;
+(v) frame attribution off by one: the frame a \reg{SYNDROMEVALID} pulse belongs to is
+(1-cycle-delayed \reg{FAR})$-$1 (ILA-measured; exact except for column-last frames);
+(vi) subgroup flag bookkeeping lagged one pulse;
+(vii) \reg{algorithm\_icap\_if} busy-edge start pulses deadlocked against a re-synced parked
+controller (now level-start, the parity-calculator pattern);
+(viii) scan-pass overrun: the group-change exit flag auto-cleared before \reg{word\_index}
+reached its test value at real column-crossing timing --- passes overran into invalid FAR space
+flooding the handler with constant-\reg{0x0653} garbage entries every sweep (now sticky until
+consumed). \textbf{Also refuted:} the ``ECC-unaware injector'' diagnosis --- the injector plants
+exact parameter-addressed patterns (syndrome XOR-accounting); the invariant \reg{0x0653}
+belonged to the overrun artifacts. \emph{(The ``one genuinely inconsistent dynamic frame'' of
+earlier revisions did not survive the Rev.~1.5 census, which found none; Rev.~1.14 then identified
+the frames of columns 19--24 as dynamic.)}
+\end{keybox}
+
+\subsection{Verified behaviours}
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item Board configuration and DONE; AXI4-Lite read/write; ICAP synchronization.
+  \item Fault injection perturbs a configuration frame; Frame-ECC detects it (captured FAR $+$ syndrome).
+  \item Continuous scanning after the PS start-up writes (the scan-activity counter advances; it counts port activity from any client and is not by itself proof of scrubber progress).
+  \item Golden-parity initialization completes (\reg{scrub\_diag[0]}); continuous scanning follows.
+  \item Detect $\rightarrow$ correct cycle for single-bit upsets in the frames the campaign lists can reach (simulation; silicon verdict: detected and not re-captured, injected frame read back by the injector).
+  \item 2-D correction of adjacent double-bit upsets (closed-loop simulation and silicon). Capacity: the $(S+1)$-th even-multiplicity frame of a column, and a second one in a subgroup, are not corrected (measured, four builds); up to $S$ pass a verdict that has no landing check (Section~\ref{sec:matrix}).
+  \item Mark-and-skip of a group beyond capacity (silicon, Rev.~1.13, one run; write-less livelock only).
+  \item Injector guard refuses invalid and dynamic-column FARs (silicon, Rev.~1.15).
+\end{itemize}
+What is \emph{not} verified, and what is known to be wrong, is in Section~\ref{sec:limits}.
+
+% ---------- Module Implementation Reference (TRM) ----------
+\section{Module Implementation Reference}
+This section is the Technical Reference Manual level of detail --- the deliverable the original
+project named (open topic \#44) and never wrote. It documents each module's implementation as it
+exists in the \texttt{rtl/v1.8/} source at Rev.~1.15, from direct code inspection. The FSM prose of
+this section was checked against the RTL for state names and constants only; where the RTL audit of
+2026-11-23 found that the behaviour differs from the description, the text says so.
+
+\subsection{Device parameterization (\reg{scrubber\_ip\_pkg})}
+Scalar geometry is centralized here as constants (values for the \reg{xc7z010}); the per-column
+frame counts are in a second package, \reg{device\_geometry\_pkg} (Section~\ref{sec:porting}):
+
+\begin{center}\small
+\begin{tabular}{@{}llp{6.6cm}@{}}
+\toprule
+Constant & Value & Meaning \\ \midrule
+\reg{total\_frames\_c} & 5153 & configuration frames on the device (used by no synthesisable file; the scan covers 3251 block-type-0 frames in 94 columns) \\
+\reg{words\_per\_frame\_c} / \reg{bits\_per\_word\_c} & 101 / 32 & frame geometry \\
+\reg{dummy\_frames\_c} / \reg{pipeline\_words\_c} & 1 / 0 & readback pipeline priming \\
+\reg{device\_idcode\_c} & \reg{0x13722093} & IDCODE written before FDRI writes \\
+\reg{sync\_retries\_c} & 0 & sync retries; with 0 the controller retries for ever and \reg{FAILED\_SYNC} is unreachable (read from code, RTL audit) \\
+\reg{cols\_per\_row\_c}, \reg{top\_rows\_c}/\reg{bot\_rows\_c} & 56, 1/1 & floorplan geometry \\
+\reg{cols\_per\_group\_c} & 1 & one column $=$ one parity group \\
+\reg{max\_frames\_per\_group\_c} & 64 & $G$: frame slots per group (group $=$ FAR above the low $\log_2G$ bits) \\
+\reg{subgroups\_per\_group\_c} & 2 & $S$: frame-interleave depth (minor mod $S$) \\
+\reg{frames\_per\_mem\_c} & 5 & parity frames packed per BRAM bank \\
+\reg{syndromes\_mem\_entries\_c} & $2G$ (128) & syndrome store depth; derived since Rev.~1.12 \\
+\reg{masked\_frames\_c} & 2 entries & \reg{0x001C02}, \reg{0x01EB9A}: decode to columns 56 and 983, which the geometry filter already rejects --- the list is redundant as shipped \\
+\reg{config\_reg\_access\_c} & false & configuration-register access not implemented \\
+arbiter channels & 0/1/2 & parity-calc / EDC / fault-injection \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The package also carries the configuration-packet vocabulary (type-1/type-2 headers, opcodes,
+register ids \reg{FAR}=1, \reg{FDRI}=2, \reg{FDRO}=3, \reg{CMD}=4, \reg{IDCODE}=12; commands
+\reg{WCFG}=1, \reg{RCFG}=4, \reg{DESYNC}=13; \reg{SYNC}=\reg{0xAA995566}, bus-width words
+\reg{0x000000BB}/\reg{0x11220044}).
+
+\subsection{Address mathematics (\reg{icape\_common})}
+Four pure functions encode the device addressing:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \reg{rev\_f(v)}: byte-wise bit reversal --- the ICAP bit-swap, applied to \emph{every} word
+  in both directions.
+  \item \reg{get\_word\_pos(s)}: maps the Frame-ECC syndrome's word field to a word index by
+  piecewise offsets --- $s<\mathrm{0xA0}: s-\mathrm{0x99}$;\; $s<\mathrm{0xC0}: s-\mathrm{0x9A}$;\;
+  else $s-\mathrm{0x9B}$. The steps skip the Hamming parity-bit positions embedded in the syndrome
+  numbering.
+  \item \reg{get\_group(FAR)}: decodes block type; for CLB (\reg{000}):
+  $\mathrm{group}= \mathrm{column} + (\mathrm{row}+\mathrm{top\_bot})\cdot 56$; block types
+  \reg{010}/\reg{011} map to dedicated trailing groups.
+  \item \reg{get\_start\_far(FAR)}: clears FAR$[6{:}0]$ --- aligns any frame address to its group
+  (column) base.
+\end{itemize}
+
+\subsection{Parity calculator: the interleave, exactly}
+The vertical code is a \emph{per-bit-column} XOR across the frames of a subgroup:
+$P_{g,s}[w][b] = \bigoplus_{f \in g,\ f \bmod 2 = s} F_f[w][b]$, with subgroup
+$s = \mathrm{FAR} \bmod 2$ --- frames are dealt alternately into two parity accumulations, so
+adjacent-frame upsets at the same bit position land in different parities. Implementation detail:
+the first frame of each subgroup (\reg{minor}$<2$) \emph{seeds} the accumulator
+(\reg{data} $\to$ memory), subsequent frames accumulate (\reg{data XOR memory} $\to$ memory).
+FSM: \reg{idle} $\to$ \reg{read\_mem} $\to$ \reg{parity\_calc} $\to$ \reg{stop\_read\_mem} $\to$
+\reg{idle}. On \reg{initialized}$=0$ it self-starts and sweeps
+\reg{start\_frame\_addr}..\reg{end\_frame\_addr} writing the \emph{golden} memory; afterwards each
+\reg{start\_parity\_calc} recomputes one group into the \emph{calculated} memory. Timing details that
+matter: the golden-memory read is issued at word $95$ ($=101-6$; the BRAM path has 5-cycle latency),
+the accumulate path arms at word $98$; the FAR stream from \reg{FRAME\_ECCE2} is pipelined two stages
+(\reg{delay\_far} $\to$ \reg{next\_far}) to align with ICAP data, and \reg{locked\_*} snapshots are
+taken at each frame boundary; group change is detected on the FAR bits above the low $\log_2G$
+bits (6 at $G=64$; the minor field itself is FAR[6:0]).
+
+\textbf{Known defect D1 (simulated; code path read from code; not shown on silicon).} A pass can end
+in three ways: group change, bounded-pass count, or \reg{next\_far} $=$ \reg{end\_frame\_addr}. The
+third exit does not clear \reg{start\_calc}, which enables a free-running word counter that addresses
+the running parity. After a pass that ended that way the counter keeps running through idle and the
+next pass reads the parity memory out of phase with the data: the subgroup parity of that pass is
+garbage. The compare pass of every correction in the column that contains \reg{end\_frame\_addr}
+follows such a pass. In the bench (where that column is half the device) each such correction writes
+roughly 600--1200 wrong bits, about ten times, before the phase happens to be right and the frame
+converges; with one added line (\reg{start\_calc <= '0'} in that exit) the same scenarios commit only
+correct frames. On silicon \reg{end\_frame\_addr} lies in bottom column 55, so the code path is taken
+there; whether frames of that column are in fact mis-written has not been measured --- no campaign
+vector with a correction verdict lies in that column. The fix is in progress, not merged and not on
+silicon (FINDINGS~\S20.2; \texttt{campaign/2026-11-23\_audit/RTL\_AUDIT.md} \S4.2).
+
+\subsection{Syndromes handler}
+Four states: \reg{idle} (watch \reg{SYNDROMEVALID}/\reg{ECCERROR}, capture FAR$+$syndrome into the
+$2G$-entry syndrome store, 128 at $G=64$), \reg{store\_error} (accumulate the group's erroneous frames),
+\reg{parity\_calc} (command a recompute of the flagged group), \reg{error\_correction} (hand off to
+the 2-D EDC and wait). It owns the parity-calculator mux while busy; otherwise the continuous-scan
+driver drives scanning.
+
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize,
+  sub/.style={draw=black!70,fill=blue!6,rounded corners=2pt,align=center,inner sep=3pt,minimum height=8mm},
+  mem/.style={draw=black!70,fill=green!10,rounded corners=2pt,align=center,inner sep=3pt,minimum height=8mm},
+  a/.style={-{Stealth[length=2mm]},semithick}, lb/.style={font=\tiny,fill=white,inner sep=1pt}]
+  \node[sub,minimum width=22mm] (qual) at (0,0.9) {event qualifier\\(\reg{eccerror} $\wedge$ \reg{valid})};
+  \node[mem,minimum width=26mm] (fifo) at (4.2,0.9) {syndrome store ($2G$)\\FAR, syn, word, bit};
+  \node[sub,minimum width=24mm] (fsm) at (8.6,0.9) {group FSM\\idle / store / parity / correct};
+  \node[draw=black!50,dashed,inner sep=6pt,fit=(qual)(fifo)(fsm),label={[font=\tiny]above left:\reg{syndrome\_handler}}] {};
+  \draw[a] (qual.190) ++(-1.7,0) node[lb,anchor=east]{\reg{FRAME\_ECCE2}} -- (qual.190);
+  \draw[a] (qual) -- (fifo);
+  \draw[a] (fifo) -- (fsm);
+  \draw[a] (fsm.10) -- ++(1.7,0.35) node[lb,anchor=west]{\reg{start\_parity\_calc}, group};
+  \draw[a] (fsm.-10) -- ++(1.7,-0.35) node[lb,anchor=west]{\reg{start\_error\_correction}, err loc.};
+  \draw[a] (fsm.south) -- ++(0,-0.5) node[lb,anchor=north]{\reg{sh\_busy} (wins the scan mux)};
+\end{tikzpicture}}
+\caption{\reg{syndrome\_handler}: qualified Frame-ECC events are queued; the group FSM turns a
+burst of flagged frames into one parity recompute plus one EDC invocation.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\scriptsize,
+  sub/.style={draw=black!70,fill=blue!6,rounded corners=2pt,align=center,inner sep=3pt,minimum height=8mm},
+  mem/.style={draw=black!70,fill=green!10,rounded corners=2pt,align=center,inner sep=3pt,minimum height=8mm},
+  a/.style={-{Stealth[length=2mm]},semithick}, bb/.style={{Stealth[length=2mm]}-{Stealth[length=2mm]},semithick},
+  lb/.style={font=\tiny,fill=white,inner sep=1pt}]
+  \node[sub,minimum width=26mm] (fsm) at (0,1.2) {FSM (4 states)\\$+$ range control};
+  \node[sub,minimum width=28mm] (pipe) at (4.6,2.1) {FAR pipeline\\\reg{delay}$\to$\reg{next}$\to$\reg{locked}};
+  \node[sub,minimum width=28mm] (xor) at (4.6,0.3) {XOR accumulate\\seed (minor$<$2) / fold};
+  \node[sub,minimum width=24mm] (agen) at (9.2,2.1) {address gen\\bank, offset, sg$=$FAR mod 2};
+  \node[mem,minimum width=20mm] (gp) at (9.2,0.7) {golden mem\\(init write / scan read)};
+  \node[mem,minimum width=20mm] (cp) at (9.2,-0.7) {calc mem\\(scan write)};
+  \node[draw=black!50,dashed,inner sep=6pt,fit=(fsm)(pipe)(xor),label={[font=\tiny]above left:\reg{parity\_calculator}}] {};
+  \draw[a] (fsm.190) ++(-1.8,0) node[lb,anchor=east]{\reg{start\_parity\_calc} / auto-init} -- (fsm.190);
+  \draw[a] (fsm) -- (pipe.180);
+  \draw[a] (pipe) -- node[lb,right]{aligned FAR} (xor);
+  \draw[a] (pipe) -- (agen);
+  \draw[a] (xor.20) -- (gp.190);
+  \draw[a] (xor.-20) -- (cp.170);
+  \draw[a] (gp.210) -- node[lb,below]{prior parity (5-cyc BRAM)} (xor.-5);
+  \draw[a] (fsm.south) -- ++(0,-0.85) node[lb,anchor=north]{ICAP ch.\ 0: frame stream in};
+  \draw[a] (agen.east) -- ++(0.9,0);
+\end{tikzpicture}
+\caption{\reg{parity\_calculator}: the FAR pipeline aligns the Frame-ECC address stream with ICAP
+data; the accumulator seeds on each subgroup's first frame and folds the rest; the destination
+memory depends on \reg{initialized}.}
+\end{figure}
+
+\subsection{2-D EDC algorithm (\reg{algorithm\_state\_machine})}
+Eight states: \reg{IDLE\_S}, \reg{FETCH\_SYNDROME\_S}, \reg{CORRECT\_AFTER\_FETCH\_S},
+\reg{CHECK\_PARITY\_S}, \reg{SCAN\_SUBGROUPS\_S}, \reg{SCAN\_SYNDROMES\_S},
+\reg{CORRECT\_AFTER\_SCAN\_S}, \reg{WAIT\_FOR\_COMPLETION\_S}. Earlier revisions described the
+decision tree as ``the horizontal syndrome locates the flip in a single frame''. That is not what the
+RTL does. The table below is the decision table read from the code by the RTL audit of 2026-11-23
+(\texttt{RTL\_AUDIT.md} \S2), spot-checked here against \reg{FETCH\_SYNDROME\_S}.
+
+Inputs of one episode (one column $=$ one group): the \emph{entry list}, (frame, 13-bit syndrome)
+for every frame whose flag the handler saw in the detecting pass; \reg{single[sg]}, ``exactly one
+listed frame in subgroup \reg{sg}'', from the same pass; \reg{calc[sg]}, golden XOR current parity of
+the subgroup, 101 words, from a \emph{second} read of the column (the compare pass); and the frame
+itself, read a \emph{third} time just before the write. \emph{odd} means syndrome bit 12 set with
+[11:0] $\ne0$; $(w,b)$ is the decoded position.
+
+\begin{center}\small
+\begin{tabular}{@{}cp{5.0cm}p{5.2cm}p{3.0cm}@{}}
+\toprule
+\# & Condition & Written & Checked against \\ \midrule
+\multicolumn{4}{@{}l}{\emph{Phase 1, per entry in storage order}} \\
+1 & \reg{single[sg]} $=1$, \textbf{any} syndrome & whole frame := readback XOR \reg{calc[sg]} & nothing; the syndrome is not consulted \\
+2 & not single, odd, \reg{calc[sg][w][b]} $=1$ & readback with $(w,b)$ flipped; that parity bit cleared & one parity bit \\
+3 & not single, odd, parity bit $=0$ & nothing yet; queued for phase 2 & \\
+4 & not single, not odd (double, even, \reg{0x1000}) & nothing; subgroup marked uncorrectable & \\
+\multicolumn{4}{@{}l}{\emph{Phase 2, per subgroup with queued entries}} \\
+5 & two queued entries decode to the same $(w,b)$ & $(w,b)$ flipped in \emph{both} frames & nothing \\
+6 & one queued entry left, subgroup not marked & whole frame := readback XOR \reg{calc[sg]} & nothing \\
+7 & otherwise & nothing & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+There is no read-back after a write and no test that the written frame has syndrome zero. Rows 1 and
+6 write 3232 bits on the strength of a flag taken in an earlier pass. Three consequences, each a
+limitation in Section~\ref{sec:limits}:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \textbf{D2, partial-view mis-correction.} \reg{calc[sg]} contains the difference of
+  \emph{every} frame of the subgroup, listed or not. If an errored frame is not in the entry list ---
+  the handler entered mid-column, the frame was upset after the pass read it, its event was filtered,
+  or its error is invisible to the ECC --- row 1 writes that frame's error into the frame being
+  repaired. Measured once on silicon; simulated by five routes.
+  \item \textbf{D3, check-bit syndromes.} The decode is right for all 3219 data bits and wrong for
+  all 13 check bits of word 50: bits 0--9 decode outside the frame (no flip is possible), bits 10 and
+  11 (syndromes \reg{0x1400}, \reg{0x1800}) decode to word 6 bit 0 and word 37 bit 0, which are data
+  bits, and bit 12 (\reg{0x1000}) is treated as even. A lone check-bit error is still repaired by
+  rows 1 or 6. Two frames of a subgroup with the same check-bit syndrome reach row 5, which then
+  issues writes that change nothing (bits 0--9) or flips a correct data bit in both frames (bits 10,
+  11). Simulated.
+  \item \textbf{D8, writes that change nothing count as writes.} Mark-and-skip triggers on write-less
+  episodes only, so a loop of no-op write-backs is never masked.
+\end{itemize}
+The companion \reg{algorithm\_icap\_if} frames the corrected words into ICAP read-modify-write
+bursts (\reg{FETCH\_FRAME\_S}, \reg{MERGE\_S}, \reg{CORRECT\_*\_S}); \reg{calc\_mem\_read\_arbiter}
+shares the calculated-parity read port between the parity calculator and the EDC. A
+syndrome-consistency check before the parity write (the Frame-ECC code is linear, so the syndrome of
+the pattern about to be applied must equal the frame's stored syndrome) is the fix in progress for D2;
+it is not merged, not built and not on silicon.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\scriptsize,
+  sub/.style={draw=black!70,fill=blue!6,rounded corners=2pt,align=center,inner sep=3pt,minimum height=8mm},
+  mem/.style={draw=black!70,fill=green!10,rounded corners=2pt,align=center,inner sep=3pt,minimum height=8mm},
+  a/.style={-{Stealth[length=2mm]},semithick}, lb/.style={font=\tiny,fill=white,inner sep=1pt}]
+  \node[sub,minimum width=30mm] (sm) at (0,0.8) {\reg{algorithm\_state\_machine}\\8-state decision tree};
+  \node[mem,minimum width=22mm] (sf) at (-0.6,2.6) {subgroup-scan\\FIFOs $\times2$};
+  \node[mem,minimum width=22mm] (ef) at (4.6,2.6) {error-correction\\FIFO (depth 4)};
+  \node[sub,minimum width=24mm] (arbm) at (4.6,-0.9) {\reg{calc\_mem\_read}\\\reg{\_arbiter}};
+  \node[sub,minimum width=24mm] (iif) at (8.8,0.8) {\reg{algorithm\_icap\_if}\\read-modify-write framing};
+  \node[draw=black!50,dashed,inner sep=6pt,fit=(sm)(sf)(ef)(arbm)(iif),label={[font=\tiny]above left:\reg{edc\_algorithm}}] {};
+  \draw[a] (sm.190) ++(-1.9,0) node[lb,anchor=east]{err loc.\ from handler} -- (sm.190);
+  \draw[a] (sf) -- (sm.150);
+  \draw[a] (sm.60) -- node[lb]{located bits} (ef.220);
+  \draw[a] (ef) -- (iif.110);
+  \draw[a] (sm.-60) -- node[lb,left]{parity columns} (arbm.150);
+  \draw[a] (arbm.20) -- ++(1.4,0.35) node[lb,anchor=west]{calc-parity read port};
+  \draw[a] (sm) -- (iif);
+  \draw[a] (iif.east) -- ++(1.4,0) node[lb,anchor=west]{ICAP ch.\ 1};
+\end{tikzpicture}
+\caption{\reg{edc\_algorithm} datapath: the state machine intersects horizontal syndromes with
+vertical parity columns, queues located bits, and the ICAP interface performs the corrected
+read-modify-write.}
+\end{figure}
+
+\subsection{Parity memories and primitives}
+\reg{golden\_parity\_mem} banks the parity frames: per row-half, groups are packed
+\reg{frames\_per\_mem}$=5$ parity frames per BRAM (bank $=$ group$/5$, offset $=$ group$\bmod 5$,
+address $=$ offset$\times$101$+$word, 9-bit address per bank, 12 banks per row-half), with the
+subgroup as a further select. \reg{calc\_parity\_mem} holds one group's $S$ subgroup parity frames (block RAM in current builds).
+Both are built on \reg{dualportmem} (inferred dual-port BRAM, generic \reg{addr\_width}/
+\reg{data\_width}); all FIFOs (syndromes, correction) are \reg{fwft\_fifo} --- first-word
+fall-through, generic width/depth with programmable full/empty thresholds.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\scriptsize,
+  sub/.style={draw=black!70,fill=blue!6,rounded corners=2pt,align=center,inner sep=3pt,minimum height=8mm},
+  mem/.style={draw=black!70,fill=green!10,rounded corners=1pt,align=center,inner sep=2pt,minimum height=6mm},
+  a/.style={-{Stealth[length=2mm]},semithick}, lb/.style={font=\tiny,fill=white,inner sep=1pt}]
+  \node[sub,minimum width=30mm] (dec) at (0,0.6) {address decode\\bank $=$ group$/5$, offset $=$ group$\bmod5$\\addr $=$ offset$\times$101$+$word, $+$ subgroup sel};
+  \foreach \i in {0,...,5}{ \node[mem,minimum width=9mm] (t\i) at ({4.6+\i*1.15},1.5) {\scriptsize B\i}; }
+  \node[font=\tiny] at (7.5,2.2) {top half: banks 0..11 (\reg{RAMB18})};
+  \foreach \i in {0,...,5}{ \node[mem,minimum width=9mm] (b\i) at ({4.6+\i*1.15},-0.3) {\scriptsize B\i}; }
+  \node[font=\tiny] at (7.5,-1.0) {bottom half: banks 0..11 --- 32$\times$\reg{RAMB18} total, 5 parity frames each};
+  \node[draw=black!50,dashed,inner sep=6pt,fit=(dec)(t0)(t5)(b0)(b5),label={[font=\tiny]above left:\reg{golden\_parity\_mem}}] {};
+  \draw[a] (dec.20) -- (t0.west);
+  \draw[a] (dec.-20) -- (b0.west);
+  \draw[a] (dec.190) ++(-1.6,0.2) node[lb,anchor=east]{write (init) / read (scan)} -- (dec.190);
+\end{tikzpicture}
+\caption{\reg{golden\_parity\_mem} banking: parity frames are packed five per BRAM bank, banked per
+row-half, with the subgroup as a further select --- 32 \reg{RAMB18} at $S=2$ (of 37 in the August
+build, of 40 in the Rev.~1.12 S2G64 design).}
+\end{figure}
+
+\subsection{Fault-injection block: internal structure}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\scriptsize,
+  sub/.style={draw=black!70,fill=blue!6,rounded corners=2pt,align=center,inner sep=3pt,minimum height=8mm},
+  mem/.style={draw=black!70,fill=green!10,rounded corners=2pt,align=center,inner sep=3pt,minimum height=8mm},
+  a/.style={-{Stealth[length=2mm]},semithick}, bb/.style={{Stealth[length=2mm]}-{Stealth[length=2mm]},semithick},
+  lb/.style={font=\tiny,fill=white,inner sep=1pt}]
+  \node[sub,minimum width=26mm] (regs) at (0,0.8) {AXI4-Lite register file\\0x00--0x1C (slv\_reg0--7)};
+  \node[sub,minimum width=24mm] (ifsm) at (4.6,1.6) {inject FSM (5 states)\\read $\to$ XOR $\to$ write};
+  \node[mem,minimum width=22mm] (fbuf) at (4.6,-0.2) {frame buffer\\101$\times$32 (\reg{RAMB18})};
+  \node[sub,minimum width=24mm] (cap) at (9.2,-0.2) {sticky ECC capture\\flags, FAR, syndrome};
+  \node[draw=black!50,dashed,inner sep=6pt,fit=(regs)(ifsm)(fbuf)(cap),label={[font=\tiny]above left:\reg{Fault\_Injection\_v1\_0\_S00\_AXI}}] {};
+  \draw[bb] (regs.190) ++(-1.5,0) node[lb,anchor=east]{AXI GP0} -- (regs.190);
+  \draw[a] (regs.20) -- node[lb]{FAR, word, mask, Start} (ifsm.180);
+  \draw[bb] (ifsm) -- (fbuf);
+  \draw[a] (ifsm.east) -- ++(1.3,0.2) node[lb,anchor=west]{ICAP ch.\ 2};
+  \draw[a] (cap.10) ++(1.3,0.6) node[lb,anchor=west]{\reg{FRAME\_ECCE2}} -- (cap.10);
+  \draw[a] (cap) -- node[lb,below]{regs 0x14--0x1C} (regs.-40);
+\end{tikzpicture}
+\caption{Fault-injection block: the AXI register file drives the inject FSM (frame read into the
+buffer, XOR at the target word, write-back) and exposes the sticky Frame-ECC capture. The plain
+XOR write-back leaves the embedded frame ECC stale --- the signature of an upset in a quiescent
+frame. Not drawn: the FAR guard in front of \reg{Start} (Rev.~1.15) and the second buffer port used
+for frame readback (Rev.~1.14). The FSM has no reset and no timeout.}
+\end{figure}
+
+\subsection{ICAP controller: internal structure}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\scriptsize,
+  sub/.style={draw=black!70,fill=blue!6,rounded corners=2pt,align=center,inner sep=3pt,minimum height=8mm},
+  mem/.style={draw=black!70,fill=green!10,rounded corners=2pt,align=center,inner sep=3pt,minimum height=8mm},
+  a/.style={-{Stealth[length=2mm]},semithick}, lb/.style={font=\tiny,fill=white,inner sep=1pt}]
+  \node[sub,minimum width=26mm] (fsm) at (0,1.4) {top FSM\\(8 states, Fig.~in thesis)};
+  \node[sub,minimum width=26mm] (seq) at (0,-0.6) {\reg{sequence\_counter}\\command scheduler};
+  \node[sub,minimum width=22mm] (cnt) at (4.2,1.4) {word / frame\\counters $+$ indices};
+  \node[sub,minimum width=22mm] (bsw) at (4.2,-0.6) {\reg{bit\_swap}\\(per-byte reversal)};
+  \node[sub,minimum width=24mm] (sta) at (8.4,1.4) {status decode\\\reg{rddata[7:4]}, wr-mode only};
+  \node[mem,minimum width=20mm] (icap) at (8.4,-0.6) {\reg{ICAPE2}\\CSIB, RDWRB, I, O};
+  \node[draw=black!50,dashed,inner sep=6pt,fit=(fsm)(seq)(cnt)(bsw),label={[font=\tiny]above left:\reg{icap\_controller}}] {};
+  \draw[a] (fsm) -- (seq);
+  \draw[a] (seq) -- node[lb]{cmd words} (bsw);
+  \draw[a] (bsw) -- node[lb]{\reg{I}} (icap);
+  \draw[a] (icap.170) -- node[lb]{\reg{O}} (bsw.10);
+  \draw[a] (icap) -- node[lb,right]{raw \reg{O}} (sta);
+  \draw[a] (sta) -- node[lb]{\reg{data\_aligned}, abort} (fsm.20);
+  \draw[a] (seq.200) ++(-1.9,0) -- node[lb]{ctrl bus (from arbiter)} (seq.200);
+  \draw[a] (cnt.10) -- ++(1.2,0) node[lb,anchor=west]{\reg{current\_*\_index}};
+  \draw[a] (seq) -- (cnt);
+\end{tikzpicture}
+\caption{\reg{icap\_controller} internals: the FSM sequences commands through the scheduler; all
+words pass the byte-wise \reg{bit\_swap}; the status decoder is only sampled in write mode.}
+\end{figure}
+
+\subsection{ICAP arbiter: internal structure}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\scriptsize,
+  sub/.style={draw=black!70,fill=blue!6,rounded corners=2pt,align=center,inner sep=3pt,minimum height=7mm},
+  a/.style={-{Stealth[length=2mm]},semithick}, lb/.style={font=\tiny,fill=white,inner sep=1pt}]
+  \node[sub] (c0) at (0,1.8) {ch 0: parity-calc / scan};
+  \node[sub] (c1) at (0,0.9) {ch 1: EDC correction};
+  \node[sub] (c2) at (0,0.0) {ch 2: fault injection};
+  \node[sub,minimum width=26mm] (ring) at (4.6,1.5) {rotating-priority ring\\\reg{arbiter\_register} $+$ \reg{selected\_channel}};
+  \node[sub,minimum width=24mm] (mux) at (4.6,-0.3) {combinational mux\\(no pipeline stage)};
+  \node[sub,minimum width=20mm] (out) at (8.8,0.6) {ctrl bus $\to$\\\reg{icap\_controller}};
+  \node[draw=black!50,dashed,inner sep=6pt,fit=(ring)(mux),label={[font=\tiny]above left:\reg{icap\_arbiter}}] {};
+  \draw[a] (c0.east) -- node[lb]{req} (ring.170);
+  \draw[a] (c1.east) -- (ring.185);
+  \draw[a] (c2.east) -- (mux.180);
+  \draw[a] (ring) -- node[lb]{grant$_i$ (held per op.)} (mux);
+  \draw[a] (mux) -- (out);
+\end{tikzpicture}
+\caption{\reg{icap\_arbiter}: requests rotate through the priority ring; the granted channel's
+entire control bus is muxed combinationally to the controller and held until release.}
+\end{figure}
+
+\subsection{ICAP controller command sequences}
+The exact sequences (all words bit-swapped; status checked only in write mode):
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \textbf{Sync} (8 steps): \reg{DUMMY}, bus-width sync \reg{0x000000BB}, bus-width detect
+  \reg{0x11220044}, \reg{DUMMY}, \reg{SYNC 0xAA995566}, \reg{NOOP}, \reg{NOOP};
+  \reg{data\_aligned} is sampled at step 7 (3 cycles after the sync word --- empirical).
+  \item \textbf{Read frames} (20 steps): type-1 writes FAR $\to$ address, CMD $\to$ \reg{RCFG},
+  FDRO $+$ type-2 word count; \reg{CSIB} paused at steps 6--7 while \reg{RDWRB} switches to read
+  (step 7); step 13 reads and discards the dummy frame, step 14 streams frames
+  (\reg{data\_out\_valid}); \reg{CSIB} paused again at 15--16 for the switch back to write (16);
+  \reg{operation\_done} at 18.
+  \item \textbf{Write frames} (10 steps): type-1 writes IDCODE $\to$ \reg{0x13722093}, FAR, CMD
+  $\to$ \reg{WCFG}, FDRI $+$ type-2 count; step 8 streams frame data (\reg{data\_in\_fetch}
+  asserted from step 5, three cycles ahead), step 9 writes the trailing dummy frame.
+  \item \textbf{Desync}: CMD $\to$ \reg{DESYNC}, \reg{NOOP}s, done at step 5.
+\end{itemize}
+
+\begin{figure}[h]\centering
+\begin{tikzpicture}[font=\tiny,xscale=0.78]
+  % READ sequence strip
+  \node[anchor=east,font=\scriptsize\bfseries] at (-0.3,0.4) {READ};
+  \foreach \s/\c in {0/gray!12,1/gray!12,2/gray!12,3/gray!12,4/gray!12,5/gray!12,6/red!18,7/red!18,8/gray!12,9/gray!12,10/gray!12,11/gray!12,12/gray!12,13/orange!22,14/green!22,15/red!18,16/red!18,17/gray!12,18/blue!18,19/gray!12}{
+    \draw[fill=\c,draw=black!50] (\s*0.9,0) rectangle ++(0.9,0.8);
+    \node at ({\s*0.9+0.45},0.4) {\s};
+  }
+  \node[anchor=west] at (0,1.75) {0--5: FAR $\to$ addr, CMD $\to$ RCFG, FDRO $+$ type-2 count};
+  \draw[-{Stealth},thin] (5.0,1.15) -- (5.2,0.85);
+  \node at (6.1,-0.35) {CSIB pause, RDWRB$\to$rd};
+  \node at (12.15,1.15) {dummy frame (discard)};
+  \draw[-{Stealth},thin] (12.15,1.0) -- (12.2,0.85);
+  \node at (13.05,-0.35) {frames stream (valid)};
+  \node at (14.6,1.15) {CSIB pause, RDWRB$\to$wr};
+  \draw[-{Stealth},thin] (14.5,1.0) -- (14.2,0.85);
+  \node at (16.7,-0.35) {done};
+  % WRITE sequence strip
+  \node[anchor=east,font=\scriptsize\bfseries] at (-0.3,-2.0) {WRITE};
+  \foreach \s/\c in {0/gray!12,1/gray!12,2/gray!12,3/gray!12,4/gray!12,5/blue!14,6/gray!12,7/gray!12,8/green!22,9/orange!22}{
+    \draw[fill=\c,draw=black!50] (\s*0.9,-2.4) rectangle ++(0.9,0.8);
+    \node at ({\s*0.9+0.45},-2.0) {\s};
+  }
+  \node[anchor=west] at (0,-1.15) {0--7: IDCODE $\to$ \reg{0x13722093}, FAR, CMD $\to$ WCFG, FDRI $+$ type-2 count};
+  \node at (4.95,-2.85) {fetch-ahead starts ($-3$ cyc)};
+  \draw[-{Stealth},thin] (4.95,-2.7) -- (4.95,-2.45);
+  \node at (7.65,-3.25) {frame data};
+  \draw[-{Stealth},thin] (7.65,-3.1) -- (7.65,-2.45);
+  \node at (9.2,-2.85) {dummy frame};
+\end{tikzpicture}
+\caption{ICAP controller sequence timelines (\reg{sequence\_counter} steps). Red: CSIB paused for the
+RDWRB direction switch; orange: dummy frame; green: frame payload; blue: control milestones.}
+\end{figure}
+
+\subsection{PS-side C API (\reg{helloworld.c})}
+The bring-up driver wraps the register map: \reg{icap\_on()} writes \reg{0x4600E07F} to
+\reg{devcfg.CTRL} (PCAP$\to$ICAP) and raises \reg{icap\_ready}; \reg{FI\_axi\_synced()}/
+\reg{FI\_axi\_busy()} poll STATUS bits 0/1; sync $=$ CTRL \reg{0x7}, desync loop $=$ CTRL
+\reg{0xB}; \reg{injection(frame, word, mask)} loads registers \reg{0x00/0x04/0x08} and pulses
+Start; \reg{check\_results()} acks and drains the Frame-ECC capture (status/FAR/syndrome) --- written
+in 2021 but never called from \reg{main()}, which performed four injections and stopped (the loop this
+work closed in VHDL).
+
+% ---------- Diagnostics ----------
+\section{Diagnostics Reference}
+The bit-accurate definition of every register field is in Section~\ref{sec:regs} and is not
+repeated here; this section says how to read the diagnostic fields. (The register bit-field figure
+of earlier revisions drew CTRL as six bits and CAPFLAGS[23:19] as \reg{rst\_dbg}; it was removed in
+Rev.~1.15a rather than left wrong.)
+
+\subsection{\reg{scrub\_diag[7:0]} (STATUS[23:16])}
+Three layouts of this field have existed. The current one (r\reg{06d2102} onwards, including every
+bitstream of Rev.~1.9--1.15) carries correction-handshake event counters, designed to be meaningful
+under slow (JTAG-rate) polling:
+
+\begin{center}\small
+\begin{tabular}{@{}llp{8.2cm}@{}}
+\toprule
+Bit & Type & Meaning \\ \midrule
+0 & live & \reg{parity\_initialized} --- golden sweep complete \\
+3:1 & counter & \reg{start\_error\_correction} pulse count (3-bit wrap) \\
+6:4 & counter & \reg{error\_correction\_done} pulse count (3-bit wrap) \\
+7 & toggle & flips on \reg{err\_corr\_busy} falling edge (one EDC ICAP cycle done) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Healthy idle reads \reg{0x01}/\reg{0x81}; equal, advancing start/done counts indicate
+corrections commanded and completing. The counters wrap at 8: a loop that completes thousands of
+corrections per second (Section~\ref{sec:limits}) reads as an arbitrary small number. \emph{Earlier
+maps:} 2026-08 bring-up bitstreams carried a sticky-event map (healthy \reg{0x37});
+r\reg{64b0554} briefly carried a live EDC-state map (healthy \reg{0x41}). There is no register from
+which the layout, or the bitstream, can be identified; identify a bitstream by its file.
+
+\subsection{Recovery word (CAPFLAGS[23:19]) and \reg{pcalc\_dbg} (CAPFLAGS[31:24])}
+The recovery word (Rev.~1.10) exists so that golden re-initialisations and hand-off failures are
+visible from software: read it before and after an experiment and compare (\reg{recword} in
+\reg{lib.tcl}). Its resolution is small --- \reg{init\_drops} is two bits, so four re-initialisations
+read as none --- and its watchdog-parity bit is constant 0 in every bitstream built so far. Bit 23 is
+\reg{tf\_release} and reads 0 in normal operation; the ``constant-1 sentinel'' and ``stale-build
+tell'' of earlier revisions described the layout before 2026-09-03 and must not be used.
+\reg{pcalc\_dbg[4:0]} are parity-calculator diagnostics; bits [7:5] carry the correction handshake
+live (\reg{start\_error\_correction}, \reg{error\_correction\_done}, \reg{sh\_busy}). In the 2026-08
+bitstreams the whole byte was parity-calculator state.
+
+\subsection{Capture protocol}
+The capture is a single sticky slot: the first qualifying Frame-ECC event freezes
+\reg{CAPFLAGS[2:0]}, \reg{CAP\_FAR} and \reg{CAP\_SYN} until it is acknowledged by CTRL bit 4,
+which re-arms the latch. Poll STATUS bit 3 (0 $=$ held) or, as \reg{lib.tcl} does,
+\reg{CAPFLAGS \& 2}. Acknowledge with the CTRL base preserved (Section~\ref{sec:prog}). Because there
+is one slot, two events one frame apart always show the earlier one: ``seen $N$ of $N$'' counts taken
+through this latch are poll-limited (FINDINGS~\S14.5).
+
+\subsection{Live core word}
+Write CTRL $=$ base $|$ \reg{0x1200} (bit 12 \emph{and} a non-zero select), read \reg{0x1C}, restore
+the base. Layout: Table~\ref{tab:live}. Over JTAG it is a sample every $\sim$10\,ms: it shows states
+that last, and it cannot prove that something \emph{never} happened between samples. A word with
+nearly every bit set is a corrupted AXI read after a debug-port fault, not a core state (three such
+words occur in the archived logs).
+
+% ---------- Programming model ----------
+\section{Programming Model}
+\label{sec:prog}
+The sequences below are transcribed from \reg{vivado/lib.tcl} (HEAD \texttt{c60f688}), the library
+every campaign of Rev.~1.10--1.15 ran on, in \reg{xsdb} syntax with its JTAG-recovery wrappers left
+out. \textbf{They were not re-run on the board for this revision.} The listings of earlier revisions
+did not work on the documented RTL (their acknowledge and resume writes cleared \reg{icap\_ready},
+their example FAR is refused by the Rev.~1.15 guard, and they wrote request and start in one word).
+Three rules cover most mistakes: every CTRL write carries bit 0; request (bit 1) is raised before
+start (bit 2), in separate writes; after every operation CTRL goes back to its base value.
+
+\begin{lstlisting}[caption={Helpers (from \texttt{lib.tcl}). \texttt{ctrl} remembers the base so that the acknowledge does not drop HOLD, freeze or bit 0.}]
+set ::CTRLBASE 0x1
+proc ctrl {v}  { set ::CTRLBASE $v; mwr -force 0x43C0000C $v }
+proc stat {}   { return [mrd -force -value 0x43C00010] }
+proc capf {}   { return [mrd -force -value 0x43C00014] }
+proc capfar {} { return [expr {[mrd -force -value 0x43C00018] & 0xFFFFFF}] }
+proc free {}   { return [expr {([stat]>>4)&1}] }          ;# STATUS b4 ICAP_FREE
+proc rej {}    { return [expr {([stat]>>6)&3}] }          ;# 1 invalid FAR, 2 dynamic column
+# capture acknowledge: base|0x10, then base (bit 4 self-clears; bit 0 must stay set)
+proc cc {}     { set b $::CTRLBASE
+                 mwr -force 0x43C0000C [expr {$b | 0x10}]; after 3
+                 mwr -force 0x43C0000C $b }
+proc drain {}  { for {set i 0} {$i<60} {incr i} { if {[capf]&2} { cc } else { break } } }
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Bring-up (\texttt{board\_up}): hand over the configuration interface and start the scrubber.}]
+# after: fpga <bitstream>; ps7_init; ps7_post_config
+mwr -force 0xF8007000 0x4600E07F   ;# devcfg.CTRL: PCAP -> ICAP, after EVERY PL configuration
+mwr -force 0x43C0000C 0x1          ;# CTRL b0 icap_ready: nothing runs before this
+after 4
+mwr -force 0x43C0000C 0x7          ;# historical "sync kick": + request + start
+after 60
+mwr -force 0x43C0000C 0x1          ;# back to the base: request and start released
+after 1500                         ;# golden initialisation and first passes
+mrd -force 0x43C00010              ;# expect b0 synced = 1 and b16 parity_initialized = 1
+\end{lstlisting}
+
+The final write of \reg{0x1} is not optional: left at \reg{0x7}, the injector request stays asserted.
+On Rev.~1.15 the \reg{0x7} step no longer runs the injector: FAR is still at its reset value 0, top
+column 0 has no frames, the guard refuses the start, and STATUS bit 6 reads 1 until the next start
+(read from code; not checked on the board, and not tested with the step omitted).
+
+\begin{lstlisting}[caption={One injection and its capture. FAR 0x001304 is top half, column 38, minor 4: the frame the supervisor script uses as its canary, accepted by the Rev.~1.15 guard on silicon (\texttt{01\_guard.log}).}]
+proc inject {base far word mask} {
+  mwr -force 0x43C00000 $far; mwr -force 0x43C00004 $word; mwr -force 0x43C00008 $mask
+  ctrl $base; after 3
+  ctrl [expr {$base | 0x2}]; after 20      ;# request; wait for the arbiter grant
+  ctrl [expr {$base | 0x6}]; after 30      ;# start (self-clears when busy rises)
+  ctrl $base; after 20 }                   ;# release the request
+
+drain                                      ;# the capture slot must be empty first
+inject 0x1 0x00001304 20 0x00000008        ;# word 20, bit 3
+if {[rej]} { error "start refused by the guard: STATUS\[7:6\] = [rej]" }
+set t [clock milliseconds]                 ;# poll for the capture, 2.5 s as the campaigns do
+while {[clock milliseconds]-$t < 2500 && !([capf]&2)} { after 8 }
+set flags [expr {[capf] & 0x7}]            ;# b2 single, b1 ecc, b0 crc: 0x6 for one bit
+set cfar  [capfar]                         ;# injected FAR + 2 = 0x001306, not 0x001304
+set csyn  [expr {[mrd -force -value 0x43C0001C] & 0x1FFF}]   ;# syndrome; CTRL[10:8] must be 0
+cc                                         ;# acknowledge, base preserved
+\end{lstlisting}
+
+With the scan running, the upset is normally detected in the first pass after the request is
+released; the capture is the record that Frame-ECC saw it, not that it was corrected. \reg{0x1C}[31:13] in the same read is the hardware time from start to
+capture in microseconds; it includes the 30\,ms the script holds the request after start, so it is
+not a detection latency.
+
+\begin{lstlisting}[caption={Test builds only (\texttt{TEST\_MODE\_G} true): freeze with the hand-off asserted, inject while frozen, thaw; and staging several upsets under HOLD\_CORRECTION (\texttt{multi.tcl}).}]
+proc wait_free {ms} { set t [clock milliseconds]
+  while {[clock milliseconds]-$t < $ms} { if {[free]} { return 1 }; after 5 }; return 0 }
+proc freeze {} {
+  ctrl 0x81                                ;# TEST_FREEZE: ordered ICAP hand-off
+  if {![wait_free 500]} {                  ;# STATUS b4 never rose: do not freeze
+    puts "HANDOFF FAILED (see CAPFLAGS b22 handoff_timeout, b23 tf_release)"
+    ctrl 0x1; after 200; return 0 }
+  ctrl 0x881; after 20; return 1 }         ;# + FREEZE_CLK: core clock gated
+proc thaw {{base 0x1}} { ctrl $base; after 100 }
+
+if {[freeze]} { inject 0x881 $far $word $mask; thaw }
+
+# N upsets present at once: hold the corrector, one hand-off per upset
+ctrl 0x41; after 50                        ;# HOLD_CORRECTION from the start
+foreach {far word mask} $list {
+  ctrl 0xC1; if {![wait_free 500]} { ctrl 0x41; error "hand-off failed" }
+  ctrl 0x8C1; after 20
+  inject 0x8C1 $far $word $mask
+  ctrl 0x41; after 60 }                    ;# thaw into HOLD
+ctrl 0x1                                   ;# release. The pass in progress lists only the frames
+                                           ;# ahead of the scan position (partial view, D2)
+\end{lstlisting}
+
+Treat a failed \reg{freeze} as a failed trial: \texttt{replay.tcl} and \texttt{campaign\_conc.tcl}
+ignore the return value of the hand-off, which is one reason their passes cannot tell a corrected
+event from one that was never planted (FINDINGS~\S20.4). Do not inject while frozen into
+columns 19--24 (refused) or at a minor beyond the column's count (refused since Rev.~1.15;
+before that it corrupted a neighbouring frame).
+
+\begin{lstlisting}[caption={Frame readback (Rev.~1.14) and the live core word.}]
+proc readframe {far {base 0x1}} {
+  inject $base $far 0 0x0                  ;# mask 0: a read that REWRITES the frame unchanged
+  set out {}
+  for {set w 0} {$w < 101} {incr w} {
+    mwr -force 0x43C00004 $w               ;# WORD = buffer read index
+    mwr -force 0x43C0000C [expr {$base | 0x2200}]   ;# bit 13 + a non-zero select
+    lappend out [mrd -force -value 0x43C0001C] }
+  mwr -force 0x43C0000C $base              ;# restore the base (and WORD is now 100)
+  return $out }
+
+proc live {} { set b $::CTRLBASE
+  mwr -force 0x43C0000C [expr {$b | 0x1200}]        ;# bit 12 + a non-zero select
+  set v [mrd -force -value 0x43C0001C]
+  mwr -force 0x43C0000C $b; return $v }
+\end{lstlisting}
+
+The readback is the injector reading through the same arbiter, controller and ICAP as everything
+else, about 1.5\,s per frame over JTAG. It is not an independent observation: it rewrites the frame,
+it inspects one frame, and on a scrubber that is looping it returns whatever the port returns.
+
+\begin{lstlisting}[caption={Scan pause (CTRL bit 5): no new pass is issued while it is set.}]
+ctrl 0x21                                  ;# pause, icap_ready kept
+inject 0x21 $far $word $mask               ;# no pass reads the frame while paused
+ctrl 0x1                                   ;# resume; the next pass detects and corrects
+\end{lstlisting}
+
+% ---------- Porting ----------
+\section{Configuration and Porting}
+\label{sec:porting}
+
+\subsection{Generics and build-time parameters}
+Only two parameters are reachable from the top level. Everything else is a generic of
+\reg{scrubber\_ip} that the wrapper does not map, so in practice it is a package constant or a
+default in the source; the build scripts change them by editing those files
+(\texttt{vivado/matrix.sh}, \texttt{vivado/build\_night.sh}; see \texttt{vivado/README.md}). None of
+the legal ranges below is asserted in the RTL.
+
+\begin{longtable}{@{}>{\raggedright}p{5.0cm} p{1.7cm} p{7.9cm}@{}}
+\toprule
+\textbf{Generic} & \textbf{Default} & \textbf{Legal range / notes} \\
+\midrule\endhead
+\multicolumn{3}{@{}l}{\emph{\reg{scrubber\_wrapper} (top level)}} \\
+\reg{TEST\_MODE\_G} & true & false removes the BUFGCE and ties off CTRL bits 6, 7, 11 (``prod'' build). \textbf{The default is the test build.} \\
+\reg{GOLDEN\_PARITY\_G} & true & false disables the golden-store byte-parity check (bench A/B). \\
+\reg{C\_S\_AXI\_DATA\_WIDTH}, \reg{C\_S\_AXI\_ADDR\_WIDTH} & 32, 5 & Fixed by the register map. \\
+\multicolumn{3}{@{}l}{\emph{\reg{scrubber\_ip} (core; not reachable from the wrapper)}} \\
+\reg{subgroups\_per\_group} ($S$) & 2 & Power of two, $\ge2$ (the handler takes \reg{frame mod S}, the algorithm the low $\log_2S$ bits; $S=1$ gives null ranges). Validated: 2, 4. $S=8$ at $G=64$ does not fit the \reg{xc7z010} (8832 LUT-RAM of 6000). \\
+\reg{max\_frames\_per\_group} ($G$) & 64 & At least the largest column minor count (43 on \reg{xc7z010}) and, because a group is the FAR above its low $\log_2G$ bits, a power of two: in practice 64 or 128. Validated $(S,G)$: (2,64), (4,64), (4,128). \\
+\reg{syndromes\_mem\_entries} & $2G$ & Must be $2G$ (derived in the package since Rev.~1.12; a fixed 128 with $G=128$ hung the handler on the first correction). It bounds how many errored frames can be listed at once across groups (FINDINGS~\S15.3: one run per configuration). \\
+\reg{wd\_timeout\_cycles} & $2^{28}$ & 0 disables the watchdog. \textbf{The counter is declared \reg{integer range 0 to 16777215}: any value above $2^{24}-1$, the default included, can never be reached} and synthesis removes the watchdog (Section~\ref{sec:wd}). The bench overrides it with 20\,000. \\
+\reg{golden\_parity\_check} & true & Mapped from \reg{GOLDEN\_PARITY\_G}. \\
+\reg{tmr\_enable} & true & false bypasses the voters (bench A/B). \\
+\reg{masked\_frames} & 2 entries & FARs whose Frame-ECC events are withheld from the handler. Shipped values are redundant (columns 56 and 983); columns 19--24 are not in the list. A masked frame is still folded into the parity (D5). \\
+\reg{top\_col\_minors}, \reg{bot\_col\_minors} & geometry package & Frames per column, per half; 56 entries each (the array type is fixed at \reg{0 to 55}). \\
+\reg{cols\_per\_row}, \reg{top\_rows}, \reg{bot\_rows} & 56, 1, 1 & One row per half is assumed by the scan step, the frame attribution, the validity filter and the golden-memory selection. \\
+\reg{scanned\_groups\_without\_error} & 128 & Inactive: its counter is 7 bits wide and is loaded with 128, i.e. with 0 (read from code). \\
+\reg{fault\_injection} & true & false leaves arbiter channel 2 undriven instead of removing it (the channel count comes from the package constant): keep true. \\
+\reg{sync\_retries} & 0 & With 0 the controller retries the sync sequence for ever (read from code). \\
+\reg{device\_idcode} & \reg{0x13722093} & IDCODE written before FDRI writes. \\
+\reg{words\_per\_frame}, \reg{bits\_per\_word}, \reg{dummy\_frames}, \reg{pipeline\_words}, \reg{cols\_per\_group}, \reg{frame\_addr\_width} & 101, 32, 1, 0, 1, 26 & 7-Series constants; other values are untested (the handler's syndrome-word and syndrome-bit ports are literal 7 and 5 bits). \\
+\bottomrule
+\end{longtable}
+
+\textbf{Scrub window.} Wrapper literals, not generics: \reg{start\_frame\_addr} $=$ \reg{0x000900}
+(top half, column 18, minor 0) and \reg{end\_frame\_addr} $=$ \reg{0x401BA9} (bottom half, column 55,
+minor 41). Within it the scan covers the 94 populated column-halves of the geometry tables --- 38 in
+the top half (columns 18--55, 1317 frames) and 56 in the bottom half (1934 frames) --- 3251
+block-type-0 frames of the device's 5153 frames. Block-type-1 (BRAM content) frames are not scanned.
+
+\subsection{Porting to another 7-Series part}
+Device dependence is not confined to \reg{scrubber\_ip\_pkg}, as earlier revisions said. To retarget
+within Zynq-7000 (for example to \reg{xc7z020}; not attempted) all of the following change:
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+  \item \reg{scrubber\_ip\_pkg}: \reg{device\_idcode\_c}, \reg{cols\_per\_row\_c}, the row counts.
+  (\reg{total\_frames\_c} is used by no synthesisable file.)
+  \item \reg{device\_geometry\_pkg}: the per-column minor tables. This is the part that has to be
+  re-measured. On the \reg{xc7z010} it was measured with an ILA
+  (file \nolinkurl{devicefiles/Zynq7010_column_map.txt}); no generator and no written procedure exist. The
+  array type is fixed at 56 columns, and the RTL assumes one row per half throughout.
+  \item \reg{scrubber\_wrapper}: the scrub-window literals and the ICAPE2 \reg{DEVICE\_ID} literal
+  (\reg{0x13722093}, separate from the package constant).
+  \item \reg{fault\_Injection\_axi\_interface}: the guard literals --- column $<56$ and the dynamic
+  columns 19--24. The 19--24 list is where \emph{this} block design's AXI interconnect was placed
+  (inferred: no constraint pins it there, and the three night builds are three placements); it is
+  hard-coded. The microsecond prescaler (100 cycles) is also here.
+  \item Memory sizing: \reg{frames\_per\_mem} $=5$ parity frames per RAMB18 bank and a bank depth of
+  512 words fix \reg{words\_per\_frame} $\times$ \reg{frames\_per\_mem} $\le512$; the golden store
+  scales with the number of columns and with $S$.
+  \item The campaign vector lists (\texttt{vivado/gen\_vectors.py}) and the injectable-column map,
+  which are measured properties of this part and this block design.
+\end{enumerate}
+
+Porting \emph{off} 7-Series is a different matter: on UltraScale the \reg{FRAME\_ECC3}/
+\reg{ICAPE3} pair exposes \emph{less} of the internal state than \reg{FRAME\_ECCE2} (an
+investigation the original project ran in Oct~2020), so the reverse-engineered protocol layer
+of the Module Implementation Reference does not transfer --- the empirical ICAP knowledge is 7-Series-specific and would
+have to be re-derived.
+
+\subsection{Not in this RTL: the hit-storm self-check (branch \reg{feature/hit-storm})}
+\label{sec:hitstorm}
+A sticky self-fault for the \emph{writing} loop exists on the unmerged branch \reg{feature/hit-storm}
+(one commit, \texttt{6e7da35}, labelled Rev.~1.16 there). It is \textbf{bench only}: analysed with
+GHDL, not synthesised, not built, not on silicon. It is listed here because it would change the
+register map: CAPFLAGS bit 3 (sticky \reg{self\_fault}), CTRL bit 14 (acknowledge; a \emph{level}
+that software must return to 0, unlike the self-clearing bit 4), a new wrapper port
+\reg{SELF\_FAULT}, and a generic \reg{hit\_storm\_limit} (default 64; 0 disables). It counts
+correction episodes that wrote since the last clean scan pass and, at the limit, stops new episodes
+until acknowledged. By design it does not cover the write-less livelock (mark-and-skip owns that
+class), a stopped scan, or an episode that never ends; its latency on silicon is not measured
+(\texttt{HITSTORM\_NOTES.md} on that branch; FINDINGS~\S20.7). Nothing in this document's register
+tables or results depends on it.
+
+% ---------- Self-hardening ----------
+\section{Self-Hardening Reference}
+\label{sec:hardening}
+The core was given four layers of self-protection. Three of them are present in the bitstreams;
+the fourth, the watchdog, is in the RTL and in the bench but absent from every bitstream built from
+Rev.~1.8 to Rev.~1.15 (Section~\ref{sec:wd}). Golden byte parity, TMR and the watchdog can each be
+disabled by generic (\texttt{GOLDEN\_PARITY\_G}, \texttt{tmr\_enable},
+\texttt{wd\_timeout\_cycles}$\,=0$) so that each layer can be A/B-tested; what those tests show is
+in Section~\ref{sec:ledger}. None of the layers checks what the corrector writes
+(Section~\ref{sec:limits}).
+
+\subsection{Layer summary}
+\begin{center}\small
+\begin{tabular}{@{}p{3.5cm}p{5.2cm}p{5.6cm}@{}}
+\toprule
+Layer & Scope & Cost / notes \\ \midrule
+Safe-state FSMs & all seven state machines (\reg{parity\_calculator}, \reg{syndrome\_handler}, \reg{algorithm\_state\_machine}, \reg{algorithm\_icap\_if}, \reg{icap\_controller}, \reg{icap\_arbiter}, scan driver) & \reg{fsm\_safe\_state="reset\_state"}; negligible. Requires the state register \emph{not} to carry \reg{mark\_debug} (it implies \reg{KEEP} and blocks re-encoding) \\
+Golden-store byte parity & every golden parity bank & 32 data $+$ 4 per-byte parity $=$ 36\,b $=$ native RAMB18 aspect; cost 1 RAMB18 in the August build (36$\to$37). Detects, does not correct; bench evidence only \\
+TMR w/ feedback voters & \reg{initialized} (1\,b), \reg{syndrome\_mem\_last\_entry\_index}, \reg{syndrome\_group\_first\_entry\_index} & 3 \reg{DONT\_TOUCH} copies each; majority vote on read; every copy re-samples the vote each cycle (heals in 1 clock) \\
+Progress watchdog & compare-pass completion & \reg{wd\_timeout\_cycles} generic; soft reset held 16 cycles. \textbf{Bench only: removed by synthesis from every bitstream, Rev.~1.8--1.15} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Golden-parity error policy}
+A byte-parity failure on a golden read during a compare pass sets a sticky per-pass
+\emph{poison} flag. On poison: the handler discards the pass (no correction is derived from
+untrusted data), the parity calculator drops \reg{initialized}, the scan driver parks in its
+wait-for-init state, and the golden store is rebuilt from configuration memory
+($<15$\,ms). Detection without correction is deliberate --- golden parity is always regenerable
+from scrubbed frames, so SECDED would double the memory for no operational gain.
+
+\emph{Residual (D6).} The re-initialisation is unconditional: an upset present in the column while
+the golden store is rebuilt is learned as the reference. Earlier revisions said a single-bit error
+``still self-heals afterwards''; it does not when it is the only listed frame of its subgroup,
+because that correction is the parity write (row 1 of the decision table), and with the upset in the
+reference the parity difference is zero. Simulated (RTL audit, scenario 4: a single-bit upset plus a
+golden-store upset in the same column): the frame is rewritten unchanged about 11 times per
+millisecond, indefinitely, with no skip and no alarm; the frame keeps raising its Frame-ECC flag and
+nothing uses that. On silicon a re-initialisation with the error present was observed once in 150
+vectors (Rev.~1.10) and once in the 600 of the matrix. Not covered either: two flips in one byte of
+a golden word, and golden words read during the initialisation sweep itself. An independent
+per-frame check would close this; none exists.
+
+\subsection{Watchdog semantics (bench only)}
+\label{sec:wd}
+\begin{keybox}[colframe=Warn]
+\textbf{The watchdog does not exist in any bitstream built from Rev.~1.8 to Rev.~1.15.} Its counter
+is declared \reg{wd\_cnt : integer range 0 to 16777215} (24 bits) and is compared with
+\reg{wd\_timeout\_cycles} $=268435456$ ($2^{28}$). The comparison can never be true; Vivado reports
+\texttt{[Synth 8-6014] Unused sequential element wd\_cnt\_reg was removed} and the netlist contains
+neither the counter nor the fire counter. The range dates from the first watchdog (timeout $2^{23}$,
+which the counter can reach); the timeout was raised to $2^{28}$ on 2026-09-01 without widening it.
+The bench did not see this because it sets a 20\,000-cycle timeout. Consequently: no silicon result
+in this document involves a watchdog action; the ``watchdog on vs.\ off'' comparison (S2G64 vs.\
+S2G64 wd-off, ``0 of 19 recoveries'') compared two functionally identical designs, which differ by
+six flip-flops; the verdict term ``no watchdog fire'' is vacuous; and the golden-preserving soft
+reset described below has never run on silicon. A fix (counter width) is in progress; it is not
+merged, not built and not on silicon. (FINDINGS~\S20.3.)
+\end{keybox}
+
+What follows is the behaviour of the RTL as exercised by the closed-loop bench.
+The watchdog counts core-clock cycles in which the scrubber makes no forward progress and, on
+expiry, asserts \reg{core\_reset} for 16 cycles; recovery is the ordinary boot path (ICAP
+re-sync, scan restart).
+
+\begin{center}\small
+\begin{tabular}{@{}p{5.0cm}p{9.3cm}@{}}
+\toprule
+Aspect & Behaviour (bench) \\ \midrule
+Counter reset (hold-off) & a compare pass completes; \reg{enable}$=0$ (commanded pause); the fault injector holds the ICAP (request or grant); the algorithm (correction) holds the ICAP \emph{and is busy} (\texttt{err\_corr\_busy}; since Rev.~1.12 a request held by an idle algorithm is no longer exempt); the syndrome handler is busy \\
+\reg{wd\_timeout\_cycles} & default $2^{28}$ ($\approx$2.7\,s at 100\,MHz), which the 24-bit counter cannot reach; \textbf{0 disables} the watchdog \\
+Golden reference & \textbf{preserved} across the soft reset (\reg{preserve\_init}); \reg{initialized} is \emph{not} cleared \\
+Observability & \reg{scrub\_diag[0]} dips for the 16 reset cycles (the diagnostic register is cleared by \reg{core\_reset}) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The hold-off list has a cost that earlier revisions did not state (D10, read from code): a hang that
+begins inside a correction episode keeps the handler busy and is therefore invisible to the
+watchdog by construction; so are a stuck injector request and a paused scan. The comment ``a genuine
+scrubber hang asserts none of these'' is true only of hangs of the scan loop. Several states of the
+correction path are left by one event only and have no timeout (D11, read from code; not simulated).
+
+Two properties are safety requirements rather than tuning choices. Both were established on silicon
+in the investigation that led to Rev.~1.8, with the \emph{first} watchdog (84\,ms timeout, $2^{23}$
+cycles, which the counter can reach). By the evidence of that investigation it did fire on silicon,
+and it is the one whose reset re-learned an upset:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \textbf{The hold-off list must include every other ICAP client.} The watchdog may only
+  judge the scrubber's own progress. A client that legitimately owns the configuration port for
+  longer than the timeout --- the JTAG-paced fault injector does, at tens of milliseconds per
+  register write --- would otherwise trip it.
+  \item \textbf{Golden must survive the reset.} The store is block RAM and is unaffected by a
+  soft reset. Rebuilding it from configuration memory that may still hold an uncorrected upset
+  \emph{learns that upset as the reference}: thereafter calculated parity (golden XOR current) is
+  zero for the affected subgroup, corrections write the frame back unchanged, and the upset is
+  permanently uncorrectable with an unchanging syndrome. This is exactly the circumstance the
+  watchdog exists for, so getting it wrong is worse than having no watchdog.
+\end{itemize}
+The remedy for both (hold-off list, \reg{preserve\_init}) went into the same commit that raised the
+timeout, so it has only ever run in the bench.
+
+\subsection{Verifying the recovery path}
+The closed-loop testbench injects into the scrubber's own state, not only into configuration
+memory: a forced bit-flip in a stored golden word (via a synthesis-excluded hook in
+\reg{pchk\_dualportmem}), a forced flip of copy~A of each TMR'd register, and starvation of the
+parity calculator's arbitration request to provoke the watchdog. The watchdog check times the
+\reg{scrub\_diag[0]} dip --- $\approx$16 cycles means golden was preserved, tens of microseconds
+means a full re-initialisation ran --- because a check that merely observes the dip cannot
+distinguish the correct outcome from the dangerous one, and reported success throughout the
+period in which the defect above was present. The bench instantiates the core with
+\reg{wd\_timeout\_cycles => 20000}; a check that overrides the generic cannot see that the default
+is unreachable, which is how the absent watchdog went unnoticed from Rev.~1.8 to Rev.~1.15.
+
+\subsection{What is demonstrated: the hardness ledger (Rev.~1.15a)}
+\label{sec:ledger}
+Each layer is listed against the upset it defends against and the kind of evidence that exists.
+
+\begin{center}\small
+\begin{tabular}{@{}p{3.0cm}p{2.5cm}p{2.5cm}p{6.2cm}@{}}
+\toprule
+Layer & Defends against & Evidence & How \\ \midrule
+Mark-and-skip & write-less capacity livelock & \textbf{silicon}, one run & handler duty 93\,\% $\to$ 0\,\% at the limit; retry after expiry corrects what became correctable. Does not see a livelock whose episodes write \\
+Progress watchdog & logic hang & \textbf{bench only} & closed-loop bench with a 20\,000-cycle timeout. Absent from every bitstream Rev.~1.8--1.15 (Section~\ref{sec:wd}); the ``0 of 19'' comparison had no watchdog in either arm; the Rev.~1.12 algorithm-channel hang was removed by the bounded request release, not by a watchdog fire \\
+Golden byte parity & golden-store SEU & \textbf{bench only} & A/B by generic: with the check off the bench never detects the corruption. Silicon not possible: block-type-1 frames are not writable by this injector. The re-initialisation it triggers can learn a pending upset (D6) \\
+TMR (indices, \reg{initialized}) & register SEU & \textbf{bench only} & two-entry-episode check fails with the voters bypassed. Silicon not possible: flip-flop state cannot be written through the configuration port \\
+Safe-state FSMs & illegal state & \textbf{none} & no test exists, bench or silicon. A flip to another \emph{legal} state is not covered by the attribute \\
+Correction write & writing a wrong frame & \textbf{none} & the parity write is unchecked (D2); a syndrome-consistency veto is in progress, not merged \\
+Hit-storm self-check & writing loop & \textbf{bench only}, unmerged & branch \reg{feature/hit-storm} (Section~\ref{sec:hitstorm}) \\
+Scrubber vs.\ its own configuration & SEU in own fabric & \textbf{silicon}, per listed bit & fatal for 24 of 200 listed bits on the prod build (12.0\,\%, 95\,\% interval 7.8--17.3) and 14 of 200 on S4G64 (7.0\,\%, 3.9--11.5). The lists were built one frame early ($\approx$81\,\% of their entries are essential bits) and lack the interconnect columns 22, 25, 34, 39, 42, 46, 49, so both under-count. Test-build figures withdrawn (Section~\ref{sec:night}) \\
+Supervisor (heartbeat $+$ canary, re-program) & fatal self-upset & \textbf{silicon, as a host script} & \texttt{selfupset\_sup.tcl}, \texttt{sup\_known.tcl}: Tcl over JTAG; no failed recovery in 303 directed trials (0\,\%, 0--1.2). \emph{Not implemented in RTL or in PS firmware}; the 4.3\,s recovery is a JTAG re-program plus fixed sleeps \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Test mode and instrumentation (Rev.~1.9)}
+\label{sec:testmode}
+Two facilities exist purely to make the design measurable. Both are inert unless
+explicitly enabled.
+
+\textbf{\reg{HOLD\_CORRECTION} (CTRL bit 6).} While high, Frame-ECC error flags are
+withheld from the syndrome handler: nothing is accepted by the handler, no episode starts and
+nothing is written back, so injected upsets \emph{accumulate}. The AXI capture is not gated and
+keeps showing them on every pass. Scanning continues
+and the golden store is untouched, so releasing the bit is not disruptive. This
+is what makes genuinely concurrent multi-frame upsets stageable on hardware ---
+without it the injector's own ICAP read reveals each error to Frame-ECC and it is
+corrected within microseconds, long before a second JTAG-paced injection
+($\sim$65\,ms) can land. Measured (FINDINGS~\S13.3): a held upset is re-captured on every pass,
+8 of 8 passes over 16\,s, and corrected on release. (Earlier revisions said ``zero captures while
+held'', which contradicted the register description.) Releasing the hold while the scan is between
+the frames of a multi-frame set in one column is one way to produce the partial view of D2
+(simulated: RTL audit scenario 1; in the silicon capture the reason the first pass listed only two
+of the four frames is inferred, not visible). Staged multi-frame tests in a single column are
+exposed to it (Section~\ref{sec:limits}).
+
+\textbf{Instrumentation words (CTRL bits 10:8 select; read at \reg{0x1C}).}
+Select~0 returns the \reg{CAP\_SYN} layout. The authoritative table, including the priority of
+CTRL bits 13 and 12 over the select, is Table~\ref{tab:dbgsel}; in short:
+
+\begin{center}\small
+\begin{tabular}{@{}clp{8.4cm}@{}}
+\toprule
+Sel & Word & Notes \\ \midrule
+0 & \reg{CAP\_SYN} & syndrome in [12:0], detection timer in [31:13] \\
+1 & \reg{us\_timer} & 32-bit free-running microsecond timer \\
+2 & \reg{frames\_ctr} & 32-bit count of frames read back (any ICAP client) \\
+3--7 & \reg{dcnt(0)}--\reg{dcnt(4)} & five-way probe: raw / filtered error at and after the SYNDROMEVALID edge; \reg{error\_correction\_done} edges \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Selects 1 and 2 give the first \emph{direct} measurement of the scan rate, which
+the 8-bit counter could not provide (it wraps faster than JTAG can sample):
+
+\begin{center}\small
+985--986 frames/ms $\Rightarrow$ 1.01\,$\mu$s per frame
+\end{center}
+
+This is the configuration-port \emph{frame rate}, not the sweep period. Multiplying
+it by the 3251 real frames gave ``3.30\,ms'' in an earlier revision of this
+document; that assumed the scan only visits real frames. It did not. Until
+Rev.~1.10 the scan driver stepped the FAR by one column linearly from
+\reg{start\_frame\_addr} to \reg{end\_frame\_addr}, which on this part walks
+column indices 56--1023 and row indices 1--31 of the top half before reaching the
+bottom half: about 32\,800 groups of 64 frame slots, i.e.\ about 2.1 million frame readbacks per
+pass, of which 3251 are real. Measured directly (one persistent upset held with
+\reg{HOLD\_CORRECTION}, every re-capture timestamped): \textbf{a given frame was
+revisited every 2.127\,s}, and plain-injection detection latency had a median of
+2.01\,s over 150 vectors.
+
+Rev.~1.10 makes the step geometry-aware (jump to the other half when the column
+field overflows \reg{cols\_per\_row}). Pass time is now
+$94\text{ columns}\times 64\text{ frames}\times 1.01\,\mu\text{s}\approx 6\,\text{ms}$
+by construction and $<17$\,ms by direct measurement (re-captures arrive on every
+JTAG poll, which is the poll rate). The ``detection latency'' printed for the same 150 vectors,
+median 5\,ms and maximum 8\,ms, is the JTAG poll floor: the script starts its clock only after
+\reg{inject} has slept 20\,ms past the release of the request, the hardware counter puts the capture
+inside that sleep, and the matrix readings take only the values 4, 5 and 6\,ms. It distinguishes 2\,s from ``fast'' and nothing finer; the hardware counter bounds
+release-to-capture at about 10.6\,ms. The pass period is the detection bound and the
+coincidence window (Section~\ref{sec:hardening}); every figure derived from
+``3.3\,ms'' before Rev.~1.10 was therefore optimistic by $\sim$600$\times$ on the
+old scan, and is approximately right on the new one.
+
+\emph{Selects 3--7.} Earlier revisions listed \reg{det\_ctr}, \reg{cor\_ctr}, \reg{t\_det} and
+\reg{t\_cor} at selects 3--6 with a caveat that they did not track. They were replaced by the
+five-way probe \reg{dcnt(0..4)}, driven from single-cycle pulses exported by \reg{scrubber\_ip}; the
+four older signals are still computed and are not readable.
+
+\subsection{Geometry generics}
+\reg{max\_frames\_per\_group} ($G$) and \reg{subgroups\_per\_group} ($S$) are now genuinely
+generic; the previously hard-coded $S=2$ (accumulator init \reg{minor<2}) and $G=64$ (a literal
+six-zero group-base pad) are derived. Validated combinations: $(S,G) \in
+\{(2,64),(4,64),(4,128)\}$. Constraints: $S$ must be a power of two (the state machine selects a
+subgroup with low address bits while the handler uses a modulo); $G$ must be at least the largest
+column minor count (43 on \reg{xc7z010}); \reg{syndromes\_mem\_entries} is $2G$, derived in the
+package since Rev.~1.12. The full generics table is in Section~\ref{sec:porting}; $S$ and $G$ are
+generics of \reg{scrubber\_ip} only and are not reachable from the wrapper.
+
+% ---------- Troubleshooting ----------
+\section{Configuration matrix (silicon, Rev.~1.12)}
+\label{sec:matrix}
+Measured on the Zybo Z7-10: one board, one placement per configuration, one 150-vector single-bit
+list for all four builds, same scripts (\texttt{vivado/matrix.sh}). That list is not the list of
+the Rev.~1.10 campaign nor that of the night run, and 41 of its vectors lie in columns 19--24, which
+were excluded later. LUT, FF and BRAM are for the \emph{whole test design} (PS wrapper, AXI
+interconnect, injector and scrubber); only the differences between rows are the scrubber's.
+
+\begin{center}\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrlll@{}}
+\toprule
+Config & LUT & FF & BRAM tiles & WNS & Pass/150 & Even-mult.\ frames per column & Coverage model, CERN/GSI \\ \midrule
+S2G64 & 3289 & 3114 & 20 & $+0.97$ & 148 & 1, 2 pass; 3rd $\to$ 2 dirty & 99.45 / 99.46\,\% \\
+S2G64, wd generic $=0$ & 3275 & 3108 & 20 & $+0.79$ & 149 & same & same \\
+S4G64 & 4005 & 3339 & 37 & $+0.53$ & 149 & 1--4 pass; 5th $\to$ 2 dirty & 99.80 / 99.73\,\% \\
+S4G128 & 4063 & 3383 & 37 & $+0.61$ & 149 & 1--4 pass; 5th $\to$ livelock; store $2G=256$ & 99.80 / 99.73\,\% \\
+S8G64 & \multicolumn{4}{l}{does not fit: 8832 LUT-RAM of 6000} & --- & --- & 99.87 / 99.79\,\% \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+How to read the table:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \textbf{Pass} (\texttt{campaign\_honest.tcl}) means detected and not re-captured in 0.8\,s,
+  with no golden re-initialisation. There is no readback and no scan-alive check in this script: a
+  scrubber that stopped after the first capture would also pass. 148/150 is 98.7\,\% (95\,\% interval
+  95.3--99.8); 149/150 is 99.3\,\% (96.3--100).
+  \item \textbf{``wd generic $=0$''} is functionally the same design as S2G64: the watchdog is absent
+  from both (Section~\ref{sec:wd}). The row is a second placement of one design, not an A/B.
+  \item \textbf{Latency.} The column of earlier revisions (``5 / 6\,ms'') has been removed: it was
+  the JTAG poll floor. The supported statement is: detected within one scan pass, $<$17\,ms.
+  \item \textbf{Coverage} is a model figure (\texttt{coverage.py}, superseded rule of FINDINGS~\S4),
+  not a silicon result. Its denominator is upset-bearing \emph{frames}, 96.7\,\% of which are
+  single-bit at CERN; it includes masked (dynamic) bits, 38.6\,\% of the CERN CLB records; it counts
+  frames with a zero Frame-ECC syndrome (93 CERN frames, 23 of them on static bits) as corrected
+  although this scrubber cannot detect them; it has no mis-correction outcome; its window is the beam
+  readback interval (40.8\,s median at CERN) against a pass under 17\,ms; and the data come from other
+  devices (CERN 2018 fits the XC7Z020; the GSI 2019 file has frame indices up to 32\,965 and six row
+  addresses; its readback length, 32\,969 frames, identifies an XC7Z045/XC7Z035 die). The
+  column is kept as the record of Rev.~1.12 and is \textbf{superseded} by the next item.
+  \item \textbf{Coverage, second model} (\texttt{coverage\_v2.py}, FINDINGS~\S21; Python on the
+  beam data, no board and no simulator). Syndrome-based detection first, the RTL decision table
+  replayed bit by bit, outcome classes, static bits only, single-particle events, and two
+  baselines. CERN~2018, 18\,507 events: Frame-ECC repair alone corrects 96.81\,\% of events
+  (95\,\% interval 96.54--97.06); a model of SEM enhanced repair (one bit, or two adjacent bits)
+  99.19\,\% (99.05--99.31); this code at $S=2$ \textbf{99.88\,\%} (99.81--99.92), i.e.\ $+3.07$\,\%
+  of events over ECC-only and $+0.69$\,\% over enhanced repair, 818 of 841 multi-bit frames against
+  0 and 635. The remaining 23 events are \emph{undetected} (a four-bit run with a zero syndrome);
+  no $S$ or $G$ changes that, so no ``100\,\%'' is claimed. $S=4$, $S=8$ and $G=32$/64/128 give the
+  same figures as S2G64 on single-particle events; $S=1$ mis-corrects 40 events. GSI~2019
+  (5824 events): $+2$ events over ECC-only, none over enhanced repair. Adjacent-frame pairs occur
+  only at minors $(2k,2k{+}1)$ (9148 to 0 at CERN), which is why minor mod 2 is the matched
+  interleave. SEM IP was not built; its row is its documented capability applied to the data.
+  \item \textbf{Is the layer worth its logic?} A first-order estimate
+  (\texttt{reliability.md}, FINDINGS~\S21.6) compares reconfigurations prevented with
+  reconfigurations caused by the extra essential bits. Central ratio and range over the inputs'
+  boxes: S2G64 against an ECC-only scrubber of SEM size, CERN-like events, 3.9 (1.2--19); against
+  SEM enhanced repair 1.03 (0.29--7.7), break-even not established; GSI-like events 0.07, a net
+  loss. S4G64 is never better than S2G64 on this metric (2.9 and 0.73 for the first two). The
+  inputs are soft: essential bits measured on one build, baselines scaled from PG036 LUT counts,
+  a fatal fraction from runs graded weak. Not a design guarantee.
+\end{itemize}
+
+\textbf{Capacity.} \emph{Per subgroup}, one even-multiplicity frame, i.e.\ $S$ per column: the
+$(S+1)$-th left two frames dirty with the handler busy 89--94\,\% of the time (measured, two builds
+for each $S$), and two in one subgroup stayed dirty on all four builds. The cases with up to $S$
+frames passed a verdict that has no landing check, each run once. \emph{Across groups}, the
+syndrome store of $2G$ entries: sixteen even-multiplicity frames released together left 4 dirty on
+S4G64 and none on S4G128 (one run each; the set included a column later found to be dynamic).
+Beyond capacity, the write-less case is a livelock on the offending group, which since Rev.~1.13 is
+masked after three write-less episodes for $2^{29}-1$ cycles (\reg{skip\_active}) and then retried.
+``No write'' in earlier revisions was read from a live word sampled every $\sim$10\,ms; the S4G64
+store-limit run shows the algorithm requesting the port in 40 samples, so writes do occur at a limit,
+and a livelock whose episodes write is not caught by mark-and-skip (Section~\ref{sec:limits}).
+
+\textbf{Misses.} One frame (\reg{0x00091B}) was undetected on every configuration. Readback later
+showed that the injected bits do not change in that frame, nor in \reg{0x00091A} and
+\reg{0x00091C}; the cause is not established (the positions have not been checked against the
+vendor's readback mask, which explains the two night-run cases of the same kind). The other miss,
+once in 600 vectors, is a golden re-initialisation with the error present.
+
+\section{Night run (silicon, Rev.~1.15)}
+\label{sec:night}
+2026-09-04, unattended (run and extended by an agent from the night's own results), three bitstreams
+from the same RTL: \emph{test} (\texttt{TEST\_MODE\_G} true, S2G64), \emph{prod}
+(\texttt{TEST\_MODE\_G} false) and \emph{s4g64}. Logs in \texttt{campaign/2026-09-04\_night/}. The
+text of this section was re-qualified on 2026-11-23 (FINDINGS~\S20.4--20.5); the counts are
+unchanged.
+
+\subsection{Campaigns}
+150 single-bit vectors, none in columns 19--24. \texttt{campaign\_v2.tcl} adds to the Rev.~1.10
+verdict the hardware correction latency (STATUS[31:24]), an \emph{exact} flag (the injector's
+readback of the injected frame after the correction identical to its readback before the
+injection) and the guard flags (STATUS[7:6] must be 0). \texttt{campaign\_v3.tcl} is v2 plus a
+re-program after a failed vector; it was written that morning to separate one fatal vector from the
+24 that follow it, so its pass rates are post hoc.
+
+\begin{center}\small
+\begin{tabular}{@{}llrrrrl@{}}
+\toprule
+Build & Script & $n$ & Detected & Exact & Pass & Corr.\ latency med / max \\ \midrule
+test & v2 & 150 & 148 & 150 & \textbf{148} & 60 / 88\,$\mu$s \\
+prod & v2, two runs & 150 & 124, 124 & 149, 149 & \textbf{123, 123} & 60 / 88\,$\mu$s \\
+prod & v3, two runs & 150 & 148, 148 & 148, 149 & 146, 147 & 60 / 88\,$\mu$s \\
+s4g64 & v2 & 150 & 127 & 129 & 127 & 60 / 88\,$\mu$s \\
+s4g64 & v3, two runs & 150 & 147, 147 & 149, 149 & 147, 147 & 60 / 88\,$\mu$s \\
+\bottomrule
+\end{tabular}
+\end{center}
+(The s4g64 v3 latency was printed as 64 / 80\,$\mu$s in FINDINGS~\S19.1; a recount of the PASS rows
+gives 60 / 88.)
+
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \textbf{What ``Pass'' and ``Exact'' mean.} Pass: detected and not re-captured, injected frame
+  read back unchanged by the injector. The \emph{exact} column is self-consistency, not an
+  independent comparison: in the prod v2 run 26 rows read exact $=1$ with detected $=0$ (two
+  readback-masked vectors and 24 vectors injected while the scrubber was looping). Quote it for
+  detected rows only. It cannot see a wrong write to another frame.
+  \item \textbf{Two of the 150 vectors are not upset sites} (11 of 11 trials unchanged):
+  \reg{0x40111B} w33 b27 and \reg{0x001308} w50 b18. Both positions are excluded by the vendor's
+  readback mask (\texttt{.msk}) and are 0 in all 14 bitstreams of the repository: they are not
+  writable configuration cells, so there is nothing to inject or to miss (mask and constant value
+  proved; ``no physical cell'' inferred). The list has 148 valid vectors. Earlier revisions called
+  them failures of the injector.
+  \item \textbf{prod, 123/150 on v2.} Vector 126, \reg{0x401405} w66 b3, is detected and then
+  re-captured on every poll indefinitely (36 per 800\,ms is the poll ceiling, not a rate);
+  whole-frame readback returns garbage; a soft reset (CTRL 1/7/1) does not clear it; re-programming
+  does. Vectors 127--150 are then unseen. Offline analysis (2026-11-23): the bit \emph{is} an
+  essential bit --- the list script indexed the essential-bits file one frame early, for every
+  column --- and it is an unset select bit of a routing mux in use (\texttt{INT\_L\_X16Y32},
+  \texttt{WW4BEG2}). Setting it shorts a second live net onto an adder-operand net one carry and one
+  LUT level in front of the ICAP write-data register (\texttt{ICAP I7}): a routing upset on the
+  scrubber's ICAP command / write-data path, not on a parity or ``readback'' path (function inferred
+  from structure; no prod checkpoint survives). 123/150 is 82.0\,\% (74.9--87.8), and is the figure
+  obtained without a protocol change.
+  \item \textbf{FAR column 42} is \texttt{BRAM\_L\_X18} $+$ \texttt{INT\_L\_X18}: the interconnect
+  column of the middle block-RAM column (\texttt{RAMB18\_X1}), through which parity-memory read and
+  write data enter and leave the fabric. ICAPE2 and FRAME\_ECCE2 are in column 34, bottom half.
+  Frame \reg{0x40150E} (bottom column 42, minor 14) is hot on prod (\reg{0x40150E} w41 b5 loops
+  stochastically) and on test (vector 93, w44 b11: blind in 36 of 68 directed trials); on s4g64 the
+  hot bit is \reg{0x001508} w24 b13, the same interconnect column in the \emph{top} half. Earlier
+  revisions said ``all three placements'' and left the column unexamined. The failing nets are single
+  read-data or write-data bits of a parity memory.
+  \item \textbf{s4g64}: \reg{0x400D16} w34 b11 stops the scrubber (5/5 in the campaign); in that
+  build it shorts extra sources onto \texttt{frame\_buffer/dpram\_data\_count\_reg[1]} of the
+  algorithm's ICAP interface.
+  \item Each of these bits is a select bit of a routing mux that is in use in exactly the build where
+  it is fatal, and unused or differently used in the other two (proved from the bitstreams): the hot
+  spots are properties of one placement each.
+\end{itemize}
+
+\subsection{Supervisor (host script)}
+\texttt{selfupset\_sup.tcl} emulates over JTAG the monitor a deployed system would run on the PS:
+\emph{heartbeat} --- the STATUS scan counter must advance within 60\,ms; \emph{canary} --- a bit
+flipped in a known-empty frame (\reg{0x001304} w20 b3) must be captured within 300\,ms. The first
+failed check is the alarm; the script then re-programs the device and waits for
+the golden-initialised flag and a passing canary. There is no RTL or firmware implementation.
+
+Random hits from a target list, 200 trials per run (the summary lines print 201, the loop index
+after the break):
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrll@{}}
+\toprule
+Build & $n$ & Alive & DEAD & BLIND & Fatal (95\,\% interval) & Standing \\ \midrule
+test & 200 & 189 & 9 & 2 & 11 & withdrawn as a rate \\
+test (repeat) & 200 & 195 & 3 & 2 & 5 & withdrawn as a rate \\
+prod & 200 & 176 & 15 & 9 & 24 $=$ 12.0\,\% (7.8--17.3) & per listed bit; under-counts \\
+s4g64 & 200 & 186 & 9 & 5 & 14 $=$ 7.0\,\% (3.9--11.5) & per listed bit; under-counts \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+DEAD $=$ scan stopped (heartbeat alarm); BLIND $=$ scanning but not detecting (canary alarm).
+What these numbers are and are not:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item They are per \emph{listed} bit, not per essential bit. All three target lists were built one
+  frame early (the \texttt{.ebd} has a leading 101-word pad frame that the \texttt{.ll} offsets do not
+  have): about 81\,\% of the entries labelled essential are essential bits, and 5--9\,\% of the
+  ``control'' entries are. No list contains the interconnect columns 22, 25, 34, 39, 42, 46, 49, so
+  the column-42 class is absent from every supervised rate. Both effects make the rates under-count.
+  \item \textbf{The test-build figures are withdrawn} (5.5\,\%, 2.5\,\%, and the ``4.0\,\% over 402
+  trials'' of earlier revisions): the test list was built from the 3 September matrix bitstream, not
+  from \texttt{night\_test.bit}, and the two runs are the same 200 targets in the same order. Four
+  targets were fatal in both runs: 4/200 $=$ 2.0\,\% (0.5--5.0), a lower bound on a mismatched list.
+  ``Each build with its own target list'' was false for the test build.
+  \item Per hit on a routing mux that is in use (classified by decoding the bitstream that was on
+  the board): prod 16/88 $=$ 18.2\,\% (10.8--27.8), s4g64 9/88 $=$ 10.2\,\% (4.8--18.5).
+  \item The script re-injects every ``alive'' target a second time without observing it, so some
+  outcomes are charged to the following target, and its 2.5\,s window is shorter than the latest
+  alarms seen (4.6\,s). The size of both effects is not known.
+\end{itemize}
+
+Directed hits on the bits found by the campaigns, fresh board per trial (\texttt{sup\_known.tcl}):
+
+\begin{center}\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llrrrrll@{}}
+\toprule
+Build & Bit & Trials & Alive & DEAD & BLIND & Fatal (95\,\% interval) & What the bit is (offline analysis) \\ \midrule
+prod & \reg{0x401405} w66 b3 & 23 & 0 & 0 & 23 & 100\,\% (85.2--100) & short onto the ICAP write-data adder cone \\
+prod & \reg{0x40150E} w41 b5 & 63 & 21 & 0 & 42 & 66.7\,\% (53.7--78.0) & open: a RAMB18\_X1 read-data bit \\
+prod & \reg{0x40158E} w41 b5 & 63 & 18 & 0 & 45 & 71.4\,\% (58.7--82.1) & short in column 43 routing \\
+s4g64 & \reg{0x400D16} w34 b11 & 23 & 0 & 23 & 0 & 100\,\% (85.2--100) & short on a frame-buffer count bit \\
+s4g64 & \reg{0x001508} w24 b13 & 63 & 52 & 6 & 5 & 17.5\,\% (9.1--29.1) & short between two golden-memory read-data bits \\
+test & \reg{0x40150E} w44 b11 & 68 & 32 & 0 & 36 & 52.9\,\% (40.4--65.2) & open: a RAMB18\_X1 read-data bit \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+``Alive'' is censored at 4\,s while alarms were seen as late as 4.6\,s, so the stochastic rates are
+lower bounds. No recovery failed in the 303 directed trials (0\,\%, 0--1.2). The latency columns of
+earlier revisions are not properties of the design: a DEAD alarm at 65--66\,ms is the first heartbeat
+check after the injection (it would read the same for a scrubber that was already stopped), BLIND
+alarms sit on the canary loop grid ($\approx$1.2\,s), and the 4.3\,s recovery is a JTAG re-program
+plus fixed sleeps in the script. A PS-side supervisor and its recovery time are not implemented and
+not measured.
+
+\subsection{Beam replay and soak}
+\textbf{Replay: withdrawn pending a re-run with landing checks.} Earlier revisions reported 354 of
+355 recorded beam events corrected at $S=2$ and 300 of 300 at $S=4$ (and 299 of 300 in Rev.~1.13).
+\texttt{replay.tcl} has no landing check, no scan-alive check and no readback: its pass condition is
+satisfied by an event that was never planted. On Rev.~1.15 the injector guard refused every frame in
+columns 19--24, i.e.\ 113 of the 355 events and 85 of the 300 outright. Over all three runs planting
+was observed (a held capture) in 20 of 955 events; of those 20, 18 were corrected and 2 were not
+(\texttt{CERN\_0}, \texttt{CERN\_405}). The $S=4$ events are the same 300 as those of the Rev.~1.13
+$S=2$ run, not an independent sample. The ``sequential rule'' and its ``297 of 300'' agreement with
+the model are a hypothesis consistent with the events known to have landed, no more. Replay needs
+\reg{HOLD\_CORRECTION}, hence a test-mode build.
+
+\textbf{``Soak'': a supervisor exercise, not endurance evidence.} Plain injections cycling the same
+150 vectors with a canary every 40: 119 and 60\,min on test, 60\,min each on prod and s4g64
+(4\,h\,59\,min in total, not the 4\,h\,39\,min printed earlier). The board was never more than 7.2
+minutes without a re-program; the 119-minute run was ended by a step timeout. Canary alarms occurred
+only in the 40-injection windows containing the known bits above, and the script recovered every
+episode.
+
+\section{Troubleshooting}
+Field-tested failure modes, from the 2019--2021 and 2026 bring-up logs.
+
+\begin{center}\small
+\begin{tabular}{@{}p{4.4cm}p{4.6cm}p{5.6cm}@{}}
+\toprule
+Symptom & Cause & Fix \\ \midrule
+\reg{synced} never sets; every ICAP access hangs & PCAP still owns the configuration interface & write \reg{0x4600E07F} to \reg{0xF8007000} \emph{after every} PL configuration \\
+RTL edits appear to have no effect on silicon & block-design module-reference OOC synthesis is cached & \reg{reset\_run <module>\_synth\_1} before \reg{impl} (\texttt{rebuild\_force.tcl} does it). There is no build-identification register: compare the bitstream file, not a register bit (CAPFLAGS[23] is \reg{tf\_release} and reads 0 on every current build) \\
+CAPFLAGS[2:0] read zero after an injection & start refused by the guard, or a previous event still held, or the upset not yet scanned & check STATUS[7:6] $=0$; acknowledge with base$|$\reg{0x10} then base; re-check STATUS bit 3 \\
+Scan stops after a capture acknowledge or a ``resume'' & the write dropped CTRL bit 0 (\reg{icap\_ready}) & every CTRL write must carry bit 0 (Section~\ref{sec:prog}) \\
+A CTRL write has no effect & written while STATUS bit 1 (\reg{busy}) was set: such writes are discarded with an OKAY response & wait for \reg{busy} $=0$; if it never clears the injector FSM is stuck (no timeout): re-program \\
+An injection starts by itself when FAR is written & CTRL bit 2 was left set after a refused start & return CTRL to its base after every injection \\
+Scan counter frozen & scan-pause left set, or golden init never finished & CTRL bit 5 $=0$; check \reg{scrub\_diag[0]} \\
+Syndrome invariant across word/mask (\reg{0x0653}) & background/overrun artifact at the target frame, or (pre-r\reg{1deaf5e}) the scan-overrun flood & use a pristine target frame; verify with syndrome XOR-accounting \\
+JTAG unresponsive after repeated sessions & wedged \reg{hw\_server}/\reg{xsdb} & kill both, replug/reprogram; board state is unaffected \\
+Post-injection desync (2021 log) & ILA debug cores interacting with readback & remove debug cores from the production build \\
+\reg{synced} never sets although the PCAP was handed over & with \reg{sync\_retries\_c} $=0$ the controller retries the sync sequence for ever and never reports \reg{FAILED\_SYNC} (read from code) & check CTRL bit 0; reset the core \\
+One frame never corrects; identical syndrome every sweep; write-back leaves the frame unchanged & the golden reference contains that error: a reset or a poison re-initialisation ran while the upset was present (D6) & confirm with \reg{init\_drops} (CAPFLAGS[21:20]) before and after; there is no in-core remedy --- restore the frame or re-program \\
+One frame re-captured on every pass with SCRUB\_DIAG counters racing and \reg{skip} $=0$ & writing livelock: after a partial-view mis-correction (D2), a check-bit syndrome pair (D3), or a self-upset on the scrubber's own data path & no in-core detection in this revision; an external supervisor must notice (canary) and re-program \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ---------- 8 Limitations ----------
+\section{Known Limitations and Open Items}
+\label{sec:limits}
+\subsection{Limits and failure modes (Rev.~1.15a)}
+Evidence classes as defined on the revision-history page. D1--D11 are the defect labels of the RTL
+audit (\texttt{campaign/2026-11-23\_audit/RTL\_AUDIT.md}; FINDINGS~\S20.2).
+
+\begin{longtable}{@{}>{\raggedright}p{3.2cm} p{8.3cm} >{\raggedright\arraybackslash}p{3.0cm}@{}}
+\toprule
+\textbf{Limit / failure mode} & \textbf{Behaviour} & \textbf{Evidence} \\
+\midrule\endhead
+\multicolumn{3}{@{}l}{\emph{The corrector can write wrong data}} \\
+Partial-view mis-correction (D2) & If an errored frame of a subgroup is not in the syndrome list of the detecting pass, the single-frame parity correction XORs that frame's error into the frame being repaired. Ways to get an unlisted frame: the handler enters mid-column (release of hold or freeze, expiry of a skip), an upset arrives between the detecting pass and the compare pass ($\sim$40--100\,$\mu$s), a multi-frame event straddles the scan position, the frame's error is ECC-invisible, or its event was filtered. No in-core detection. Capture: \texttt{20\_hunt\_noguard\_events\_i1.csv} in \texttt{campaign/2026-11-23\_ila/}. & Measured: one clean ILA capture $=$ 1 of 42 landed, non-void iterations on guard-less scratch builds (2.4\,\%, 0.1--12.6); four more iterations void. Simulated: five routes. Generalisation inferred \\
+Writing livelock (D8) & After the mis-correction above with check-bit syndromes, the same episode repeats about every 93\,$\mu$s, writing each time (43\,615 completed corrections in the host window, handler busy 89\,\%). Mark-and-skip counts write-less episodes only and does not engage. The rest of the device is scanned at a fraction of the normal rate. & Measured in the same capture; simulated \\
+Pass-exit defect (D1) & The \reg{end\_frame\_addr} pass exit of the parity calculator does not clear \reg{start\_calc}; the next compare pass computes garbage parity. Every correction in the last scanned column (bottom column 55 on silicon) would write several hundred wrong bits, repeatedly, before converging. & Simulated (bench: 600--1200 wrong bits, $\sim$10 times). Code path taken on silicon: read from code. \textbf{Not shown on silicon} \\
+Check-bit decode (D3) & Syndromes of word-50 check bits 10 and 11 decode to word 6 bit 0 and word 37 bit 0; with two same-syndrome frames in a subgroup the pair rule flips those correct bits in both frames. Check bits 0--9 decode outside the frame (writes that change nothing). & Simulated; decode checked exhaustively against a reference encoder \\
+Masked frame folded into parity (D5) & A frame in the \reg{masked\_frames} list is hidden from detection but still accumulated: a content change there is imported into the next frame corrected in its subgroup. & Simulated. Latent: no masked dynamic frame is in range on this design \\
+Clock gate inside an episode (D4) & \reg{FREEZE\_CLK} during a compare pass or a write burst writes garbage frames, and a frame-buffer residue corrupts later corrections. & Simulated. Test builds only \\
+Columns 19--24 & 416 frames that hold the AXI interconnect's SRL FIFO. The injector refuses them. The scrubber scans them and, on an event, would issue the same read-modify-write that hangs the PS bus when the injector does it. Behaviour unspecified. & Read from code; not tested \\
+\multicolumn{3}{@{}l}{\emph{Upsets that are not corrected}} \\
+Capacity per column & $S$ even-multiplicity frames, one per subgroup. The $(S+1)$-th, or a second one in a subgroup, stays. & Measured for the failures (four builds); passes have no landing check \\
+Capacity across groups & $2G$ syndrome entries. & Measured, one run per configuration \\
+Beyond capacity, write-less & Three write-less episodes on one group mask the \emph{whole column of that half} for $2^{29}-1$ core-clock cycles (5.37\,s at 100\,MHz), then retry, indefinitely. Every other frame of that column is unprotected meanwhile. No sticky flag: \reg{beyond\_capacity} has no reader and live-word bit 3 clears on expiry, so software polling slower than the skip can miss it. & Read from code; engagement measured (one run; FINDINGS~\S16.2 records an expiry at $\sim$3.5\,s that is not reconciled with 5.37\,s) \\
+ECC-invisible patterns & An even pattern whose position codes cancel has a zero syndrome and raises no flag; the detector is the Frame-ECC flag alone, so the frame is never repaired, and it is an unlisted frame for D2. & Measured for mask \reg{0xF000} (``not seen'', one trial); class inferred from the code's algebra. In the CERN~2018 data 23 static frames are of this kind, all runs of four adjacent bits starting on an even bit (model, FINDINGS~\S21) \\
+Golden re-initialisation learns an upset (D6) & A reset or a poison re-initialisation with an upset present makes it the reference; the frame is then rewritten unchanged for ever, without skip or alarm. & Simulated. Re-initialisation with the error present measured once in 150 and once in 600 vectors \\
+Last two frames of the window (D7) & \reg{0x401BA9} and \reg{0x401BAA} are probably outside every pass (the \reg{end\_frame\_addr} exit cuts the last column short). & Read from code; open \\
+BRAM contents & Block-type-1 frames are not scanned and cannot be written by the injector. User block RAM needs its own protection. The scrubber's golden store is itself block RAM (byte parity: detects, bench evidence only). & Read from code; measured that writes do not take \\
+Scan coverage & 3251 block-type-0 frames in 94 column-halves of the device's 5153 frames. & Read from code \\
+\multicolumn{3}{@{}l}{\emph{The scrubber itself}} \\
+No watchdog on silicon (D9) & Absent from every bitstream Rev.~1.8--1.15. Every hang is permanent until an external action. & Read from code and from the synthesis log; simulated \\
+Hangs the watchdog would not see (D10, D11) & Its hold-off list covers the states in which episode hangs occur; several states are left by one event only; the arbiter keeps two registers that must agree. & Read from code; D11 partly conjecture, not simulated \\
+Self-upset & A configuration upset in the scrubber's own fabric can stop it (DEAD), blind it (BLIND) or put it in a writing loop. Fatal for 12.0\,\% (7.8--17.3) of listed bits on prod and 7.0\,\% (3.9--11.5) on s4g64, both under-counts (Section~\ref{sec:night}). The fatal bits found are single routing-mux select bits on the ICAP command / write-data path and on parity-memory data nets; flip-flop TMR does not cover them. & Measured (per listed bit); bit identities proved from the bitstreams, functions inferred \\
+No fault output & No interrupt, no fault pin, no sticky ``needs attention'' flag. A supervisor has to poll: as \texttt{selfupset\_sup.tcl} does, the scan counter must advance within 60\,ms and a canary bit injected in a known-empty frame must be captured within 300\,ms; on a failed check, stop trusting corrections and re-program. That supervisor exists only as a host Tcl script over JTAG. & Measured as a host script; no PS implementation \\
+Start-up depends on the PS & PCAP$\to$ICAP hand-over and CTRL bit 0 must be written by software after every configuration. & Read from code \\
+Test build is the default & \reg{TEST\_MODE\_G} defaults to true: gated clock, hold and freeze controls present. & Read from code \\
+\multicolumn{3}{@{}l}{\emph{Measurement and test reach}} \\
+Detection latency & Bounded by one pass: $<$17\,ms (JTAG-limited). The 5\,ms figure is the poll floor. Latency fields assume 100\,MHz. & Measured bound \\
+Campaign reach & The night list can sample 1255 of the 3251 scanned frames (38.6\,\%); 947 (29.1\,\%) are excluded by choice (columns 19--24, bottom columns 43--55, the last two minors of every column). Single-bit vectors only. & Read from the generator \\
+``Never injectable'' region & Bottom columns 0--17 and columns 28--33 of both halves: 1049 of the 3251 scanned frames (32.3\,\%). Two readings, not reconciled: the offline analysis finds no PL tiles in those FAR columns on this part; the methods audit notes that the injector's write does not take there and that the corrector uses the same write path, so correction there is untested. A landing test with readback is step 1 of the re-run plan. & Tile grid proved (third-party database); consequence inferred \\
+Readback-masked positions & Some addressable positions are not writable configuration cells (two of the 150 night vectors). & Mask and constant value proved; ``no cell'' inferred \\
+No independent readback & Every ``restored'' statement rests on the injector reading one frame through the scrubber's own ICAP path. No JTAG or PCAP readback-verify of the device exists. & -- \\
+Injector & Request before start, in separate writes. Writes during \reg{busy} are lost. The FSM has no reset or timeout. Readback rewrites the frame. Not usable in columns 19--24. & Read from code; measured \\
+Production build & With \reg{TEST\_MODE\_G} false the hold, freeze and clock-gate controls do not exist: staged multi-upset tests and beam replay cannot be run on it. & Read from code \\
+One board & Every silicon number is from one Zybo Z7-10, one placement per configuration, room temperature, an injector rather than a beam. & -- \\
+\bottomrule
+\end{longtable}
+
+\subsection{Open items (Rev.~1.15a)}
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+  \item \textbf{Partial-view mis-correction (D2): no fix on silicon.} A syndrome-consistency veto on
+  parity writes is in progress (simulated today; not merged, not built). It would not cover the
+  ECC-invisible case.
+  \item \textbf{Watchdog (D9):} counter-width fix in progress (not merged, not built). The hold-off
+  list (D10) is a separate, open design question.
+  \item \textbf{D1 and D7 on silicon:} one injection each would settle them (a single bit in bottom
+  column 55 with frame readback during the correction; a single bit at \reg{0x401BAA} with a readback
+  verdict). The D1 fix is in progress (not merged, not built).
+  \item \textbf{Why the first pass of the captured event listed only two of its four frames} is not
+  visible in the capture; ``the release fell between the frames relative to the scan position'' is an
+  inference.
+  \item \textbf{Hit-storm self-check:} bench only, on an unmerged branch (Section~\ref{sec:hitstorm}).
+  The write-less single-bit loop class has no in-core detection even there.
+  \item \textbf{Re-runs} (FINDINGS~\S20.9), none done yet: landing test in the ``never injectable''
+  region; an independent JTAG readback-verify; replay and capacity with landing checks; self-upset
+  with corrected target lists that include the interconnect columns; a stratified campaign with a
+  new seed.
+  \item \textbf{Closed on 2026-11-23:} ``\reg{0x401405} w66 b3 is non-essential'' (it is essential;
+  the list script read the \texttt{.ebd} one frame early); ``what routes through column 42'' (the
+  RAMB18\_X1 interconnect); ``the cern0 hunt captured nothing in 50 attempts'' (the Rev.~1.15 guard
+  refused every injection in column 19 --- \texttt{rej=2 NOLAND} on all 18 iterations of the three
+  \texttt{night\_test} logs of 2026-11-23 --- and seven probes had been optimised away; on a
+  guard-less build the event was captured). \textbf{Partly closed:} prod vs.\ test fatal rate (the
+  test list did not match its bitstream; a residual build difference, prod 16/88 against test 2/49
+  per used-mux hit, cannot be separated offline).
+\end{enumerate}
+
+\subsection{Other limitations}
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \textbf{Evidence gaps.} Safe-state FSMs: untested. Golden byte parity and TMR: bench only.
+  Watchdog: bench only.
+  \item \textbf{Column-last attribution:} frame attribution ((1-cycle-delayed FAR)$-$1) is exact except for column-last frames. The measured column map (\reg{devicefiles/Zynq7010\_column\_map.txt}: 94 columns, 3251 frames over the scrubber range, SYNDROMEVALID-qualified ILA capture) is the ground truth for making it exact and for testbench geometry.
+  \item \textbf{Background events are filtered, not gone:} invalid-space readback artifacts (all with syndrome \reg{0x0653}) still appear on the \emph{unfiltered} AXI capture path by design (observability); the handler ignores them via the geometry validity filter (block$\neq$0, row$\neq$0 or column$>$\reg{cols\_per\_row}$-1$) plus the \reg{masked\_frames} generic list. The 2026-08 idle census found no dynamic frames; Rev.~1.14 later identified frames in columns 19--24 that hold the AXI interconnect's SRL FIFO, whose readback content depends on access history.
+  \item \textbf{Bench reach.} The closed-loop bench passes on ``eventually clean''; it does not model the check bits of word 50 as check bits, places no stimulus relative to the scan position, overrides the watchdog timeout, and uses a two-column geometry. Each of D1, D2, D3 and D9 was invisible to it for one of those reasons (RTL audit \S7).
+\end{itemize}
+
+\vfill
+\begin{center}\small\itshape
+Companion documents: engineering bring-up log (\texttt{HARDWARE\_BRINGUP\_2026.md}),
+project status verdict, and the academic dissertation write-up.
+\end{center}
+
+\end{document}

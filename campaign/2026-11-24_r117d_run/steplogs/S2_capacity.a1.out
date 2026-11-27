@@ -1,0 +1,4 @@
+S2_01_capacity_rep1_r117d_test rc=0
+S2_02_capacity_rep2_r117d_test rc=0
+S2_03_capacity_rep3_r117d_test rc=0
+S2 complete: 3 repeats + JTAG adjudication (see progress.log)

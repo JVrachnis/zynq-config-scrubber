@@ -1,0 +1,24 @@
+.runs/logs3/s14_art2.log:core_tb.vhd:2521:7:@120209335ns:(assertion failure): FAIL: (g) after 100 cycles: guard word changed true, skip '0', self_fault '0', worse 0, no-op 0, misses 0, plants 100, scr
+.runs/FA2/sim/core_tb/work/core_tb.log:core_tb.vhd:2203:7:@4858625ns:(report note): PASS: (a) 6 canary cycles: each planted bit detected by the scan, corrected by the scrubber (one write-back each, 0 
+.runs/FA2/sim/core_tb/work/core_tb.log:core_tb.vhd:2229:7:@7888995ns:(report note): PASS: (b1) canary_fail and SELF_FAULT 556030000000 fs after enable (bound 1800000000000 fs = 2 periods + timeout), v
+.runs/FA2/sim/core_tb/work/core_tb.log:core_tb.vhd:2240:7:@10525765ns:(report note): PASS: (b1) acknowledge (CTRL b14) clears and re-arms: flagged again while blind, passes once the port is back
+.runs/FA2/sim/core_tb/work/core_tb.log:core_tb.vhd:2250:7:@11905515ns:(report note): PASS: (b2) canary_fail 1105410000000 fs after enable, verdict 3 (bit absent, never seen flagged: the plant did not 
+.runs/FA2/sim/core_tb/work/core_tb.log:core_tb.vhd:2272:7:@13904545ns:(report note): PASS: (b3) canary_fail 724670000000 fs after enable; each planted bit restored by the canary itself (2 restores, co
+.runs/FA2/sim/core_tb/work/core_tb.log:core_tb.vhd:2290:7:@16433175ns:(report note): PASS: (c1) canary_fail 1254290000000 fs after enable (bound 1800000000000 fs), 2 misses, each bit taken out by the 
+.runs/FA2/sim/core_tb/work/core_tb.log:core_tb.vhd:2313:7:@22375945ns:(report note): PASS: (c2/h) skip stuck on the canary's column: nothing planted, dead-man raised canary_fail 2403570000000 fs after
+.runs/FA2/sim/core_tb/work/core_tb.log:core_tb.vhd:2329:7:@25682065ns:(report note): PASS: (d1) raw reset in the window: bit taken out by the canary (planted survives the reset), parity learned again,
+.runs/FA2/sim/core_tb/work/core_tb.log:core_tb.vhd:2349:7:@28956865ns:(report note): PASS: (d2) watchdog soft reset in the window: golden kept (preserve_init), device clean, 3 passes after it
+.runs/FA2/sim/core_tb/work/core_tb.log:core_tb.vhd:2364:7:@32881635ns:(report note): PASS: (d3) HOLD in the window: bit taken out by the canary at once, no plant and no miss while held, passes after
+.runs/FA2/sim/core_tb/work/core_tb.log:core_tb.vhd:2378:7:@36784865ns:(report note): PASS: (d4) TEST_FREEZE in the window: bit taken out by the canary, no plant and no miss while frozen, passes after
+.runs/FA2/sim/core_tb/work/core_tb.log:core_tb.vhd:2390:7:@39861545ns:(report note): PASS: (d5) disable in the window: device clean, nothing planted afterwards
+.runs/FA2/sim/core_tb/work/core_tb.log:core_tb.vhd:2404:7:@43126555ns:(report note): PASS: (d6) golden re-init in the window: bit taken out, parity learned again without it, 3 passes after
+.runs/FA2/sim/core_tb/work/core_tb.log:core_tb.vhd:2418:7:@44624395ns:(report note): PASS: (e1) real upset in the canary's frame (another word) inside the window: both bits corrected exactly, cycle no
+.runs/FA2/sim/core_tb/work/core_tb.log:core_tb.vhd:2427:7:@45224575ns:(report note): PASS: (e2) real upset in the canary's word (another bit): both corrected exactly, cycle not counted
+.runs/FA2/sim/core_tb/work/core_tb.log:core_tb.vhd:2434:7:@45825095ns:(report note): PASS: (e3) real upset in another frame of the canary's subgroup: both frames corrected exactly (verdict 1)
+.runs/FA2/sim/core_tb/work/core_tb.log:core_tb.vhd:2442:7:@46514825ns:(report note): PASS: (e4) real upset in another column inside the window: corrected exactly (verdict 1)
+.runs/FA2/sim/core_tb/work/core_tb.log:core_tb.vhd:2451:7:@47039675ns:(report note): PASS: (e5) real upset (same subgroup) arriving during the canary's correction episode: corrected exactly (verdict 1
+.runs/FA2/sim/core_tb/work/core_tb.log:core_tb.vhd:2466:7:@49433995ns:(report note): PASS: (e6) target frame not clean at the pre-check: nothing planted (verdict 4, one miss), the real upset corrected
+.runs/FA2/sim/core_tb/work/core_tb.log:core_tb.vhd:2480:7:@51068985ns:(report note): PASS: (f1) AXI injection inside the canary window: landed, both corrected (verdict 1)
+.runs/FA2/sim/core_tb/work/core_tb.log:core_tb.vhd:2490:7:@53948985ns:(report note): PASS: (f2) AXI request held for 3 periods: the canary waited (no plant), resumed with a pass
+.runs/FA2/sim/core_tb/work/core_tb.log:core_tb.vhd:2507:7:@59899995ns:(report note): PASS: (f3) 12 AXI injections timed onto the canary's claim: every one landed and was corrected, the canary backed o
+.runs/FA2/sim/core_tb/work/core_tb.log:core_tb.vhd:2521:7:@120209335ns:(assertion failure): FAIL: (g) after 100 cycles: guard word changed true, skip '0', self_fault '0', worse 0, no-op 0, misses 0, p

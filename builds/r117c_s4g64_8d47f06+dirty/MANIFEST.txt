@@ -1,0 +1,17 @@
+name: r117c_s4g64
+revision: 8d47f06+dirty   (repo /home/jvra/Unipi/fpgaMaster-int, branch integ/rev1.17)
+archived: 2026-11-24 13:08:48   bitstream mtime: 2026-11-24 13:07:54
+tool: vivado v2025.2 (64-bit)
+bit_payload_sha256: afc1ee223cc83b2d7befb01fcaa4fb0c73edfe231b0c5ae0fa7d4d7425c603e4
+maps: ok (payload identical to r117c_s4g64.bit)
+wns: 0.860
+files:
+  11e31b8f09e883408b35bc73ce2ec240f57b07effaada479cbe298982e4d8fc3  r117c_s4g64.bit
+  ce3569636750809c05144b7db7c6c871dc105cd2aa9337c9e4bd647e5e6162c4  r117c_s4g64.ebd.xz
+  b7d3d2dfaad1a7b0ee9471aca01259998442ea805437aa3691061c375e8bbdc8  r117c_s4g64.ll.xz
+  20267101683f2a6462f0bd450ac6dd57234bca4590303950f95184b44bc565b0  r117c_s4g64_maps.log
+  a5dcefb465a8bfea8417a7cc83d2743c8b363a43b96735e1c4306a2dd105664f  r117c_s4g64.msk
+  ef06babce216b2a0516af1af02f678e01fd54418a363adbc72bd8f9123a4ee1a  r117c_s4g64_routed.dcp
+  471a181bae7b12e299847b89028a9a48863abc0b651810e2afbffb540ffb4c0f  rtl.diff
+  468b682cc34ce8bf68f37441b5dc501c488eb1756d0a0dd0557d276cb97430c9  timing_summary.rpt
+  0c6dc8c80615227e48d4d382f3c4c3eb0b1f9eba3313b8d9963258743aa3541c  utilization.rpt

@@ -1,0 +1,6 @@
+### variant=base scen=61 S=2 G=64  (log: /tmp/claude-1000/rtl_audit/runs/base/scen61_S2G64.log)
+AUDIT VIOLATION never-write-worse: frame idx 5 written with 2 bits that were correct before
+AUDIT RESULT scen=61 S=2 [upset between detection and compare pass] t=4407400000000 fs commits=1 good=0 WORSE=1 noop=0 frames_dirty=2 skip_seen='1' init='1'
+AUDIT RESULT scen=61 S=2 [+1 ms] t=5407400000000 fs commits=1 good=0 WORSE=1 noop=0 frames_dirty=2 skip_seen='1' init='1'
+==== AUDIT SCENARIO DONE ====
+    commits: 1  violations: 1

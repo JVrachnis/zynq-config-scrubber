@@ -1,0 +1,9 @@
+S3B start 2026-11-26 10:43:31  10:43:31 up 20:48,  1 user,  load average: 4.66, 6.62, 15.62
+S3_09_sup_b001 rc=0 (BLOCK start=0 end=51 stop=BLIND) 10:56:27 load 8.28
+S3_09_rb_b001 after BLIND: rc=0 vs bitstream under .msk: 0 differing bits in 0 frames
+S3_09_sup_b002 rc=0 (BLOCK start=51 end=86 stop=BLIND) 11:05:57 load 6.67
+S3_09_rb_b002 after BLIND: rc=0 vs bitstream under .msk: 0 differing bits in 0 frames
+S3_09_sup_b003 rc=0 (BLOCK start=86 end=100 stop=BLIND) 11:10:08 load 6.40
+S3_09_rb_b003 after BLIND: rc=0 vs bitstream under .msk: 0 differing bits in 0 frames
+S3_09_sup_b004 rc=0 (BLOCK start=100 end=140 stop=none) 11:20:43 load 4.39
+S3B trials done 2026-11-26 11:20:43  11:20:43 up 21:26,  1 user,  load average: 4.39, 5.88, 7.27: 140 of 140

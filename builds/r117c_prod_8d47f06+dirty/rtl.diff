@@ -1,0 +1,46 @@
+diff --git a/rtl/v1.8/scrubber_wrapper.vhd b/rtl/v1.8/scrubber_wrapper.vhd
+index 3a8a4b8..38cb993 100644
+--- a/rtl/v1.8/scrubber_wrapper.vhd
++++ b/rtl/v1.8/scrubber_wrapper.vhd
+@@ -39,7 +39,7 @@ entity scrubber_wrapper is
+ 		-- 2026-09-03: test instrumentation (HOLD_CORRECTION, TEST_FREEZE, the
+ 		-- BUFGCE-gated core clock). false = production build: one clock domain,
+ 		-- no BUFGCE, the three control bits tied off so synthesis prunes them.
+-		TEST_MODE_G		: boolean	:= true;
++		TEST_MODE_G		: boolean	:= false;
+ 		-- 2026-09-03 hardness A/B: false disables the golden-store byte-parity check
+ 		GOLDEN_PARITY_G		: boolean	:= true;
+ 		-- Rev. 1.16 hit-storm self-check: writing correction episodes without a
+diff --git a/vivado/scrubber2025/scrubber2025.srcs/sources_1/bd/scrubber_injection/ip/scrubber_injection_scrubber_wrapper_0_0/scrubber_injection_scrubber_wrapper_0_0.xci b/vivado/scrubber2025/scrubber2025.srcs/sources_1/bd/scrubber_injection/ip/scrubber_injection_scrubber_wrapper_0_0/scrubber_injection_scrubber_wrapper_0_0.xci
+index 3db635b..3a695e3 100644
+--- a/vivado/scrubber2025/scrubber2025.srcs/sources_1/bd/scrubber_injection/ip/scrubber_injection_scrubber_wrapper_0_0/scrubber_injection_scrubber_wrapper_0_0.xci
++++ b/vivado/scrubber2025/scrubber2025.srcs/sources_1/bd/scrubber_injection/ip/scrubber_injection_scrubber_wrapper_0_0/scrubber_injection_scrubber_wrapper_0_0.xci
+@@ -10,7 +10,7 @@
+       "component_parameters": {
+         "C_S_AXI_DATA_WIDTH": [ { "value": "32", "resolve_type": "user", "format": "long", "usage": "all" } ],
+         "C_S_AXI_ADDR_WIDTH": [ { "value": "5", "resolve_type": "user", "format": "long", "usage": "all" } ],
+-        "TEST_MODE_G": [ { "value": "true", "resolve_type": "user", "format": "bool", "usage": "all" } ],
++        "TEST_MODE_G": [ { "value": "false", "resolve_type": "user", "format": "bool", "usage": "all" } ],
+         "GOLDEN_PARITY_G": [ { "value": "true", "resolve_type": "user", "format": "bool", "usage": "all" } ],
+         "HIT_STORM_LIMIT_G": [ { "value": "64", "resolve_type": "user", "format": "long", "usage": "all" } ],
+         "Component_Name": [ { "value": "scrubber_injection_scrubber_wrapper_0_0", "resolve_type": "user", "usage": "all" } ]
+@@ -18,7 +18,7 @@
+       "model_parameters": {
+         "C_S_AXI_DATA_WIDTH": [ { "value": "32", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+         "C_S_AXI_ADDR_WIDTH": [ { "value": "5", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+-        "TEST_MODE_G": [ { "value": "true", "resolve_type": "generated", "format": "bool", "usage": "all" } ],
++        "TEST_MODE_G": [ { "value": "false", "resolve_type": "generated", "format": "bool", "usage": "all" } ],
+         "GOLDEN_PARITY_G": [ { "value": "true", "resolve_type": "generated", "format": "bool", "usage": "all" } ],
+         "HIT_STORM_LIMIT_G": [ { "value": "64", "resolve_type": "generated", "format": "long", "usage": "all" } ]
+       },
+@@ -178,5 +178,5 @@
+       }
+     }
+   },
+-  "checksum": "cd4d9505"
++  "checksum": "2a0ae3d4"
+ }
+\ No newline at end of file
+diff --git a/vivado/scrubber2025/scrubber2025.srcs/utils_1/imports/synth_1/scrubber_wrapper.dcp b/vivado/scrubber2025/scrubber2025.srcs/utils_1/imports/synth_1/scrubber_wrapper.dcp
+index 41de8c5..e1f37b7 100755
+Binary files a/vivado/scrubber2025/scrubber2025.srcs/utils_1/imports/synth_1/scrubber_wrapper.dcp and b/vivado/scrubber2025/scrubber2025.srcs/utils_1/imports/synth_1/scrubber_wrapper.dcp differ

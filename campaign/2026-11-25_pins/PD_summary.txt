@@ -1,0 +1,18 @@
+trials 140; VOID 5
+arm essential n=100 ALIVE_HEALED=88  BLIND=3  DEAD=4  VOID=5 | pin alarms in the 88 non-fatal trials: 0/88 = 0.0 % (CP 95 %: 0.0..4.1 %)
+arm sham      n= 20 SHAM_OK=20 | pin alarms in the 20 non-fatal trials: 0/20 = 0.0 % (CP 95 %: 0.0..16.8 %)
+arm ctrl      n= 20 CTRL_OK=20 | pin alarms in the 20 non-fatal trials: 0/20 = 0.0 % (CP 95 %: 0.0..16.8 %)
+essential: fatal 7/95 = 7.4 % (CP 95 %: 3.0..14.6 %)
+PINS-ONLY COVERAGE of the fatals: 6/7 = 85.7 % (CP 95 %: 42.1..99.6 %); by HEARTBEAT 5/7 = 71.4 % (CP 95 %: 29.0..96.3 %); by SELF_FAULT 5/7 = 71.4 % (CP 95 %: 29.0..96.3 %)
+   edge latch empty at >= 1 check: 5/7 fatals (the same set as HEARTBEAT: True)
+   pin alarm before or at the host alarm: 6/7
+| trial | bit | host verdict, alarm ms ub | pin alarm (first), ms ub | HB ms ub | SF ms ub | HB back | edge0/checks | TTC | end state |
+|---|---|---|---|---|---|---|---|---|---|
+| 3 | 0x40149E w82 b15 | DEAD 680 | HB 183 | 183 | 29459 | -1 | 216/217 | 1 | capf=0x190E4000 live=0x0128A783 skip_active=0 wd_fires=3 holds=inj_req+inj_grant |
+| 36 | 0x4015A1 w20 b29 | BLIND 3814 | HB 215 | 215 | -1 | -1 | 24/25 | 3 | capf=0x12318006 live=0x01288380 skip_active=0 wd_fires=0 holds=none |
+| 89 | 0x40140B w62 b8 | BLIND 3473 | SF 2241 | -1 | 2241 | -1 | 0/63 | 943 | capf=0x1A00007A live=0x0128A780 skip_active=0 wd_fires=0 holds=none |
+| 92 | 0x4015A2 w84 b26 | DEAD 305 | HB 207 | 207 | 10750 | -1 | 80/81 | 3 | capf=0x190F4000 live=0x0128A783 skip_active=0 wd_fires=3 holds=none |
+| 100 | 0x40170F w34 b5 | BLIND 2826 | **none** | -1 | -1 | -1 | 0/48 | 855 | capf=0x1A0C00D6 live=0x0128A789 skip_active=1 wd_fires=1 holds=none |
+| 106 | 0x401616 w62 b30 | DEAD 312 | HB 217 | 217 | 10750 | -1 | 55/56 | 4 | capf=0x08054000 live=0x00046404 skip_active=0 wd_fires=4 holds=none |
+| 134 | 0x401593 w88 b18 | DEAD 324 | HB 226 | 226 | 10815 | -1 | 65/66 | 6 | capf=0x1900C000 live=0x0128A784 skip_active=0 wd_fires=4 holds=none |
+non-fatal trials: edge latch empty in 0/128; TTC count per trial min 834 max 8291; pin checks per trial min 4 max 40
