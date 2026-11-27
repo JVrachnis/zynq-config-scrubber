@@ -11,7 +11,7 @@
 -- 
 -- Dependencies = None
 -- 
--- Author       = V. Vlagkoulis
+-- Author       = J. Vrachnis
 ---------------------------------------------------------------------------------
 package log2_pkg is
 

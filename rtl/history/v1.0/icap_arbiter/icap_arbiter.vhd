@@ -9,7 +9,7 @@
 -- 
 -- Dependencies = icap_pkg, log2_pkg
 -- 
--- Author       = V. Vlagkoulis
+-- Author       = J. Vrachnis
 --
 -- Copyright    = University of Piraeus 2020
 -------------------------------------------------------------------------------

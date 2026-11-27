@@ -9,7 +9,7 @@
 --
 -- Dependencies = None
 --
--- Author       = V. Vlagkoulis
+-- Author       = J. Vrachnis
 --
 -- Copyright    = University of Piraeus 2020
 -------------------------------------------------------------------------------
