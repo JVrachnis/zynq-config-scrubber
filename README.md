@@ -32,7 +32,8 @@ Record run on Rev. 1.19d (Zybo Z7-10, fault injection with JTAG-readback adjudic
 - Independent stratified list: 172/172 single-bit upsets corrected (95 % CI 97.9–100 %).
 - CERN 2018 beam replay, 300 multi-bit events: 295 corrected; the 3 failures are predicted by the model
   (zero-syndrome frames in bottom column 55).
-- Soak, 14 blocks (~13.7 h): ~36,500 injections, 0 failures, JTAG clean after every block.
+- Soak, 14 blocks (13.6 h): 31,027 landed injections, all corrected (36,585 rows incl. 4,305 control/sham
+  and 1,253 not landed/refused), 0 failures, JTAG clean after every block.
 - Self-upset of essential bits of the design: 25/299 fatal (8.4 %, 95 % CI 5.5–12.1 %); the PS-facing
   pins flagged 25/25 (95 % CI 86–100 %), 7 of them only through the canary; 0 false alarms in 200
   control/sham trials.
@@ -48,8 +49,19 @@ Follow-up on 27 November (`campaign/2026-11-27_followup/README.md`):
   (38 s) and never escalates; the PS pins still catch the hang. Fix in progress (Rev. 1.20).
 - Hit-storm flag: a deliberate burst cannot reach its threshold (one episode per 64-frame group),
   so the threshold is not demonstrated; a revised counting rule is in progress (Rev. 1.20).
-- Prod build re-placed: WNS +0.267 ns (was +0.055 ns); list A validation on the board pending.
-- Open: the Rev. 1.20 fixes above; final recovery is still done by the host supervisor.
+- Prod build re-placed: WNS +0.267 ns (was +0.055 ns).
+
+Board session 2 on 27 November (`campaign/2026-11-27_board2/README.md`):
+
+- Re-placed prod (same netlist, ExtraTimingOpt, WNS +0.267 ns, WHS +0.021 ns) is now the prod build:
+  list A 172/172 injected rows corrected, sham 16/16, control 8/8, 4 refused, 0 FAIL / VOID.
+- Bare-metal PS supervisor on silicon (`sw/ps_supervisor/`): watches HEARTBEAT (100 ms), SELF_FAULT
+  and IRQ 61, verifies the CRC of the PL image in DDR and reloads the PL through PCAP. Idle 300 s:
+  0 alarms; dead and blind targeted bits recovered in 468 / 464 ms; three-arm block of 70 trials:
+  46 healed by the scrubber, 4/4 fatals recovered by the PS (463-477 ms), 0 false actions, 0 host
+  reprograms, JTAG readbacks clean. Detection and recovery are now on-chip (small n: 6/6, CP 54-100 %).
+- Open: the Rev. 1.20 fixes above; a larger PS-supervised block; boot from SD (the PL image is
+  loaded into DDR over JTAG).
 
 The documents in `docs/` (thesis, Greek version, technical reference manual, paper, defence deck,
 progress report) include these results.

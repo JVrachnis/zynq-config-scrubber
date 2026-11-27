@@ -30,4 +30,5 @@ else echo "PREP FAILED - no readback" >> "$L"; fi
 if [ -z "${RB_SKIP_POST:-}" ]; then timeout 300 $VIV/xsdb rb_post.tcl $post >> "$L" 2>&1; fi
 echo "--- $name finished $(date '+%F %T')" >> "$L"
 if [ -z "${RB_NO_RESTART:-}" ]; then pkill -x hw_server; pkill -x xsdb; fi
-[ -z "${HLOCK_OWNER:-}" ] && rm -f $LOCK
+if [ -z "${HLOCK_OWNER:-}" ]; then rm -f $LOCK; fi
+exit 0   # 2026-11-27 board2: was the && line above as last command -> exit 1 under HLOCK_OWNER

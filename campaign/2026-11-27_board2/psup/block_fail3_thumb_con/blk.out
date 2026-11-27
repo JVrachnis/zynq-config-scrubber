@@ -1,0 +1,8 @@
+PS start 2026-11-27 12:08:47  12:08:47 up 1 day, 22:14,  1 user,  load average: 12.83, 12.84, 10.80
+PS_sup_b001 rc=2 (BLOCK start=0 end=0 stop=PS_NOT_RUNNING) load 11.85
+PS not running - stop (host recovery would void the claim)
+events=1 boots=0 seq_gaps=0
+cause    sf_src  irq lead_us hbq_ms img pcap_rc pcap_ms verify hb_back end    detect_to_ready_ms
+recoveries=0 ready=0 not_ready=0
+PS done 2026-11-27 12:09:04:  of 70
+BLOCK_DONE

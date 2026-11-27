@@ -52,7 +52,7 @@ after a test block showed 0 differing configuration bits.
 \begin{itemize}
 \item \textbf{Correction:} 172/172 single-bit upsets corrected on an independent stratified list
   (95\,\% CI 97.9--100\,\%), 295 of 300 replayed CERN~2018 multi-bit events corrected (the 3
-  failures are predicted by the model), and about 36{,}500 injections over a 13.7\,h soak with 0 failures.
+  failures are predicted by the model), and 31{,}027 injections over a 13.6\,h soak, all corrected.
 \item \textbf{Self-protection:} in 500 supervised upsets of the design's configuration bits, 25 of 299
   essential-bit upsets were fatal (8.4\,\%), and the two PS-facing pins (HEARTBEAT, SELF\_FAULT)
   flagged \textbf{25 of 25} (95\,\% CI 86--100\,\%), with 0 false alarms in 200 control and sham trials.
@@ -64,6 +64,10 @@ after a test block showed 0 differing configuration bits.
   watchdog blind spot is explained (a late fire and a blocked escalation, still caught by the pins;
   fix in progress as Rev.~1.20); a deliberate burst cannot reach the hit-storm threshold; the two
   pending JTAG adjudications are clean (Section~\ref{sec:followup}).
+\item \textbf{Board session 2 (27 November afternoon):} the bare-metal PS supervisor ran on silicon
+  and recovered every fatal upset it saw through PCAP (6/6, 463--477\,ms, 0 false actions), so
+  detection and recovery are both on-chip; the re-placed prod build ($+0.267$\,ns) passed list~A
+  (172/172) and is now the prod build (Section~\ref{sec:board2}).
 \end{itemize}
 
 All results are from fault injection through an on-chip AXI injector, adjudicated by independent
@@ -103,11 +107,11 @@ progress, a syndrome-consistency veto, check-bit decode and a hit-storm flag.
 
 \textbf{Cost.} 4{,}725 / 4{,}701 / 5{,}488 LUT for the test / prod / S4G64 builds of 1.19d, against
 3{,}289 (S2G64) and 4{,}005 (S4G64) for the September builds. The canary is about 320 flip-flops.
-Timing is met on all builds, but the prod build's worst slack is only $+0.055$\,ns on the 10\,ns clock,
-on the path \code{attr\_r} $\to$ \code{masked\_hit} $\to$ the enable of the syndrome handler's
-\code{rc\_abort\_cnt}. A re-placement of the same netlist (\code{ExtraTimingOpt}) gives $+0.267$\,ns;
-its list~A validation on the board is pending.
-% AWAIT-PROD: re-placed r119d_prod list A on the board - insert result.
+Timing is met on all builds. As routed for the record run the prod build's worst slack was only
+$+0.055$\,ns on the 10\,ns clock, on the path \code{attr\_r} $\to$ \code{masked\_hit} $\to$ the enable of
+the syndrome handler's \code{rc\_abort\_cnt}. A re-placement of the same netlist (\code{ExtraTimingOpt})
+gives WNS $+0.267$\,ns (WHS $+0.021$\,ns); it is now the prod build and passed list~A on the board
+(172/172, Section~\ref{sec:board2}).
 
 \section{Correction results on silicon}
 
@@ -126,9 +130,10 @@ Test (build) & Result & Notes \\
 Stratified list B, independent of list A (test) & 172/172 corrected [97.9, 100\,\%] & controls 8/8, shams 16/16, guard counters all 0 \\
 Stratified list A, canary on and off (test) & 173 corrected in each run & JTAG 0 bits after each \\
 Stratified list A (prod) & 173 corrected & no JTAG adjudication possible on the prod build \\
+Stratified list A (re-placed prod, 27 Nov.) & 172/172 injected rows corrected & shams 16/16, controls 8/8, 4 refused, 0 fail, 0 void \\
 Capacity cases A--H, 3 repeats (test) & 9 of 9 within-capacity cases 3/3 & E and G exceed capacity: failure declared, only the planted bits remain, no wrong bit written \\
 CERN~2018 beam replay, 300 multi-bit events, $S=2$ (test) & 295 corrected, 3 not, 1 not landed, 1 void & the 3 failures are the ones the model predicts (bottom column 55, Section~\ref{sec:limits}) \\
-Soak, 14 blocks to 08:00 (test, canary on) & about 36{,}500 injections, 0 failures, 0 void & JTAG 0 bits after every block; 0 debug-port recoveries \\
+Soak, 14 blocks to 08:00, 13.6\,h (test, canary on) & 31{,}027 injections, all corrected; 0 void & 36{,}585 rows: also 4{,}305 control/sham and 1{,}253 not landed/refused; JTAG 0 bits after every block; 0 debug-port recoveries \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -185,8 +190,8 @@ essential bit was upset), and the interaction is being explained.
 recovered at about 21.3\,s (the absolute limit); 50 fired without recovery, the class the escalation
 is designed to report; controls and shams stayed quiet (26/26). One bit (\code{0x40169C}, word 78,
 bit 4) stalled the scan in 5/5 trials without a fire in the 32\,s window; the follow-up of 27 November
-explains it (Section~\ref{sec:followup}). Final recovery of an unrecoverable hang is still done by the host supervisor;
-a bare-metal PS supervisor is written but not yet run on the board.
+explains it (Section~\ref{sec:followup}). Final recovery of an unrecoverable hang is the PS supervisor's
+PCAP reload, which now runs on the board (Section~\ref{sec:board2}).
 
 \section{Coverage model and field estimate}
 
@@ -242,6 +247,34 @@ available in the project data.
   counter (CAPFLAGS[18:15]) under an old idle-script mask; with the mask fixed the check reads quiet.
 \end{itemize}
 
+\section{Board session 2, 27 November afternoon}\label{sec:board2}
+
+\begin{itemize}
+\item \textbf{PS bare-metal supervisor on silicon.} A bare-metal program on the first A9 core (no BSP)
+  watches HEARTBEAT (100\,ms timeout), SELF\_FAULT and IRQ~61; on an alarm it logs the cause, verifies
+  the CRC of the PL image held in DDR, reloads the PL through PCAP, re-enables the scrubber and the
+  canary and checks that the heartbeat returns. The image is loaded into DDR once by JTAG; a
+  boot-from-SD flow is future work. Results (test build, canary on):
+  \begin{itemize}
+  \item idle 300\,s: 0 alarms; after every PCAP reload \code{PCAP\_PR} returns to 0 and a scrubber
+    correction works (5/5);
+  \item targeted dead bit \code{0x40160E} w78 b7: heartbeat alarm, recovered in 468\,ms; targeted blind
+    bit \code{0x401408} w17 b21: canary miss $\to$ SELF\_FAULT $\to$ IRQ~61, recovered in 464\,ms;
+  \item three-arm block of 70 trials (50 essential, 10 sham, 10 control): 46 healed by the scrubber,
+    4 fatal, \textbf{all 4 recovered by the PS} (463--477\,ms, about 0.3\,s of it the CRC check of the
+    DDR image); 0 false actions; 0 host reprograms; all 5 JTAG readbacks 0 bits.
+  \end{itemize}
+  Detection \emph{and} recovery are now on-chip; the host only injects and observes. The number is
+  small: 4/4 plus the 2 targeted bits, 6/6 (Clopper--Pearson 95\,\% 54--100\,\%). A larger
+  PS-supervised block is planned on Rev.~1.20.
+\item \textbf{Re-placed prod is now the prod build.} The same netlist, placed
+  with the directive \code{ExtraTimingOpt}, gives WNS $+0.267$\,ns, WHS $+0.021$\,ns. On the board, list~A: 172/172 injected
+  rows corrected, shams 16/16, controls 8/8, 4 refused, 0 FAIL, 0 VOID. Two rows expected to be masked
+  landed and were corrected exactly (a list expectation, not a failure).
+\item \textbf{Harness fixes applied:} the readback-script exit status and the idle-script mask; the
+  JTAG adjudication path now compares by itself (0 bits), and the idle check reads quiet.
+\end{itemize}
+
 \section{Position against related work}
 
 The contribution is a self-checking scrubber demonstrated on silicon, not the 2-D code itself. A
@@ -279,37 +312,30 @@ argument is limited to 28\,nm 7-series devices and heavy-ion or space environmen
 \item \textbf{Watchdog bound and escalation.} For one stalling bit (\code{0x40169C} w78 b4) the
   watchdog fires late (38\,s) and never escalates; the pins still report it. Fix in progress (Rev.~1.20).
 \item \textbf{Hit-storm threshold.} Not demonstrated: a burst cannot reach it.
-\item \textbf{Recovery is still host-side.} The pins and interrupt are validated on the board, but the
-  reprogram after a fatal upset is done by the host over JTAG. The bare-metal PS supervisor that would
-  do it through PCAP is written and compiled, not yet run.
+\item \textbf{On-chip recovery on small numbers.} The PS supervisor recovered 6 of 6 fatal upsets
+  (95\,\% CI 54--100\,\%); a larger PS-supervised block is planned on Rev.~1.20. Its PL image is loaded
+  into DDR by JTAG; boot from SD is future work.
 \item \textbf{Injection, not beam.} All results come from fault injection. Columns 19--24 are refused by
   the injector guard, so the original column-19 race from the CERN data cannot be staged; the scrubber's
   BRAM contents are not in the essential-bit population.
 \item \textbf{Builds not fully covered.} S4G64 has run on list~A and the last column only; the prod
-  build cannot be JTAG-adjudicated, and its re-placed version ($+0.267$\,ns) awaits list~A validation.
+  build (re-placed, $+0.267$\,ns, list~A 172/172) cannot be JTAG-adjudicated.
 \item \textbf{SEM comparison is modelled.} The 99.19\,\% for SEM-style repair is a model figure; a
-  measured comparison with the real SEM IP on the same board and lists is prepared but not yet built.@@@END
+  measured comparison with the real SEM IP on the same board and lists is prepared but not yet built.
 
 \end{itemize}
 
 \section{Next steps}
 
-The remaining work is one RTL revision, one board validation, and the extension.
+The remaining work is one RTL revision with its board validation, and one extension.
 
 \begin{enumerate}
 \item Rev.~1.20: the watchdog fix (sweep-based absolute timer, fire count cleared only after several
   sweeps, bounded grant hold-off) and a hit-storm counting rule with a low-threshold test build; then
-  re-test the stalling bit and the flag on the board.
-\item Finish the list~A validation of the re-placed prod build ($+0.267$\,ns).
-\item Apply the two harness fixes found today (readback-script exit status, idle-script mask).
-\item One of two extensions, depending on the thesis emphasis:
-  \begin{itemize}
-  \item a measured head-to-head with the Xilinx SEM IP (enhanced repair mode) on the same board and
-    lists, about 1.5\,h of builds and 4--5.5\,h on the board; or
-  \item the bare-metal PS supervisor on the board, so that recovery, not only detection, is done on-chip.
-  \end{itemize}
+  re-test the stalling bit and the flag on the board, with a larger PS-supervised self-upset block.
+\item The PS supervisor extension is done (Section~\ref{sec:board2}). The measured head-to-head with
+  the Xilinx SEM IP (enhanced repair and repair modes) on the same board and lists is built and running
+  on the board; Rev.~1.20 (watchdog and hit-storm fixes, passing in simulation) follows on silicon.
 \end{enumerate}
-
-\textbf{Open question for the supervisor:} which of the two extensions in step 4 matters more for the thesis?
 
 \end{document}

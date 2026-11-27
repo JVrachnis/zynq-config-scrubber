@@ -1,0 +1,20 @@
+PS start 2026-11-27 12:05:07  12:05:07 up 1 day, 22:10,  1 user,  load average: 14.96, 12.67, 10.14
+PS_sup_b001 rc=1 () load 16.25
+PS_rb_b001 after : rc=2 
+PS_sup_b002 rc=1 () load 15.04
+PS_rb_b002 after : rc=2 
+no progress at 5
+events=109 boots=1 seq_gaps=0
+cause    sf_src  irq lead_us hbq_ms img pcap_rc pcap_ms verify hb_back end    detect_to_ready_ms
+REQ      -       0   0       2      1   0       21      1      2       READY  435
+REQ      -       0   0       4      1   0       21      1      2       READY  435
+REQ      -       0   0       2      1   0       21      1      2       READY  436
+REQ      -       0   0       2      1   0       21      1      2       READY  436
+REQ      -       0   0       1      1   0       21      1      2       READY  437
+HB       -       0   0       100    1   0       21      1      2       READY  438
+HB       -       0   0       100    1   6       521     -      -       FAIL   -
+HB       -       0   0       100    1   0       21      1      2       READY  437
+HB       -       0   0       100    1   6       521     -      -       FAIL   -
+recoveries=9 ready=7 not_ready=2
+PS done 2026-11-27 12:07:25: 5 of 70
+BLOCK_DONE

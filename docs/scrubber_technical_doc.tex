@@ -114,7 +114,7 @@ Rev. & Date & Summary \\ \midrule\endhead
 1.18 & 2026-11-25 & \textbf{Watchdog hardened}: progress on the rising edge of pass-done, injector hold-off bounded by a 21.5\,s absolute limit, escalation after 3 fires without a completed sweep to a sticky \reg{wd\_unrecoverable} (CAPFLAGS bit 14, acknowledge CTRL bit 14), state triplicated with voters. New wrapper pin HEARTBEAT (one toggle per completed sweep); SELF\_FAULT $=$ hit storm OR \reg{wd\_unrecoverable}; sweep count in CAPFLAGS[18:15]. First watchdog fires on silicon. Cost $+$172--192 LUT, $+$259--271 FF. \\
 1.18e & 2026-11-25 & Block design only: HEARTBEAT and SELF\_FAULT to the PS on EMIO GPIO inputs 0 and 1; SELF\_FAULT also on \reg{IRQ\_F2P[0]} (interrupt ID 61); HEARTBEAT also clocks TTC0. Pass period measured from the pin: 3.40--3.42\,ms. SELF\_FAULT rose in the same poll as CAPFLAGS bit 14. \\
 1.19 & 2026-11-26 & Rev.~1.19 and 1.19d.  \textbf{Fabric canary} (CTRL bits 15--17, pages at \reg{0x1C}): plants one known bit about once per second through the injector; two consecutive misses raise SELF\_FAULT. \textbf{Watchdog armed on enable}: timers held until the first \reg{icap\_ready} after configuration (boot test 3/3 without a fire). 1.19d removes a silicon false alarm of the 1.19 canary. 4{,}725 / 4{,}701 / 5{,}488 LUT (test / prod / S4G64); prod WNS $+0.055$\,ns. \\
-1.19d & 2026-11-27 & This document revision. Record run of 26--27 November on Rev.~1.19d: 8 of 8 steps, every JTAG readback after a test block 0 differing bits; list B 172/172 [97.9, 100\,\%]; replay 295 of 300 corrected (the 3 failures predicted); soak $\approx$36{,}500 injections, 0 failures; self-upset 25/299 fatal, pins caught 25/25 [86, 100\,\%]. New: feature summary (Section~\ref{sec:features}) and a reference section for every Rev.~1.17--1.19d addition (Section~\ref{sec:new}); register map, resources, validation and limits rewritten; ``watchdog bench only'' and ``hit-storm not in this RTL'' replaced. Follow-up of 27 November added: S4G64 on silicon, the watchdog blind spot explained, the hit-storm burst test, the offline adjudications, the replay model on Rev.~1.19d and the re-placed prod build. Design and RTL by J.~Vrachnis; the coding scheme was published by Vlagkoulis et al. \\
+1.19d & 2026-11-27 & This document revision. Record run of 26--27 November on Rev.~1.19d: 8 of 8 steps, every JTAG readback after a test block 0 differing bits; list B 172/172 [97.9, 100\,\%]; replay 295 of 300 corrected (the 3 failures predicted); soak 31{,}027 injections over 13.6\,h, all corrected; self-upset 25/299 fatal, pins caught 25/25 [86, 100\,\%]. New: feature summary (Section~\ref{sec:features}) and a reference section for every Rev.~1.17--1.19d addition (Section~\ref{sec:new}); register map, resources, validation and limits rewritten; ``watchdog bench only'' and ``hit-storm not in this RTL'' replaced. Follow-up of 27 November added: S4G64 on silicon, the watchdog blind spot explained, the hit-storm burst test, the offline adjudications, the replay model on Rev.~1.19d and the re-placed prod build. Board session of 27 November afternoon added: the bare-metal PS supervisor on silicon (Section~\ref{sec:pssup}) and list~A on the re-placed prod build (172/172, WNS $+0.267$\,ns). Design and RTL by J.~Vrachnis; the coding scheme was published by Vlagkoulis et al. \\
 \bottomrule
 \end{longtable}}
 
@@ -191,9 +191,10 @@ directly.
   (8.4\,\%); the two PS-facing pins flagged 25/25 (95\,\% interval 86--100\,\%), with 0 false alarms
   in 200 control and sham trials. For one stalling bit (\reg{0x40169C} w78 b4) the canary's port
   request and a pass-done edge at its grant stretch the watchdog's absolute bound to 38\,s and block
-  its escalation; the pins still report the hang (fix in progress, Rev.~1.20). Recovery after a fatal
-  upset is still a host re-program over JTAG; the bare-metal PS
-  supervisor is written and compiled, not run on the board.
+  its escalation; the pins still report the hang (fix in progress, Rev.~1.20). Recovery is on-chip:
+  the bare-metal PS supervisor re-loaded the PL through the PCAP after every fatal upset it saw,
+  4/4 in a 70-trial block plus 2 targeted (463--477\,ms), with 0 false actions and 0 host
+  re-programs (small $n$: 6/6, 95\,\% interval 54--100\,\%; Section~\ref{sec:pssup}).
   \item \textbf{Coverage model.} 99.88\,\% of static single-particle CERN~2018 events at $S=2$ (model;
   96.81\,\% Frame-ECC alone, 99.19\,\% for a modelled SEM enhanced repair; 23 events undetected). Its
   decision table agrees with silicon on 300/300 replayed events of Rev.~1.17d and on all 298 events
@@ -204,7 +205,9 @@ directly.
   last column 35/35, JTAG 0 bits. Hit storm: a burst cannot reach the threshold of 64 (one episode
   per 64-frame group, about 51 groups), so the threshold is not demonstrated; 0/264 wrong writes.
   Watchdog blind spot explained; the two record-run adjudications compared offline, 0 bits
-  (Sections~\ref{sec:hitstorm}, \ref{sec:wd}, \ref{sec:limits}).
+  (Sections~\ref{sec:hitstorm}, \ref{sec:wd}, \ref{sec:limits}). Re-placed prod build (WNS
+  $+0.267$\,ns, WHS $+0.021$\,ns), now the prod build: list~A 172/172 injected rows corrected, 0
+  fail, 0 void.
 \end{itemize}
 \end{keybox}
 
@@ -234,11 +237,11 @@ Hit-storm flag & 1.16, merged 1.17 & CAPFLAGS[3]; ack CTRL[14]; SELF\_FAULT & si
 Watchdog, escalation, TMR, armed on enable & 1.17; 1.18; 1.19 & CAPFLAGS[14], [19]; live word [2:0]; ack CTRL[14]; SELF\_FAULT & silicon-validated, one blind-spot bit open \\
 Heartbeat & 1.18 & pin HEARTBEAT; CAPFLAGS[18:15] & silicon-validated \\
 SELF\_FAULT and source attribution & 1.16; 1.18; 1.19 & pin SELF\_FAULT; sources CAPFLAGS[3], CAPFLAGS[14], canary page 0 [4] & silicon-validated (25/25 fatals flagged with HEARTBEAT) \\
-EMIO / IRQ routing to the PS & 1.18e & EMIO GPIO\_I[0] HEARTBEAT, [1] SELF\_FAULT; \reg{IRQ\_F2P[0]} $=$ ID 61; TTC0 clock & silicon-validated (GPIO and pending bit read over JTAG; no PS software) \\
+EMIO / IRQ routing to the PS & 1.18e & EMIO GPIO\_I[0] HEARTBEAT, [1] SELF\_FAULT; \reg{IRQ\_F2P[0]} $=$ ID 61; TTC0 clock & silicon-validated (read over JTAG, and by the PS supervisor: GPIO and the ID 61 interrupt) \\
 Fabric canary & 1.19; 1.19d & CTRL[15] enable, [16] load target, [17] page; pages via CTRL[9:8] at \reg{0x1C} & silicon-validated (6/6 on, 0/6 off) \\
 AXI injector and FAR guard & 0.x; 1.15 (guard) & \reg{0x00}--\reg{0x0C}; STATUS[1], [7:6] & silicon-validated \\
 Test mode and instrumentation & 1.9--1.14 & CTRL[6], [7], [11], [12], [13], [10:8] & silicon-validated (test builds only) \\
-PS supervisor (bare-metal, PCAP re-program) & -- & consumes EMIO GPIO and ID 61 & prepared, not on silicon \\
+PS supervisor (bare-metal, PCAP re-program) & 1.19d (software) & consumes EMIO GPIO and ID 61; PL image in DDR & silicon-validated (6/6 fatals recovered, 463--477\,ms; 0 false actions; small $n$; Section~\ref{sec:pssup}) \\
 \bottomrule
 \end{longtable}}
 
@@ -652,8 +655,7 @@ Toolchain & AMD Vivado ML Standard 2025.2; bench: GHDL (\texttt{sim/core\_tb/bui
 Top wrapper & \texttt{scrubber\_wrapper} (AXI4-Lite $+$ scrubber IP $+$ fault injector $+$ ICAPE2/FRAME\_ECCE2) \\
 Clock & 100\,MHz from PS \reg{FCLK\_CLK0}. One domain when \reg{TEST\_MODE\_G} is false; a free clock plus a BUFGCE-gated core clock when it is true, which is the wrapper default (Section~\ref{sec:clk}) \\
 Record-run bitstreams (Rev.~1.19d) & \texttt{r119d\_test} (\texttt{TEST\_MODE\_G} true, $S=2$, $G=64$; sha256 prefix \texttt{9cde1411}), \texttt{r119d\_prod} (\texttt{TEST\_MODE\_G} false; \texttt{63c93585}), \texttt{r119d\_s4g64} (test, $S=4$; \texttt{9653ebe3}); branch \texttt{integ/rev1.17}, archives \texttt{builds/r119d\_*} \\
-Timing (routed, Rev.~1.19d) & test \textbf{WNS $+0.460$\,ns}; prod \textbf{$+0.055$\,ns} as routed for the record run, \textbf{$+0.267$\,ns re-placed (list~A validation pending)}; S4G64 $+0.543$\,ns, all met on the 10\,ns clock. The prod margin is thin and placement-dependent: its worst path runs from \reg{attr\_r\_reg} through \reg{masked\_hit} to the CE of \reg{syndr\_handler/rc\_abort\_cnt\_reg} (11 logic levels, 74\,\% routing), and the rest of the worst ten also start at \reg{attr\_r} and end in the syndrome handler (\reg{rc\_abort\_cnt}, \reg{sm\_last\_*}); the same structure gave $+0.516$\,ns on the Rev.~1.19c prod build, post-route \texttt{phys\_opt\_design} gave no gain (\texttt{campaign/2026-11-26\_r119d/}, Stage~2), and re-placing the same netlist with the \texttt{ExtraTimingOpt} placement directive gives $+0.267$\,ns \\
-% AWAIT-PROD: re-placed r119d_prod (+0.267 ns) list A on the board - insert result.
+Timing (routed, Rev.~1.19d) & test \textbf{WNS $+0.460$\,ns}; prod \textbf{$+0.267$\,ns} (WHS $+0.021$\,ns; re-placed, list~A 172/172 on the board; $+0.055$\,ns as routed for the record run); S4G64 $+0.543$\,ns, all met on the 10\,ns clock. The prod margin was thin and placement-dependent: its worst path runs from \reg{attr\_r\_reg} through \reg{masked\_hit} to the CE of \reg{syndr\_handler/rc\_abort\_cnt\_reg} (11 logic levels, 74\,\% routing), and the rest of the worst ten also start at \reg{attr\_r} and end in the syndrome handler (\reg{rc\_abort\_cnt}, \reg{sm\_last\_*}); the same structure gave $+0.516$\,ns on the Rev.~1.19c prod build, post-route \texttt{phys\_opt\_design} gave no gain (\texttt{campaign/2026-11-26\_r119d/}, Stage~2), and re-placing the same netlist with the \texttt{ExtraTimingOpt} placement directive gives $+0.267$\,ns, which is now the prod build (sha256 prefix \texttt{12621d98}) \\
 Utilization (routed, Rev.~1.19d) & \textbf{test 4{,}725 LUT / 4{,}189 FF / 20.5 BRAM tiles; prod 4{,}701 / 4{,}134 / 20.5; S4G64 5{,}488 / 4{,}446 / 37.5}. Whole design (PS wrapper, AXI interconnect, injector, canary, scrubber), as before. The canary is $\approx$322 FF (\reg{injector/canary\_inst}); the watchdog replicas 294 FF plus 3 \reg{wd\_armed\_x}. The Rev.~1.18 watchdog hardening cost $+$172--192 LUT and $+$259--271 FF over Rev.~1.17d (\texttt{campaign/2026-11-25\_rev118/}, \texttt{2026-11-25\_rev119/}) \\
 Rev.~1.12, S2G64 (historical) & WNS $+0.969$\,ns; 3289 LUT (18.7\,\%), 3114 FF (8.9\,\%), 20 BRAM tiles (\texttt{campaign/2026-09-03\_matrix/S2G64/}); S4G64 4{,}005 LUT. Other Rev.~1.12 configurations: Section~\ref{sec:matrix} \\
 Scrubber wrapper alone & 2911 LUT / 2577 FF / 20 BRAM tiles, \reg{TEST\_MODE\_G} false, out-of-context synthesis (\texttt{prod\_util\_testmode\_off.rpt}, FINDINGS~\S13.7) \\
@@ -813,7 +815,7 @@ Every injection is planted through the AXI injector and its landing checked by r
 did not land (NOTLANDED), were refused by the guard (REFUSED) or were disturbed by the bench (VOID)
 are counted apart, never as passes. Stratified list B: \textbf{172/172 corrected} (97.9--100\,\%);
 CERN~2018 replay at $S=2$: \textbf{295 of 300 corrected}, 3 predicted failures, 1 not landed, 1
-void; soak: $\approx$36{,}500 injections in 14 blocks, \textbf{0 failures}; every JTAG readback after
+void; soak: 31{,}027 injections in 14 blocks (13.6\,h), \textbf{all corrected}; every JTAG readback after
 a block 0 differing bits. Self-upset: 25/299 fatal, \textbf{pins 25/25}. Correction 56\,$\mu$s
 median after capture; detection median 1.8\,ms.
 \end{keybox}
@@ -924,11 +926,12 @@ completed, 0 failed. Intervals are Clopper--Pearson 95\,\%.
 S1 stratified list B, independent of list A (test) & 172/172 corrected [97.9, 100\,\%] & single 102/102, last column 30/30, word-50 check bits 30/30, HCLK word 10/10; controls 8/8, shams 16/16, negatives as expected; guard counters all 0 \\
 List A, canary on and off (test; 26 November, before the run) & 173 corrected in each & JTAG 0 bits after each \\
 S6 stratified list A (prod) & 173 corrected (172/172 injected rows) & no JTAG adjudication possible on the prod build; one readback-masked negative row landed and was corrected (as on every r119 build) \\
+List A, re-placed prod (27 November, now the prod build) & 172/172 injected rows corrected & shams 16/16, controls 8/8, refused 4/4, 0 fail, 0 void; two readback-masked rows landed and were corrected exactly (list expectation, not a failure) \\
 S2 capacity cases A--H, 3 repeats (test) & 9 of 9 within-capacity cases 3/3 & E and G exceed capacity: failure declared (skip 3/3), only the planted bits remain, no wrong bit written \\
 S4 CERN~2018 replay, 300 multi-bit events, $S=2$ (test) & 295 corrected, 3 not, 1 not landed, 1 void & the 3 failures are predicted by the model (bottom column 55, zero-syndrome frames); \texttt{\_p1} events 272/272 [98.7, 100\,\%]; a further 20 events end to end without reprogram 20/20 \\
 S5 supervised self-upset, 500 trials (test, canary on) & essential 274 healed, 25 fatal (17 blind, 8 dead), 1 void & control (non-essential) 100/100 healed; control and sham 50/50 each; pins caught 25/25 [86.3, 100\,\%] \\
 S3 watchdog, 13 stalling bits $\times$ 5 & 5 recovered, 50 fired without recovery, 5 no fire in 32\,s & the 5 are one bit, \reg{0x40169C} w78 b4, which fires at 38.3\,s (follow-up, Section~\ref{sec:wd}); controls and shams 26/26 quiet \\
-S7 soak, 14 blocks to 08:00 (test, canary on) & $\approx$36{,}500 injections, 0 failures, 0 void & JTAG 0 bits after every block; 0 debug-port recoveries \\
+S7 soak, 14 blocks to 08:00, 13.6\,h (test, canary on) & 31{,}027 landed injections, all corrected; 0 void & 36{,}585 rows: also 4{,}305 control/sham and 1{,}253 not landed/refused; 13 blocks of 60\,min and one of 34\,min; JTAG 0 bits after every block; 0 debug-port recoveries \\
 \bottomrule
 \end{longtable}}
 
@@ -974,6 +977,8 @@ without a canary; Rev.~1.19d first light (25 November): canary idle 600\,s, 607 
   interrupt ID 61 once the ID is enabled.
   \item (Rev.~1.19d, silicon) fabric canary: 600\,s idle with 0 misses; it is what catches the
   ``blind'' class (6/6 with it, 0/6 without).
+  \item (Rev.~1.19d, silicon) bare-metal PS supervisor: PCAP reload of the PL from DDR after a fatal
+  self-upset, 6/6 recovered in 463--477\,ms, 0 false actions, JTAG 0 bits (Section~\ref{sec:pssup}).
   \item Board configuration and DONE; AXI4-Lite read/write; ICAP synchronization.
   \item Fault injection perturbs a configuration frame; Frame-ECC detects it (captured FAR $+$ syndrome).
   \item Continuous scanning after the PS start-up writes (the scan-activity counter advances; it counts port activity from any client and is not by itself proof of scrubber progress).
@@ -1741,7 +1746,9 @@ interrupt masked. SELF\_FAULT also drives \reg{IRQ\_F2P[0]}, shared peripheral i
 high (it is sticky until the acknowledge). HEARTBEAT also clocks TTC0 counter 0 (16-bit count of
 rising edges $=$ passes$/2$). On silicon over JTAG: SELF\_FAULT rose in the same poll as CAPFLAGS bit
 14 (0 of the polls in 36\,s disagreed), fell at the acknowledge and rose again after re-arming; the
-GIC pending bit of ID 61 shows only once the ID is enabled. No PS software uses the pins yet.
+GIC pending bit of ID 61 shows only once the ID is enabled. The bare-metal PS supervisor
+(Section~\ref{sec:pssup}) uses both pins and ID 61 on silicon; in its blind-bit test the interrupt
+service routine ran 5\,$\mu$s before the SELF\_FAULT pin poll saw the edge.
 
 \textbf{Coverage of fatal self-upsets} (pins only, host verdict as reference): Rev.~1.18e without a
 canary 6/7 [42.1, 99.6\,\%], the miss a blind scrubber with \reg{skip\_active} and a live heartbeat;
@@ -1804,12 +1811,31 @@ On SELF\_FAULT, or a heartbeat that stops or runs too fast: read the attribution
 corrections and re-program the PL; acknowledge only after that. Writing \reg{0x00}/\reg{0x04} for the
 canary uses the injector's registers: do not load a target while an injection is being set up.
 
-\subsection{PS supervisor (prepared, not on silicon)}
-A bare-metal PS supervisor that watches HEARTBEAT and SELF\_FAULT and re-programs the PL through the
-PCAP is written and compiled; it has not run on the board. Recovery after a fatal upset is still done
-by the host over JTAG: in the record run 25/25 re-programs were followed by a clean JTAG baseline, 4.26--4.66\,s
-after the alarm. A PS-driven re-program has to set \texttt{PCAP\_PR} again first (Section~\ref{sec:prog}
-and the start-up sequence).
+\subsection{PS supervisor (silicon-validated)}
+\label{sec:pssup}
+A bare-metal program on A9 core 0 (\texttt{sw/ps\_supervisor/}, no BSP) watches HEARTBEAT (alarm
+after 100\,ms without an edge), SELF\_FAULT (EMIO GPIO) and interrupt ID 61. On an alarm it logs the
+cause (STATUS, CAPFLAGS, canary source) over the UART, verifies the CRC of the PL image held in DDR,
+reloads the PL through the PCAP, writes \reg{devcfg.CTRL} back to \reg{0x4600E07F}
+(\texttt{PCAP\_PR} $=0$, Section~\ref{sec:prog}), re-enables the scrubber and the canary and checks
+that the heartbeat returns. The image is loaded into DDR once over JTAG with the program; a
+boot-from-SD flow is future work. Results on \texttt{r119d\_test}, canary on (27 November,
+\texttt{campaign/2026-11-27\_board2/}):
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item Idle 300\,s: 0 alarms, 0 recoveries.
+  \item After every PCAP reload \texttt{PCAP\_PR} returned to 0 and a scrubber correction of a
+  non-essential plant worked (5/5); PCAP load 21\,ms.
+  \item Dead bit \reg{0x40160E} w78 b7: heartbeat alarm, recovered in 468\,ms. Blind bit
+  \reg{0x401408} w17 b21: canary miss $\rightarrow$ SELF\_FAULT $\rightarrow$ ID 61, recovered in
+  464\,ms.
+  \item Three-arm block, 70 trials (50 essential, 10 sham, 10 control): 46 healed by the scrubber;
+  4 fatal, \textbf{4/4 recovered by the PS} in 463--477\,ms (about 0.3\,s of it the CRC check of the
+  DDR image); 0 false actions; 0 host re-programs; JTAG readbacks 5/5 at 0 differing bits.
+\end{itemize}
+Detection and recovery are therefore on-chip; the host only injects and observes. The number is
+small (6/6, 95\,\% Clopper--Pearson interval 54--100\,\%); a larger PS-supervised block is planned on
+Rev.~1.20. For comparison, the host's JTAG re-program in the record run took 4.26--4.66\,s, 25/25
+followed by a clean JTAG baseline.
 
 % ---------- Self-hardening ----------
 \section{Self-Hardening Reference}
@@ -1953,7 +1979,7 @@ Hit-storm self-check & writing loop & \textbf{silicon}, in self-upset trials onl
 Fabric canary & scrubber scanning but not correcting (``blind'') & \textbf{silicon} & 6/6 with it, 0/6 without, on two blind bits; 607 passes idle, 0 misses (Section~\ref{sec:canary}) \\
 Scrubber vs.\ its own configuration & SEU in own fabric & \textbf{silicon} & Rev.~1.19d record run, essential bits of the whole design, supervised: 25/299 fatal (8.4\,\%, 5.5--12.1), 0/100 non-essential. Earlier: Rev.~1.17d 40/296, Rev.~1.18e 7/95. Rev.~1.15 (historical): fatal for 24 of 200 listed bits on the prod build (12.0\,\%, 95\,\% interval 7.8--17.3) and 14 of 200 on S4G64 (7.0\,\%, 3.9--11.5). The lists were built one frame early ($\approx$81\,\% of their entries are essential bits) and lack the interconnect columns 22, 25, 34, 39, 42, 46, 49, so both under-count. Test-build figures withdrawn (Section~\ref{sec:night}) \\
 Supervisor pins (HEARTBEAT, SELF\_FAULT) & fatal self-upset (detection) & \textbf{silicon} & record run: 25/25 fatals flagged [86.3, 100\,\%], 0 false alarms in 474 non-fatal, control and sham trials (Section~\ref{sec:pins}) \\
-Re-program after a fatal (recovery) & fatal self-upset & \textbf{silicon, as a host script} & re-program over JTAG plus JTAG baseline, 25/25 clean in the record run, 4.3--4.7\,s. The PS supervisor is prepared, not on silicon \\
+Re-program after a fatal (recovery) & fatal self-upset & \textbf{silicon} (PS supervisor; earlier as a host script) & PS supervisor, PCAP reload from DDR: 6/6 fatals recovered in 463--477\,ms, 0 false actions, JTAG 0 bits (small $n$; Section~\ref{sec:pssup}). Record run, host over JTAG: 25/25 clean, 4.3--4.7\,s \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -2200,7 +2226,8 @@ gives 60 / 88.)
 \emph{heartbeat} --- the STATUS scan counter must advance within 60\,ms; \emph{canary} --- a bit
 flipped in a known-empty frame (\reg{0x001304} w20 b3) must be captured within 300\,ms. The first
 failed check is the alarm; the script then re-programs the device and waits for
-the golden-initialised flag and a passing canary. There is no RTL or firmware implementation.
+the golden-initialised flag and a passing canary. In that round there was no RTL or firmware
+implementation (the PS supervisor of Section~\ref{sec:pssup} came with Rev.~1.19d).
 
 Random hits from a target list, 200 trials per run (the summary lines print 201, the loop index
 after the break):
@@ -2259,8 +2286,8 @@ lower bounds. No recovery failed in the 303 directed trials (0\,\%, 0--1.2). The
 earlier revisions are not properties of the design: a DEAD alarm at 65--66\,ms is the first heartbeat
 check after the injection (it would read the same for a scrubber that was already stopped), BLIND
 alarms sit on the canary loop grid ($\approx$1.2\,s), and the 4.3\,s recovery is a JTAG re-program
-plus fixed sleeps in the script. A PS-side supervisor and its recovery time are not implemented and
-not measured.
+plus fixed sleeps in the script. The PS-side supervisor's recovery time, measured later on
+Rev.~1.19d, is 463--477\,ms (Section~\ref{sec:pssup}).
 
 \subsection{Beam replay and soak}
 \textbf{Replay: withdrawn pending a re-run with landing checks.} Earlier revisions reported 354 of
@@ -2339,7 +2366,7 @@ Watchdog (D9, D10) & Present from Rev.~1.17, hardened in 1.18, armed on enable i
 Watchdog bound and escalation & One stalling bit, \reg{0x40169C} w78 b4: with the canary on, the canary's port request and a pass-done edge at its grant stretch the absolute bound to 38.3\,s, and a completed sweep after each reset clears the fire count, so it never escalates; the pins still report it. Fix in progress (Rev.~1.20). & Measured (3/3 on, 3/3 off); mechanism from RTL \\
 Hangs the watchdog would not see (D11) & Several states of the correction path are left by one event only; the arbiter keeps two registers that must agree. The episode timer and the absolute limit bound most of them. & Read from code; partly conjecture \\
 Self-upset & A configuration upset in the design's own essential bits can stop the scrubber (DEAD), blind it (BLIND) or put it in a writing loop. Rev.~1.19d record run: 25/299 fatal (8.4\,\%, 5.5--12.1; 17 blind, 8 dead); Rev.~1.17d 40/296 (13.5\,\%); Rev.~1.18e 7/95 (7.4\,\%). The population is the whole test design in the injectable columns, not the scrubber alone; columns 19--24 and the scrubber's BRAM contents are not in it. & Measured, supervised, JTAG baseline after every fatal \\
-Fault output and recovery & SELF\_FAULT and HEARTBEAT to the PS (Section~\ref{sec:pins}) flagged 25/25 fatals. Recovery is not on-chip: the re-program is done by the host over JTAG; the PS supervisor is prepared, not run. & Detection measured; recovery host-side \\
+Fault output and recovery & SELF\_FAULT and HEARTBEAT to the PS (Section~\ref{sec:pins}) flagged 25/25 fatals. Recovery is on-chip: the PS supervisor re-loads the PL through the PCAP (6/6, 463--477\,ms, 0 false actions); small $n$, and its PL image is loaded into DDR over JTAG (no boot-from-SD flow yet). & Measured; recovery on small $n$ \\
 Start-up depends on the PS & PCAP$\to$ICAP hand-over and CTRL bit 0 must be written by software after every configuration. & Read from code \\
 Test build is the default & \reg{TEST\_MODE\_G} defaults to true: gated clock, hold and freeze controls present. & Read from code \\
 \multicolumn{3}{@{}l}{\emph{Measurement and test reach}} \\
@@ -2349,7 +2376,7 @@ Campaign reach & The night list can sample 1255 of the 3251 scanned frames (38.6
 Readback-masked positions & Some addressable positions are not writable configuration cells (two of the 150 night vectors). & Mask and constant value proved; ``no cell'' inferred \\
 Independent readback & From Rev.~1.17d every block is adjudicated by whole-device JTAG readback against the bitstream. Not possible on the prod build (no \reg{TEST\_FREEZE} hand-off); two record-run adjudications (capacity positives, 20-event replay sample) stopped on a harness exit-status bug and were compared offline: 0 bits. & -- \\
 Injector & Request before start, in separate writes. Writes during \reg{busy} are lost. The FSM has no reset or timeout. Readback rewrites the frame. Not usable in columns 19--24. & Read from code; measured \\
-Production build & With \reg{TEST\_MODE\_G} false the hold, freeze and clock-gate controls do not exist: staged multi-upset tests, beam replay and JTAG adjudication cannot be run on it. Rev.~1.19d prod meets timing with only $+0.055$\,ns as routed for the record run; a re-placement of the same netlist gives $+0.267$\,ns, list~A validation pending. % AWAIT-PROD: update when the re-placed prod list A reports.
+Production build & With \reg{TEST\_MODE\_G} false the hold, freeze and clock-gate controls do not exist: staged multi-upset tests, beam replay and JTAG adjudication cannot be run on it. Rev.~1.19d prod meets timing with $+0.267$\,ns after a re-placement of the same netlist ($+0.055$\,ns as routed for the record run); the re-placed build ran list~A 172/172. Its verdicts rest on the injector's readback only.
  & Read from code; timing report \\
 S4G64 & Rev.~1.19d on silicon (27 November): list~A 172/172 [97.9, 100\,\%], shams 16/16, controls 8/8, refused 4/4; last column 35/35; canary 20/20, 122 idle passes, 0 misses; JTAG 0 bits. One readback-masked row landed and was corrected exactly (list label). Not covered: replay and self-upset. & Measured \\
 One board & Every silicon number is from one Zybo Z7-10, one placement per configuration, room temperature, an injector rather than a beam. Columns 19--24 are refused by the injector guard, so the column-19 race of the CERN data cannot be staged. & -- \\
@@ -2364,15 +2391,12 @@ SEM comparison & The 99.19\,\% for SEM-style repair is a model figure; a measure
   progress as Rev.~1.20, to be built and re-tested.
   \item \textbf{Hit-storm threshold}: a burst cannot reach it; a counting-rule revision and a
   low-threshold test build (Rev.~1.20) are in progress.
-  \item \textbf{Harness fixes} (not applied): \texttt{rb\_cycle.sh} exit status under a lock owner;
-  the Rev.~1.17 idle script's mask (\reg{0x00F87FF8}).
   \item \textbf{Zero-syndrome frames} remain outside the code (and the veto); a per-frame signature,
   or a parity mismatch allowed to raise an event without an ECC flag, would be needed.
   \item \textbf{Canary and hit-storm interaction} on \reg{0x40148A} w13 b19 to be explained.
-  \item \textbf{On-chip recovery}: run the bare-metal PS supervisor (PCAP re-program on SELF\_FAULT or
-  a stopped heartbeat) on the board; until then recovery is host-side.
-  \item \textbf{Prod timing margin}: re-placed to $+0.267$\,ns (was $+0.055$\,ns); its list~A
-  validation on the board is pending.
+  \item \textbf{On-chip recovery, larger $n$}: the PS supervisor recovered 6/6 fatals; a larger
+  PS-supervised block is planned on Rev.~1.20, and a boot-from-SD flow (today the PL image is loaded
+  into DDR over JTAG).
   \item \textbf{Measured SEM comparison} (SEM IP, enhanced repair, same board and lists): prepared,
   not built.
   \item \textbf{Closed since Rev.~1.15a:} the watchdog counter (D9, on silicon); D1, D3, D7 (fixed in
@@ -2380,7 +2404,9 @@ SEM comparison & The 99.19\,\% for SEM-style repair is a model figure; a measure
   ``no fault output'' (pins); ``no independent readback'' (JTAG adjudication); the beam replay re-run
   with landing checks (300 events, Rev.~1.17d and 1.19d); the replay model disagreement (legacy tag;
   300/300 on Rev.~1.17d and 298/298 with a verdict on Rev.~1.19d with the RTL decision table); the two
-  record-run JTAG adjudications (offline, 0 bits); S4G64 on silicon with Rev.~1.19d.
+  record-run JTAG adjudications (offline, 0 bits); S4G64 on silicon with Rev.~1.19d; the PS
+  supervisor on silicon (on-chip recovery); the re-placed prod build's list~A (172/172); the two
+  harness fixes (\texttt{rb\_cycle.sh} exit status, idle-script mask).
 \end{enumerate}
 
 \subsection{Other limitations}

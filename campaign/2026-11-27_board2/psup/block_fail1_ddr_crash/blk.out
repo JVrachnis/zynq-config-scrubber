@@ -1,0 +1,9 @@
+PS start 2026-11-27 12:03:27  12:03:27 up 1 day, 22:08,  1 user,  load average: 12.02, 12.06, 9.70
+PS_sup_b001 rc=1 () load 11.32
+PS_rb_b001 after : rc=1 
+no progress at 0
+events=0 boots=0 seq_gaps=0
+cause    sf_src  irq lead_us hbq_ms img pcap_rc pcap_ms verify hb_back end    detect_to_ready_ms
+recoveries=0 ready=0 not_ready=0
+PS done 2026-11-27 12:03:57:  of 70
+BLOCK_DONE

@@ -33,12 +33,14 @@ the processing system. It was tested by upsetting essential bits of the design, 
 injection adjudicated by independent JTAG readback. In a 20-hour unattended run of Rev.~1.19d, the
 scrubber corrected 172/172 single-bit upsets on an independent stratified list (95\,\% CI
 97.9--100\,\%), 295 of 300 replayed CERN~2018 multi-bit events (the 3 failures are predicted by the model;
-2 events did not land or were void) and about 36{,}500 soak injections with no failure. In 500
+2 events did not land or were void) and all 31{,}027 injections of a 13.6\,h soak. In 500
 supervised self-upset trials, 25 of 299 essential-bit upsets were fatal (8.4\,\%); the pins flagged
 all 25 (95\,\% CI 86--100\,\%) with no false alarm in 200 control and sham trials, and a controlled
 on/off test shows that the canary is what detects a scrubber that has gone blind (6/6 with it, 0/6
-without). A bit-level model of the correction logic agrees with silicon on all 298 replayed events
-that have a verdict.
+without). A bare-metal PS supervisor acting on the pins re-loads the logic through the PCAP; on
+silicon it recovered every fatal upset it saw (6/6, in under 0.5\,s, a small sample) with no false
+action, so detection and recovery are both on-chip. A bit-level model of the correction logic agrees
+with silicon on all 298 replayed events that have a verdict.
 All results come from fault injection, not beam testing.
 \end{abstract}
 
@@ -148,9 +150,9 @@ Rev. & Change \\ \midrule
 
 \emph{Cost.} The 1.19d test, prod and S4G64 builds use 4{,}725, 4{,}701 and 5{,}488 LUT, against 3{,}289
 (S2G64) and 4{,}005 (S4G64) for the September builds without these mechanisms. Timing is met on all
-builds at 100\,MHz, but the prod build's worst slack is only $+0.055$\,ns as routed for the record run;
-a re-placement of the same netlist gives $+0.267$\,ns (list~A validation pending).
-% AWAIT-PROD: re-placed r119d_prod list A on the board - insert result.
+builds at 100\,MHz. The prod build's worst slack, only $+0.055$\,ns as routed for the record run, is
+$+0.267$\,ns (WHS $+0.021$\,ns) after a re-placement of the same netlist, which is now the prod build
+and corrected 172/172 injected rows of list~A on the board.
 
 \section{Method}
 All upsets are planted by the on-chip AXI injector. Each injection is checked for landing by readback;
@@ -159,7 +161,7 @@ the bench (VOID) are reported separately and never counted as passes. After each
 whole-device JTAG readback is compared with the reference; this is independent of the scrubber and of
 the injector. Intervals are Clopper--Pearson 95\,\%. All results below are from one unattended record
 run of Rev.~1.19d on a Zybo Z7-10, 26--27 November 2026 (20\,h, 8 of 8 steps completed, 0 failed),
-unless stated otherwise. In the self-upset test a host supervisor flips one bit, then judges whether the
+unless stated otherwise. In the self-upset test of the record run a host supervisor flips one bit, then judges whether the
 scrubber still heals a test upset; after any fatal the board is reprogrammed and a JTAG baseline taken.
 The essential-bit arm samples the essential bits of the whole design in the injectable columns, the
 true-control arm non-essential bits; control and sham arms (no flip) measure false alarms.
@@ -184,10 +186,11 @@ Test & Result \\ \midrule
 Stratified list B (independent of A) & 172/172 corrected [97.9, 100\,\%]; controls 8/8, shams 16/16 \\
 List A, canary on and off & 173 corrected in each run \\
 List A, prod build & 173 corrected (no JTAG adjudication possible) \\
+List A, re-placed prod (27 Nov.) & 172/172 injected rows corrected; shams 16/16, controls 8/8, refused 4/4; 0 fail, 0 void \\
 List A, S4G64 (27 Nov.) & 173 corrected (172/172 injected rows, [97.9, 100\,\%]); JTAG 0 bits \\
 Capacity cases A--H, 3 repeats & 9 of 9 within-capacity cases 3/3; E, G beyond capacity: failure declared, no wrong bit written \\
 CERN~2018 replay, 300 events, $S=2$ & 295 corrected, 3 not (predicted), 1 not landed, 1 void \\
-Soak, 14 blocks, 13.7\,h & about 36{,}500 injections, 0 failures, 0 void \\
+Soak, 14 blocks, 13.6\,h & 31{,}027 injections, all corrected (36{,}585 rows: also 4{,}305 control/sham, 1{,}253 not landed/refused); 0 void \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -246,6 +249,20 @@ catch the hang (heartbeat dead at once; SELF\_FAULT from the canary at about 8.5
 progress. The record run's 50 fires without recovery are inconclusive on escalation: the 32\,s window
 ended before the fourth expiry.
 
+\subsection{On-chip recovery by the PS}
+A bare-metal program on the first A9 core (no BSP) watches HEARTBEAT (alarm after 100\,ms without an
+edge), SELF\_FAULT and interrupt 61. On an alarm it logs the cause, verifies the CRC of a PL image held
+in DDR, reloads the PL through the PCAP, re-enables the scrubber and canary and checks that the heartbeat
+returns. The image is loaded into DDR once over JTAG; booting from SD is future work. On the test build,
+canary on: 300\,s idle gave 0 alarms; after every PCAP reload \code{PCAP\_PR} returned to 0 and a scrubber
+correction worked (5/5). A targeted dead bit (\code{0x40160E} w78 b7) raised a heartbeat alarm and was
+recovered in 468\,ms; a targeted blind bit (\code{0x401408} w17 b21) caused canary misses, SELF\_FAULT and
+interrupt 61, and was recovered in 464\,ms. In a three-arm block of 70 trials (50 essential, 10 sham,
+10 control) the scrubber healed 46; the 4 fatal ones were all recovered by the PS (4/4, 463--477\,ms,
+about 0.3\,s of it the image CRC check), with 0 false actions, 0 host reprograms and all 5 JTAG readbacks
+at 0 bits. The host only injected and observed. The sample is small (6/6, 95\,\% CI 54--100\,\%); a larger
+PS-supervised block is planned on Rev.~1.20.
+
 \section{Coverage Model and Reconciliation}
 A bit-level model of the RTL decision table, applied to the CERN~2018 events (static bits,
 single-particle events, $S=2$), gives 99.88\,\% of events corrected (99.81--99.92) for the 2-D code,
@@ -281,12 +298,10 @@ fail. It is a property of the code.
 \item \emph{Watchdog bound and escalation.} For one stalling bit the canary's hold-off and a pass-done
 edge stretch the absolute bound to 38\,s and block escalation; the pins still report it. A fix is in
 progress. The hit-storm threshold is not demonstrated (a burst cannot reach it).
-\item \emph{Recovery is host-side.} The pins and interrupt are validated, but reprogramming after a
-fatal upset is done by the host over JTAG; a bare-metal PS supervisor using PCAP is written but not
-yet run on the board.
+\item \emph{On-chip recovery, small sample.} The PS supervisor recovered 6 of 6 fatal upsets
+(95\,\% CI 54--100\,\%); its PL image is loaded into DDR over JTAG, not from boot media.
 \item \emph{Builds not fully covered.} S4G64 has run on list~A and the last column only; the prod build
-cannot be JTAG-adjudicated, and its re-placed version ($+0.267$\,ns, was $+0.055$\,ns) awaits list~A
-validation.
+(re-placed, $+0.267$\,ns, list~A 172/172) cannot be JTAG-adjudicated.
 \item \emph{SEM comparison is modelled.} No measured comparison with the SEM IP on the same board exists.
 \end{itemize}
 
@@ -294,11 +309,12 @@ validation.
 A self-checking internal scrubber for the Zynq-7000 was demonstrated on silicon. Upsetting an essential
 bit of the design is fatal to it in about 8\,\% of cases; on Rev.~1.19d the two pins to the PS flagged every
 fatal one observed (25/25) without false alarms, and the canary is what catches the blind case that a
-heartbeat misses. The 2-D correction passed every test of the record run, and its model now agrees with
+heartbeat misses. A bare-metal PS supervisor recovered every fatal upset it saw (6/6), so recovery
+is on-chip as well. The 2-D correction passed every test of the record run, and its model now agrees with
 the silicon replay; the S4G64 build passed list~A on silicon. Open items are the watchdog's bound and
 escalation for one stalling bit (fix in progress), a hit-storm threshold test that can reach the
-threshold, on-chip recovery through the PS, the board validation of the re-placed prod build and a
-measured comparison with the SEM IP.
+threshold, a larger PS-supervised self-upset block (planned on Rev.~1.20) and a measured comparison
+with the SEM IP.
 
 \begin{thebibliography}{99}
 

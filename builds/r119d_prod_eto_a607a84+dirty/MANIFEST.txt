@@ -1,0 +1,17 @@
+name: r119d_prod   (RE-PLACED variant, NOT the archived r119d_prod: place_design -directive ExtraTimingOpt on the netlist of /home/jvra/Unipi/fpgaMaster-int/builds/r119d_prod_a607a84+dirty/r119d_prod_routed.dcp)
+revision: a607a84+dirty   (repo /home/jvra/Unipi/fpgaMaster-int, branch integ/rev1.17; rtl.diff copied from the original archive)
+archived: 2026-11-27 10:36:00   bitstream mtime: 2026-11-27 10:34:17
+tool: vivado v2025.2 (64-bit)
+bit_payload_sha256: 5b118cb51dacdb46c0cf80a91ab897fd067b9d37206243cead29477fcac3fde1
+maps: ok (payload identical to r119d_prod.bit)
+wns: 0.267
+files:
+  12621d9872186c1e97d881b801f24979ee6cfb4484e4d639c79eca4133ba0aaf  r119d_prod.bit
+  1a3078d23dfbb68677468a501379517edefdf259311c77bcef6cf301629a23fa  r119d_prod.ebd.xz
+  4bc4edd2178ac3c642b14cedcfef411e890ea0ebbf0cc4ca05fb0b02af3cbab6  r119d_prod.ll.xz
+  01275a91a529784637f2412d8f519b3ddec6b04015e6b9b5bd30943c1a561e0a  r119d_prod_maps.log
+  5a61c9de0c92172902b18d6dd37c864d2fdf22666d8c9902ed0b6006ad647aff  r119d_prod.msk
+  0016b0fbec55a9b9bb173a1af34f510535d532c97a50b549715daad6b6dd52a2  r119d_prod_routed.dcp
+  82c924ffa5975a1fef548a571f48c85ea14513da857821db524a9606498a9e2e  rtl.diff
+  a3dadc59cf12d52684cb19030841697d73bfac14f8bf0d42f438b5c4d156632b  timing_summary.rpt
+  a8effcd972be1955ded8b5ea8a4a0aa914572cfd2cf18ebefbd23a79cd172e57  utilization.rpt

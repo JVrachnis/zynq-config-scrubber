@@ -1,0 +1,6 @@
+S3a_boot rc=0
+rb_cycle rc=0
+vs bitstream under .msk: 0 differing bits in 0 frames
+EXPECT OK: diff is exactly the 0 expected word(s)
+rb_compare rc=0
+S3a_boot_DONE rc=0

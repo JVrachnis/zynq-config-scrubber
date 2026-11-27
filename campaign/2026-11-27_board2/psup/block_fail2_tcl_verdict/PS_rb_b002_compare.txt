@@ -1,0 +1,4 @@
+readback /home/jvra/Unipi/fpgaMaster-int/campaign/2026-11-27_board2/psup/block/PS_rb_b002.bin: 520453 words (5153.00 frames); bit sha256 9cde14119d5f7de0
+alignment candidates (score %, pad words): [(1.64, 101), (0.54, 0), (0.32, 99)]
+ALIGNMENT SELF-CHECK FAILED: best [(1.6371279166440043, 101), (0.538457354643709, 0)] - this readback does not match the reference (wrong bitstream, wrong mask, or truncated readback). Refusing to compare.
+rb_compare rc=2

@@ -200,8 +200,7 @@ self-checking layer (red): watchdog, canary, two health pins to the PS.}
 \vfill
 \centering
 {\footnotesize\color{black!60} Rev.\,1.19d, whole design: 4{,}725 / 4{,}701 / 5{,}488 LUT (test / prod / S4G64);
-timing met at 100\,MHz, prod slack only $+0.055$\,ns ($+0.267$\,ns re-placed, list~A validation pending). Sept.\ builds: 3{,}289 (S2G64), 4{,}005 (S4G64).\\
-% AWAIT-PROD: re-placed r119d_prod list A on the board - insert result.
+timing met at 100\,MHz, prod slack $+0.267$\,ns after re-placement (was $+0.055$\,ns; list~A 172/172 on the board). Sept.\ builds: 3{,}289 (S2G64), 4{,}005 (S4G64).\\
 Scrubber wrapper alone, test logic off (out-of-context synthesis, Rev.\,1.10): 2911 LUT / 2577 FF / 20 BRAM.
 \emph{Historical} (28 Aug.\ build, before hardening): core 1613 / 1746 / 36 RAMB18, WNS $+1.97$\,ns.\par}
 \end{frame}
@@ -508,7 +507,7 @@ Canary (1.19d) & \good{silicon}: on/off 6/6 vs 0/6 \\
 Golden byte parity & \good{bench} A/B; silicon not possible with this injector \\
 TMR & \good{bench}, redesigned check \\
 Safe-state FSMs & \bad{untested} --- no test exists \\
-Recovery & host over JTAG; \bad{PS supervisor not yet run} \\
+Recovery & \good{silicon}: PS supervisor, PCAP reload, 6/6 (small $n$) \\
 \bottomrule
 \end{tabular}}
 \end{columns}
@@ -524,10 +523,10 @@ Recovery & host over JTAG; \bad{PS supervisor not yet run} \\
 Test (build) & Result & Notes \\ \midrule
 Stratified list B, independent of A (test) & \good{172/172} [97.9, 100\,\%] & controls 8/8, shams 16/16, guards 0 \\
 List A, canary on and off (test) & 173 corrected in each run & JTAG 0 bits after each \\
-List A (prod) & 173 corrected & no JTAG adjudication possible \\
+List A (prod; re-placed 27 Nov.) & 173; re-placed \good{172/172} inj. & no JTAG possible \\
 Capacity A--H, 3 repeats (test) & 9 of 9 within capacity 3/3 & E, G: declared, no wrong bit \\
 CERN 2018 replay, 300 events, $S{=}2$ & 295 corrected, 3 not & 1 not landed, 1 void \\
-Soak, 14 blocks, 13.7\,h (canary on) & $\approx$36{,}500 injections, \good{0 failures} & 0 void, 0 debug-port recoveries \\
+Soak, 14 blocks, 13.6\,h (canary on) & 31{,}027 injections, \good{all corrected} & 0 void, 0 debug-port recoveries \\
 \bottomrule
 \end{tabular}}
 \vspace{0.1em}
@@ -614,6 +613,34 @@ Total & 25 \\
 still \emph{correcting}.\par}
 \end{frame}
 
+\begin{frame}{Recovery on-chip: the bare-metal PS supervisor}
+\begin{columns}[t]
+\column{0.38\textwidth}
+\begin{itemize}\scriptsize
+  \item Bare-metal, A9 core 0, no BSP: watches HEARTBEAT (100\,ms), SELF\_FAULT, IRQ 61
+  \item Alarm $\rightarrow$ log cause $\rightarrow$ CRC of PL image in DDR $\rightarrow$ PCAP
+        reload $\rightarrow$ scrubber $+$ canary on $\rightarrow$ heartbeat back?
+  \item Image put in DDR once over JTAG; boot from SD: future work
+  \item \good{Detection and recovery on-chip}; host only injects and observes
+\end{itemize}
+\column{0.6\textwidth}
+{\scriptsize
+\begin{tabular}{@{}p{1.7cm}p{5.2cm}@{}}
+\toprule
+Test & Result \\ \midrule
+Idle 300\,s & \good{0 alarms} \\
+Each PCAP reload & \code{PCAP\_PR} $\rightarrow$ 0, scrubber corrects (5/5) \\
+Dead bit & 0x40160E w78 b7: HB alarm, recovered \textbf{468\,ms} \\
+Blind bit & 0x401408 w17 b21: canary miss $\rightarrow$ SF $\rightarrow$ IRQ 61, recovered \textbf{464\,ms} \\
+Block, 70 trials & 50 essential / 10 sham / 10 control:  46 healed; \good{4/4 fatals recovered} (463--477\,ms); \good{0 false actions}; 0 host reprograms; JTAG 5/5 clean \\
+\bottomrule
+\end{tabular}}
+\end{columns}
+\vfill
+{\scriptsize Small $n$: 6/6, Clopper--Pearson 95\,\% \textbf{54--100\,\%}. $\approx$0.3\,s of each recovery is the CRC check
+(host JTAG re-program: 4.3--4.7\,s). Larger PS-supervised block on Rev.~1.20.\par}
+\end{frame}
+
 \begin{frame}{The canary is the cause --- and the watchdog's blind spot}
 \begin{columns}[t]
 \column{0.5\textwidth}
@@ -666,7 +693,7 @@ Self-upset rates & Per \emph{listed} bit replaced by essential-bit arm: 25/299 =
 148/150, prod 123 & History; replaced by stratified list B 172/172 [97.9, 100\,\%] with JTAG after every block \\
 Detection ``5\,ms'' & JTAG poll floor. Now measured: median $\approx$1.8\,ms release $\rightarrow$ capture \\
 Coverage 99.88\,\% & Stands as a \emph{model} result with a silicon check behind it; ``100\,\%'' stays withdrawn \\
-Supervisor & Pins validated (25/25); recovery still \bad{host over JTAG}; PS supervisor written, not run \\
+Supervisor & Pins validated (25/25); recovery \good{on-chip}: PS supervisor 6/6 via PCAP (small $n$) \\
 \bottomrule
 \end{tabular}}
 
@@ -772,21 +799,21 @@ SEM-like enhanced repair (model) & 18{,}357 & 99.19 (99.05--99.31) & 0 & 0 & 635
         HEARTBEAT/SELF\_FAULT to the PS, fabric canary --- tested by upsetting the scrubber's own essential
         bits, every injection JTAG-adjudicated.
   \item Own-bit upsets are fatal in 8.4\,\% (25/299); the pins flagged \good{25/25} [86, 100\,\%] with
-        0/200 false alarms; the canary is what catches a \emph{blind} scrubber (6/6 vs 0/6).
+        0/200 false alarms; the canary catches a \emph{blind} scrubber (6/6 vs 0/6); the PS
+        supervisor recovered \good{6/6} fatals via PCAP (small $n$).
   \item 2-D correction (the group's published code, implemented here on-chip): list B
-        \good{172/172} [97.9, 100\,\%], beam replay 295/300 with the 3 failures predicted, $\approx$36{,}500
-        soak injections without failure, 56\,$\mu$s median correction.
+        \good{172/172} [97.9, 100\,\%], beam replay 295/300 with the 3 failures predicted, 31{,}027
+        soak injections all corrected, 56\,$\mu$s median correction.
   \item Model and silicon agree on 298/298 replayed events with a verdict; 99.88\,\% stays a \emph{model} figure; ``100\,\%''
         withdrawn. Scope: 28\,nm 7-series, heavy-ion or space environments.
   \item The verification campaign is itself a contribution: latent RTL defects found by ILA and audit, and a
         self-repair mechanism (the old watchdog) that had to be put \emph{inside} the fault-injection campaign.
   \item Honest limits: fault injection, not beam; one board; watchdog bound and escalation defeated by one
-        stalling bit; hit-storm threshold not demonstrated; recovery still by the host; SEM comparison modelled.
+        stalling bit; hit-storm threshold not demonstrated; on-chip recovery on small $n$; SEM comparison modelled.
 \end{itemize}
 \vfill
-\scriptsize\textbf{Next:} Rev.~1.20 (sweep-based watchdog timer and fire count, bounded grant hold-off;
-hit-storm counting rule with a low-threshold test build); validate the re-placed prod build; then either a
-measured head-to-head with SEM IP on the same board or the bare-metal PS supervisor (recovery on-chip).
+\scriptsize\textbf{Next:} Rev.~1.20 (sweep-based watchdog timer and fire count, bounded hold-off; hit-storm
+rule, low-threshold build) with a larger PS-supervised block; then SEM IP head-to-head on the same board.
 \end{frame}
 
 \begin{frame}[plain]
