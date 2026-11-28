@@ -1,0 +1,9 @@
+readback /home/jvra/Unipi/thesis-extras/sem-ip/campaign/2026-11-27_h2h/R_LK_rep2_capG_p0_full.bin: 520453 words (5153.00 frames); bit sha256 2691b72524e190c9
+alignment candidates (score %, pad words): [(100.0, 101), (39.4, 0), (32.48, 99)]
+vs bitstream under .msk: 8 differing bits in 4 frames
+   by (half,col): 1/35:8
+   FAR 0x401186 word  73 xor 0x18000000  [INT]
+   FAR 0x401187 word  14 xor 0x00001800  [INT]
+   FAR 0x401188 word  84 xor 0x06000000  [INT]
+   FAR 0x401189 word  88 xor 0x00060000  [INT]
+EXPECT FAILED: expected-but-absent []  unexpected [('0x401186', 73, '0x18000000'), ('0x401187', 14, '0x1800'), ('0x401188', 84, '0x6000000'), ('0x401189', 88, '0x60000')] (4 words)

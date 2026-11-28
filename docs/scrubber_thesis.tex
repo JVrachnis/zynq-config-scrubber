@@ -107,7 +107,8 @@ campaign, cross-calibrated with the closed-loop testbench, which found and fixed
 defects, and an audit of the design and of its own measurements that found eleven more and
 withdrew every result whose verdict could not fail. The thesis situates the work against the
 group's prior radiation-characterization and 2-D scrubbing publications, from which the code
-originates, and against the vendor's SEM controller, which was not built here.
+originates, and against the vendor's SEM controller, which it builds and measures on the same
+board and lists.
 
 The current design, Rev.~1.19d, adds the fixes of that audit and a self-protection layer: a
 triplicated progress watchdog that escalates to a sticky unrecoverable flag, a fabric
@@ -129,6 +130,15 @@ programmable logic through the PCAP from an image in memory, and on the board it
 fatal upset it saw (6 of 6, in under 0.5\,s) with no false action, so that detection and recovery
 are both on-chip; the number is small.
 
+Measured against the vendor's SEM controller v4.1 on the same board and the same rows, the
+scrubber and SEM in enhanced-repair and in repair mode all corrected every planted single-bit
+upset (172/172, 171/171, 171/171). On the 296 replayed beam events planted in both arms the
+scrubber corrected every event that enhanced repair corrected and eight more, all with two or
+more bits in a frame (22 of 25 such events against 14 of 25; repair mode corrected none of 26),
+and it corrects a frame in a median 56\,$\mu$s against about 604\,$\mu$s. Enhanced repair, in
+turn, corrected the two capacity cases the scrubber fails by design (36 of 36 runs against 30 of
+36), and the SEM core is about six times smaller (539 against 3{,}327 LUTs).
+
 Replayed through a bit-level model of the implemented correction algorithm, the static
 configuration upsets of the CERN~2018 heavy-ion campaign are corrected in 99.88\,\% of
 single-particle events at $S=2$ (95\,\% interval 99.81--99.92\,\%) --- 3.1 percentage points
@@ -147,7 +157,8 @@ gives a zero Frame-ECC syndrome remains invisible to the scrubber. One stalling 
 scrubber's own logic defeats the watchdog's absolute bound and escalation (the pins to the
 processing system still report it; a fix is in progress), and a burst test cannot reach the
 hit-storm threshold, so that threshold is not demonstrated. On-chip recovery rests on six
-fatal upsets, and its image is still loaded over JTAG. A measured comparison with the SEM controller is prepared but not built.
+fatal upsets, and its image is still loaded over JTAG. The comparison with the SEM controller covers correction, correction time and size, not
+detection latency or the fatal fraction of its own bits.
 
 \vspace{0.4em}
 \noindent\textbf{Keywords:} FPGA, Zynq-7000, configuration memory, single-event upset,
@@ -239,6 +250,7 @@ for and against it. The contributions are:
   \item A self-protection layer that lets the scrubber report its own failure --- a triplicated watchdog with escalation, a fabric canary, and HEARTBEAT and SELF\_FAULT pins to the processing system (Section~\ref{sec:rev119design}) --- and a supervised self-upset study of 500 trials in which the pins flagged all 25 fatal upsets, with a discriminating test of the canary (Section~\ref{sec:selfprot}); and a bare-metal supervisor in the processing system that acts on the pins and re-loads the logic through the PCAP, which recovered every fatal upset it saw on the board (6 of 6, Section~\ref{sec:pssup}). This combination, not the code, is the contribution the thesis defends.
   \item An audit of the design and of its own measurements (Section~\ref{sec:audit}): eleven RTL defects, among them a mis-correction mechanism captured on silicon and a watchdog that synthesis removed (both fixed in Rev.~1.17); and the withdrawal of every result whose verdict could not fail.
   \item An event-level coverage model with detection, outcome classes and baselines, and a first-order break-even of the second dimension against its own logic (Section~\ref{sec:coverage2}): at $S=2$ the code corrects 99.88\,\% of the static single-particle events of the CERN~2018 data, 3.07\,\% more than ECC-only repair and 0.69\,\% more than a SEM-class enhanced repair; the gain over the latter is not established to outweigh the extra logic.
+  \item A measured head-to-head with the vendor's SEM controller v4.1 (enhanced repair and repair) on the same board, rows and replay events, with JTAG adjudication and pre-registered predictions (Section~\ref{sec:semh2h}): equal on single-bit upsets, more multi-bit replay events corrected than enhanced repair (none fewer), ten times faster per frame, about six times larger, and beaten by enhanced repair on two declared capacity cases.
 \end{enumerate}
 An earlier draft listed here a ``diagnosis of the fault injector's ICAP/ECC limitation''. That
 diagnosis was wrong (Section~\ref{sec:diagnosis}): the injector plants exactly the pattern it is
@@ -295,12 +307,14 @@ two-bit \emph{adjacent} errors, using frame-level CRCs held in block RAM) and \e
 number of bits, by fetching the whole frame from external SPI flash). Enhanced repair therefore
 already corrects the class this thesis identifies as dominant in the CERN data --- two adjacent
 bits in a frame. Table~\ref{tab:sem} sets the two side by side from the vendor's document and this
-project's reports. \textbf{The SEM controller was not built or run in this work}; nothing in the
-table is a measured comparison, and the resource figures are not like for like.
+project's reports; the resource figures in its upper rows are not like for like. The controller
+was later built and run on the same board and lists (Section~\ref{sec:semh2h},
+Table~\ref{tab:semh2h}); the last row of the table summarises that measurement.
 
 \begin{table}[h]\centering\footnotesize
-\caption{The vendor's SEM controller (from PG036 v4.1~\cite{sem}) and this design. Not a measured
-comparison: the SEM controller was not built here.}
+\caption{The vendor's SEM controller (from PG036 v4.1~\cite{sem}) and this design. All rows but the
+last are from the product guide and this project's reports, not measured side by side; the last
+row is the measured head-to-head of Section~\ref{sec:semh2h}.}
 \label{tab:sem}
 \begin{tabular}{@{}p{2.6cm}p{5.9cm}p{6.1cm}@{}}
 \toprule
@@ -311,7 +325,8 @@ Reference data & frame CRCs in block RAM (enhanced repair); golden frames in SPI
 Resources & Zynq-7000, complete solution without optional features: 509 LUT, 361 FF, 3 RAMB18. XC7Z010 with all optional features: 863 LUT, 681 FF, 3 RAMB18 $+$ 2 RAMB36. Post-synthesis, ``for budgetary purposes'', controller plus example design & scrubber wrapper without test logic, out-of-context synthesis (Rev.\,1.10): 2911 LUT, 2577 FF, 20 block-RAM tiles. Whole test design, $S=2$, $G=64$ (Rev.\,1.12): 3289 LUT, 3114 FF, 20 tiles; $S=4$: 4005 LUT, 37 tiles. Rev.\,1.19d with watchdog, canary and pins: 4725 LUT (test), 5488 LUT ($S=4$) \\
 Own failure rate & about 7\,FIT, stated as an upper bound & first-order estimate only (Section~\ref{sec:field119}); 25 of 299 essential-bit upsets of the design were fatal to it on Rev.\,1.19d, all 25 reported by its pins (Section~\ref{sec:selfprot}) \\
 Known to mis-correct & not examined here & yes, in one captured case (Section~\ref{sec:audit}); fix on silicon from Rev.\,1.17, zero-syndrome frames remain \\
-Detects own failure & no mechanism described & watchdog, canary, HEARTBEAT/SELF\_FAULT pins (Section~\ref{sec:rev119design}); recovery by a PS supervisor through the PCAP (Section~\ref{sec:pssup}) \\
+Detects own failure & no mechanism described & watchdog, canary, HEARTBEAT/SELF\_FAULT pins (Section~\ref{sec:rev119design}); recovery by a PS supervisor through the PCAP (Section~\ref{sec:pssup}) \\ \midrule
+Measured, same board and rows (Section~\ref{sec:semh2h}) & enhanced repair / repair: list~B 171/171 each; capacity 36/36 / 18/36; replay 286/297 / 272/298; 604\,$\mu$s per frame; core 539 / 349 LUT & Rev.~1.19d: list~B 172/172; capacity 30/36 (two cases fail, declared); replay 295/298; 56\,$\mu$s; \code{scrubber\_ip} 3{,}327 LUT \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -324,8 +339,9 @@ corrects 635, which is 127 events in 18{,}507, or 0.69\,\% (95\,\% interval 0.57
 frames it leaves are undetected, where the vendor's CRC would flag them. The honest position is
 that this design costs several times the logic and block RAM of the vendor's controller, corrects
 a somewhat wider class of patterns in the data it was designed from, by a first-order estimate
-does not clearly repay that logic against enhanced repair, has not been compared with it on a
-board, and had defects (Section~\ref{sec:audit}) that a product would not ship with; Rev.~1.19d fixes those found, and the zero-syndrome class remains.
+does not clearly repay that logic against enhanced repair, measured on a board corrects more
+multi-bit replay events than enhanced repair but not its adjacent-pair capacity cases
+(Section~\ref{sec:semh2h}), and had defects (Section~\ref{sec:audit}) that a product would not ship with; Rev.~1.19d fixes those found, and the zero-syndrome class remains.
 
 \paragraph{Other scrubbers.} Stoddard \emph{et al.}\ demonstrated high-speed PCAP-based
 scrubbing on the Zynq-7000~\cite{stoddard} and later published a hybrid approach to configuration
@@ -2881,9 +2897,10 @@ through the data.
 
 It remains a model. It is Python run on another device's upset map; no simulator and no board
 stand behind it; its fidelity to the RTL rests on the audit's reading of the decision table and
-on the one silicon capture of Section~\ref{sec:audit}, which it reproduces; and the SEM
-controller was not built --- its row is the documented capability applied to the data, with no
-mis-repair assumed.
+on the one silicon capture of Section~\ref{sec:audit}, which it reproduces; and its SEM row is the
+documented capability applied to the data, with no mis-repair assumed. (The controller was later
+measured on the board, Section~\ref{sec:semh2h}: on the replayed events this rule predicted SEM's
+verdict on every event.)
 
 \begin{table}[h]\centering
 \caption{Coverage model, second version: CERN~2018 (XC7Z020), static configuration bits,
@@ -3075,9 +3092,11 @@ of them is generalised.
   41\,s; a cluster radius of one bit instead of three changes the event count by ten and no
   conclusion. The earlier replay of beam events on silicon does not confirm it
   (Section~\ref{sec:selfupset}).
-  \item \textbf{No measured comparison with the vendor's controller.} The SEM controller was not
-  built. Its row in the coverage table is its documented capability applied to the data; its
-  size in the reliability estimate is a figure from the product guide, post-synthesis and ``for
+  \item \textbf{The comparison with the vendor's controller is partial.} SEM v4.1 was built and
+  run on the same board and lists (Section~\ref{sec:semh2h}), but with its own injection port, so
+  its detection latency is not measured, and the fatal fraction of its own bits was not measured.
+  Its row in the coverage table remains its documented capability applied to the data; its size
+  in the reliability estimate is a figure from the product guide, post-synthesis and ``for
   budgetary purposes'', scaled by this design's essential-bit density.
   \item \textbf{The reliability estimate is first-order and its inputs are soft.} Essential bits
   measured on one build and apportioned by an assumption; a fatal fraction from runs graded weak,
@@ -3437,6 +3456,103 @@ hit-storm flag 128\,ms after the upset, and bit \code{0x40148A} w13 b19 did the 
 canary running (3 of 3). Its threshold and latency under a controlled test remain open; a revised
 counting rule and a test build with a low threshold are in progress as Rev.~1.20.
 
+\section{Head-to-head with the vendor's SEM controller}
+\label{sec:semh2h}
+
+Until this point the comparison with the vendor's controller was the model of
+Section~\ref{sec:coverage2} (99.19\,\% of events for a SEM-class enhanced repair) and the product
+guide's figures (Table~\ref{tab:sem}). On 27~November 2026 the SEM controller v4.1~\cite{sem} was
+built and run on the same Zybo Z7-10 in two configurations, \emph{enhanced repair} (SEM\_ER) and
+\emph{repair} (SEM\_R), on the same rows and events as the scrubber's Rev.~1.19d record run. The
+scrubber's figures below are those of its own runs (Sections~\ref{sec:rec_corr}
+and~\ref{sec:replaymodel}); the scrubber was not re-run for this comparison.
+
+\paragraph{Method.} Each upset was planted with SEM's own injection port while SEM was held in
+Idle; SEM was then put in Observation and left until it reported. A row or event counts as
+corrected only if SEM reports it corrected \emph{and} the JTAG readback that follows is clean
+under the SEM build's readback mask; landing is SEM's own report (every planted bit named) or, for
+an uncorrectable event, the residue in the readback. The prediction for every row and event was
+written before the run, from the SEM rule of the coverage model (one bit per frame, or for
+enhanced repair two adjacent bits in a frame). Three facts of the method were found on silicon.
+SEM's injection command addresses a frame by its \emph{linear} frame address, counted in the
+frame order of the bitstream including the two pad frames per row; with that layout eight
+calibration bits were named exactly by SEM's report (8 of 8) and three of them were adjudicated
+clean by JTAG. SEM~4.1 does not survive a JTAG readback: afterwards it stays in initialisation
+until the device is re-programmed, so every adjudication ends a SEM session and the harness
+re-programs after every readback (a capacity event is planted, read back held, re-programmed,
+re-planted and then corrected). And with SEM's own injection port the error is already flagged
+when Observation starts. In ten minutes of Observation with nothing injected SEM made no
+correction and the readback afterwards was clean. One row of list~B lies in a frame of the SEM
+harness and was dropped (171 rows against the scrubber's 172).
+
+\begin{table}[h]\centering\footnotesize
+\caption{Head-to-head on the same rows and events: the scrubber (Rev.~1.19d test build, record
+run) and the SEM controller v4.1 in enhanced-repair and repair mode, Zybo Z7-10, 26--27~November
+2026. Corrected means reported corrected and clean in the following JTAG readback.
+$k/n$ [Clopper--Pearson 95\,\%].}
+\label{tab:semh2h}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{4.0cm}p{3.6cm}p{3.6cm}p{3.4cm}@{}}
+\toprule
+ & Scrubber (Rev.~1.19d) & SEM\_ER (enhanced repair) & SEM\_R (repair) \\ \midrule
+List~B, planted single bits & 172/172 [97.9, 100] & 171/171 [97.9, 100] & 171/171 [97.9, 100] \\
+Last-column set, 7 events $\times$ 10 & 70/70 & 70/70 [94.9, 100] & 70/70 [94.9, 100] \\
+Capacity A--H, 3 repeats (36 runs) & 30/36 (capE\_p0, capG\_p0 fail, declared, no wrong bit) & \textbf{36/36} [90.3, 100] & 18/36 [32.9, 67.1] \\
+Replay, $\le 1$ bit per frame & 271/271 (ER set), 270/270 (R set) & 271/271 & 270/270 \\
+Replay, $\ge 2$ bits in a frame & 22/25, 23/26 & 14/25 [34.9, 75.6] & 0/26 [0, 13.2] \\
+Replay, all planted & 295/298 [97.1, 99.8] & 286/297 [93.5, 98.1] & 272/298 [87.5, 94.2] \\
+Replay, controller stopped (HUNG) & 0 & 2 & 4 \\
+Correction after detection & 56\,$\mu$s median, 76 max & 604\,$\mu$s per frame; 2.7--17.4\,ms for an adjacent 2-bit pair & 604\,$\mu$s per frame; gives up on a 2-bit frame in about 25\,$\mu$s \\
+Detection & 1.8\,ms median (scan) & not comparable (flag set at start: 5.5\,$\mu$s) & same \\
+Core LUT / FF & 3{,}327 / 2{,}552 (\code{scrubber\_ip}, injector excluded) & 539 / 531 & 349 / 348 \\
+Block RAM & 39 RAMB18 & 2 RAMB36 $+$ 1 RAMB18 & 3 RAMB18 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Single-bit upsets.} On one upset bit per frame the three are indistinguishable: list~B,
+the last-column set and every replay event with at most one bit per frame were corrected by all
+three, with no false correction on 24 sham and control rows. The differences lie in the
+negatives: SEM corrects bits in the dynamic columns that the scrubber's guard refuses (4 of 4),
+and ignores the four bits under the readback mask, which in the scrubber's run did not land.
+
+\paragraph{Multi-bit events.} On the 296 replay events planted in both arms the scrubber corrects
+every event that SEM\_ER corrects and eight more (CERN events 91, 159, 268, 287, 291, 337, 365 and
+369), all of them with two or more bits in a frame; SEM\_ER corrects no event the scrubber misses.
+SEM\_R corrects none of the 26 events with two bits in a frame: it reports a double error and
+stops, leaving even the single-bit frames of the event. The pre-registered predictions held on
+every event (SEM\_ER 297 of 297, SEM\_R 298 of 298), so the SEM rule of the coverage model is now
+checked on silicon on this replay; the 99.19\,\% of Section~\ref{sec:coverage2} remains a model
+figure on the CERN upset map, and this measurement stands beside it as the main comparison.
+
+\paragraph{A counter-example.} SEM\_ER corrects the two capacity cases the scrubber fails by
+design, capE\_p0 and capG\_p0 (adjacent 2-bit errors in two and four frames of one column), 3 of 3
+times each. Enhanced repair corrects an adjacent pair inside one frame by itself, so it is not
+limited by how many such frames share a column; the 2-D code runs out of capacity on these shapes
+and declares the failure. The price is time: an adjacent pair costs SEM\_ER 2.7--17.4\,ms,
+deterministic per position, instead of 0.6\,ms.
+
+\paragraph{Wrong writes by SEM.} On 4 of the 300 CERN-2018 replay events (SEM\_R: 3) SEM wrote
+6 (5) bits that were not part of the upset, the same 5 in both modes. In each case three or more
+upset bits in one frame had the same ECC syndrome as a single neighbouring bit (the syndrome is
+linear in bit position, and an odd-weight error passes the overall parity check), so SEM
+``corrected'' that bit, as its own monitor report shows (\code{SED OK}, followed by the frame, word
+and bit it flipped), before its CRC check declared the event uncorrectable. The JTAG readbacks show
+the planted residue plus exactly the bit SEM names, under the build's mask; none of these bits was
+planted. The 2-D scrubber wrote no wrong bits on the same events.
+
+\paragraph{Time and size.} SEM corrects one frame in about 604\,$\mu$s after detecting it, the
+scrubber in 56\,$\mu$s. Detection latency is not compared: SEM's 5.5\,$\mu$s is measured from the
+command that enters Observation with the error already flagged by its injection, not a scan
+latency, while the scrubber's 1.8\,ms is the time from releasing an upset to its capture by the
+scan. On size the comparison is plain: the SEM core is about six times smaller than the scrubber
+core in LUTs (539 against 3{,}327; repair mode about ten times) and uses a fraction of its block
+RAM. The scrubber's case is therefore not its size but the coverage of multi-bit events, the
+absence of wrong writes in its arm, a correction about ten times faster, and the self-protection
+of Section~\ref{sec:selfprot}, which the vendor's controller does not describe. Whether that repays
+the logic remains open: the fatal fraction of SEM's own bits was not measured, so the break-even
+of Section~\ref{sec:coverage2} still lacks its SEM input.
+
 \section{Limits of the round}
 \label{sec:lim119}
 
@@ -3466,9 +3582,10 @@ counting rule and a test build with a low threshold are in progress as Rev.~1.20
   verdicts rest on the injector's readback. Its timing slack, $+0.055$\,ns as routed for the
   record run, is $+0.267$\,ns after the re-placement that is now the prod build (list~A 172/172).
   S4G64 has run on silicon on list~A and the last column only (Section~\ref{sec:rec_open}).
-  \item \textbf{SEM is modelled, not measured.} The 99.19\,\% for a SEM-class repair is a model
-  figure. A measured comparison with the vendor's controller on the same board and lists is
-  prepared but not built.
+  \item \textbf{SEM comparison partial.} The 99.19\,\% for a SEM-class repair remains a model
+  figure; the measured comparison on the same board and lists (Section~\ref{sec:semh2h}) covers
+  correction, correction time and size, not detection latency or the fatal fraction of SEM's own
+  bits.
 \end{itemize}
 
 \chapter{Conclusions and Future Work}
@@ -3562,6 +3679,20 @@ code whose interleave is matched to the measured frame pairing, with a small adv
 vendor's enhanced repair on one MBU-rich data set, at several times the logic, and with residual
 errors that are silent where the vendor's are flagged.
 
+The vendor's controller was then measured instead of modelled (Section~\ref{sec:semh2h}). Built
+in enhanced-repair and repair mode on the same board and run on the same rows, it is
+indistinguishable from the scrubber on single-bit upsets (171/171 in both modes against
+172/172). On the 296 replayed beam events planted in both arms the scrubber corrects every event
+enhanced repair corrects and eight more, all with two or more bits in a frame (22/25 against
+14/25; repair mode 0/26), and no event the other way; the model's SEM rule predicted every SEM
+verdict. Enhanced repair is the better code on one shape: adjacent pairs in several frames of a
+column, where it corrected capE\_p0 and capG\_p0, which the scrubber fails by design (36/36
+against 30/36), at 2.7--17.4\,ms per pair. The scrubber corrects a frame in 56\,$\mu$s against
+about 604\,$\mu$s; detection latencies are not comparable with SEM's injection. The SEM core is
+about six times smaller (539 against 3{,}327 LUTs), so the scrubber's case rests on multi-bit
+coverage, no wrong write in its arm, speed and self-protection, not on size; whether that repays
+the logic is still not established.
+
 The limit that earlier drafts left to a host script --- upsets in the scrubber's own fabric --- is
 where the last round moved the work (Chapter~\ref{ch:rev119}). Rev.~1.19d merges the fixes of the
 audit and adds a triplicated watchdog with escalation, a fabric canary and two pins to the
@@ -3584,8 +3715,8 @@ for one stalling bit whose hang only the pins report; the fix is in progress. Am
 layers, the safe-state encoding still has no evidence in either direction, and the hit-storm flag
 has fired on silicon in self-upset trials but its threshold has not been demonstrated, since a
 burst cannot reach it. The S4G64 build of Rev.~1.19d corrected 172 of 172 upsets of list~A on
-silicon (Section~\ref{sec:rec_open}). A comparison with the SEM controller on a board and a beam test of
-this implementation are not part of this work (Section~\ref{sec:threats}).
+silicon (Section~\ref{sec:rec_open}). A beam test of this implementation is not part of this
+work (Section~\ref{sec:threats}).
 
 \section{Future work}
 \begin{itemize}[leftmargin=1.6em]
@@ -3596,9 +3727,9 @@ this implementation are not part of this work (Section~\ref{sec:threats}).
   sweep, its fire count cleared only after several completed sweeps and the hold-off per grant
   bounded, so that the stalling bit \code{0x40169C} word~78 bit~4 is bounded and escalates; and a
   hit-storm counting rule, with a low-threshold test build, that a controlled test can trigger.
-  \item Build the SEM controller (enhanced repair) on the same board and run it on the same lists
-  and replay events, measuring for both scrubbers the correction and the fatal fraction of their
-  own bits; these are the inputs the break-even of Section~\ref{sec:coverage2} lacks.
+  \item Complete the SEM comparison of Section~\ref{sec:semh2h}: the fatal fraction of the SEM
+  controller's own bits on the same board, its detection latency with upsets injected
+  independently of it; the first is the input the break-even of Section~\ref{sec:coverage2} still lacks.
   \item A per-frame signature (a CRC, for instance), or a parity mismatch allowed to raise an
   event without an ECC flag, so that the zero-syndrome patterns are detected and every write can
   be verified.

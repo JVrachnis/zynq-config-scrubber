@@ -2711,7 +2711,8 @@ Open after the 27/11 follow-up (22.7) and board session 2 (22.8):
 3. On-chip recovery: the bare-metal PS supervisor runs on silicon (22.8), but
    on small n (6/6 fatals recovered, CP 54-100 %); a larger PS-supervised block on
    Rev. 1.20; the PL image is loaded into DDR by JTAG (boot from SD open).
-4. A measured SEM IP comparison (prepared, not built).
+4. A measured SEM IP comparison (done 27/11 for correction, time and size, see 22.9;
+   open: SEM's own fatal fraction and its detection latency with independent injection).
 5. Targeted repeat of 0x4015A1 w55 b17 (BLIND in S5, healed in 22.8).
 Closed on 27/11: S4G64 on silicon; the two rc=2 JTAG comparisons; the S8_02 idle
 check; the replay model on the r119d log. Closed on 27/11 afternoon (22.8):
@@ -2848,3 +2849,64 @@ IDLE_QUIET (pc_moves 30, changes 0).
   targeted ones, 6/6 recovered (Clopper-Pearson 95 % 54-100 %; 4/4 alone 40-100 %).
   A larger PS-supervised block is planned on Rev. 1.20. Recovery time ~0.47 s,
   ten times shorter than the host's JTAG re-program (4.3-4.7 s).
+
+### 22.9 SEM IP head-to-head, 27/11 (`campaign/2026-11-27_sem_h2h/README.md`)
+
+SEM IP v4.1 built twice, enhanced repair (SEM_ER) and repair (SEM_R), and run on
+the same Zybo Z7-10 on the same rows and events as the scrubber's record run
+(the scrubber was not re-run; its figures are those of 22.3/22.4). Criteria and
+predictions written before the campaign (PLAN §8 P1-P5; predictions from the
+coverage model's SEM rule).
+
+* **Method.** Upsets planted with SEM's own injection port in Idle, then
+  Observation until SEM reports. A row/event counts as corrected only if SEM
+  says CORRECTED **and** the following JTAG readback is clean under the SEM
+  build's .msk. Found on silicon: (a) SEM's injection command takes the
+  *linear* frame address (FDRI frame order incl. the 2 pad frames per row);
+  calibration 8/8 by SEM's own report, 3/3 JTAG-clean; (b) SEM 4.1 does not
+  survive `readback_hw_device` (stays in initialisation until reprogrammed), so
+  the harness reprograms after every readback (capacity events: plant, held
+  readback, reprogram, re-plant, correct, readback); (c) with SEM's injection
+  the error is already flagged when Observation starts. 600 s idle in
+  Observation: 0 corrections, readback clean. 1 list-B row lies in a SEM-harness
+  frame and was dropped (171 vs 172).
+
+| campaign | scrubber r119d_test | SEM_ER | SEM_R |
+|---|---|---|---|
+| list B, planted single bits | 172/172 [0.979, 1] | 171/171 [0.979, 1] | 171/171 [0.979, 1] |
+| last column 7x10 | 70/70 | 70/70 [0.949, 1] | 70/70 [0.949, 1] |
+| capacity A-H x3 (36 runs) | 30/36 (capE_p0, capG_p0 fail, declared, no wrong bit) | **36/36** [0.903, 1] | 18/36 [0.329, 0.671] |
+| replay, <=1 bit/frame | 271/271 (ER set) / 270/270 (R set) | 271/271 | 270/270 |
+| replay, >=2 bits/frame | 22/25 / 23/26 | 14/25 [0.349, 0.756] | 0/26 [0, 0.132] |
+| replay, all planted | 295/298 [0.971, 0.998] | 286/297 [0.935, 0.981] | 272/298 [0.875, 0.942] |
+| replay HUNG | 0 | 2 | 4 |
+| correction after detection | 56 us median, 76 max | 604 us/frame; 2.7-17.4 ms adjacent pair | 604 us; gives up on a DED in ~25 us |
+| detection | 1.8 ms median (scan) | not comparable (5.5 us, flag pre-set) | same |
+| core LUT / FF / BRAM | scrubber_ip 3,327 / 2,552 / 39 RAMB18 | 539 / 531 / 2 RAMB36 + 1 RAMB18 | 349 / 348 / 3 RAMB18 |
+
+* **Multi-bit events.** On the 296 replay events planted in both arms the
+  scrubber corrects every event SEM_ER corrects plus 8 (CERN_91, 159, 268, 287,
+  291, 337, 365, 369), all >=2 bits/frame; SEM_ER corrects none the scrubber
+  misses (P3 holds on the replay). SEM_R corrects no event with a 2-bit frame
+  (DED -> stops, leaving even the 1-bit frames of the event).
+* **Model.** Prediction agreement SEM_ER 297/297, SEM_R 298/298: the coverage
+  model's SEM rule holds on this replay. The 99.19 % (21) stays a model figure
+  on the CERN map; this measurement replaces it as the main comparison.
+* **Counter-example (P3).** SEM_ER corrects capE_p0 and capG_p0 (adjacent 2-bit
+  errors in 2 / 4 frames of one column), which the 2-D code fails by design:
+  enhanced repair fixes each adjacent pair inside its frame alone, so it is not
+  limited by how many such frames share a column. Cost: 2.7-17.4 ms per pair.
+* **SEM wrong writes (miscorrection).** On 4 of 300 replay events (SEM_R: 3)
+  SEM wrote 6 (5) bits that were not part of the upset, the same 5 in both
+  arms: three or more upset bits in one frame had the same ECC syndrome as a
+  single neighbouring bit, so SEM "corrected" that bit, as its own report shows
+  (`SED OK PA .. WD .. BT .. COR`), before its CRC check declared the event
+  uncorrectable (`FC 60`). Evidence: `campaign/2026-11-27_sem_h2h/WRONGBITS.md`.
+  Scrubber on the same events: 0 wrong bits.
+* **Time, size.** Correction 56 us vs ~604 us per frame. Detection latency not
+  comparable (SEM's 5.5 us is from Enter-Observation with the error already
+  flagged; the scrubber's 1.8 ms is release -> capture by the scan). SEM is ~6x
+  smaller (SEM_R ~10x). The scrubber's case: multi-bit coverage, zero wrong
+  writes, ~10x faster correction, self-protection - not size.
+* **Open.** SEM's own fatal fraction (the break-even input of 21.6), its
+  detection latency with injection independent of SEM.

@@ -1,0 +1,7 @@
+readback /home/jvra/Unipi/thesis-extras/sem-ip/campaign/2026-11-27_h2h/R_LK_rep1_capEprime_p1_full.bin: 520453 words (5153.00 frames); bit sha256 2691b72524e190c9
+alignment candidates (score %, pad words): [(100.0, 101), (39.4, 0), (32.48, 99)]
+vs bitstream under .msk: 3 differing bits in 2 frames
+   by (half,col): 0/52:3
+   FAR 0x001A06 word  76 xor 0x00030000  [INT]
+   FAR 0x001A08 word  62 xor 0x00001000  [INT]
+EXPECT FAILED: expected-but-absent []  unexpected [('0x1a06', 76, '0x30000'), ('0x1a08', 62, '0x1000')] (2 words)

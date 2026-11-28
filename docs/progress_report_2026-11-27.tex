@@ -68,6 +68,11 @@ after a test block showed 0 differing configuration bits.
   and recovered every fatal upset it saw through PCAP (6/6, 463--477\,ms, 0 false actions), so
   detection and recovery are both on-chip; the re-placed prod build ($+0.267$\,ns) passed list~A
   (172/172) and is now the prod build (Section~\ref{sec:board2}).
+\item \textbf{SEM IP head-to-head (27 November):} the vendor's SEM IP v4.1 (enhanced repair and
+  repair) ran on the same board, rows and replay events. All corrected every single-bit upset; on
+  replay events with $\ge2$ bits in a frame the scrubber corrected 22/25 against 14/25 (enhanced
+  repair) and 0/26 (repair); enhanced repair corrected two capacity cases the scrubber fails by design;
+  SEM is about $6\times$ smaller (Section~\ref{sec:semh2h}).
 \end{itemize}
 
 All results are from fault injection through an on-chip AXI injector, adjudicated by independent
@@ -209,7 +214,7 @@ Re-evaluating with the decision table the RTL implements gives 300/300 agreement
 98.8\,\%; the stored labels give 275/300), including the 3 events that fail.
 
 \textbf{Coverage (model, CERN~2018 events, static bits, $S=2$).} 2-D code 99.88\,\%, Frame-ECC alone
-96.81\,\%, SEM-style repair 99.19\,\%. $S=4$ adds nothing over $S=2$, and 23 events go undetected, so a
+96.81\,\%, SEM-style repair 99.19\,\% (model; measured comparison in Section~\ref{sec:semh2h}). $S=4$ adds nothing over $S=2$, and 23 events go undetected, so a
 ``100\,\%'' claim has been withdrawn. The replay validates the correction logic, not the model's
 assumptions about event windows and geometry.
 
@@ -275,6 +280,48 @@ available in the project data.
   JTAG adjudication path now compares by itself (0 bits), and the idle check reads quiet.
 \end{itemize}
 
+\section{SEM IP head-to-head, 27 November}\label{sec:semh2h}
+
+The SEM IP v4.1 was built in enhanced-repair (ER) and repair (R) mode and run on the same Zybo Z7-10,
+on the same rows and replay events as the Rev.~1.19d record run (the scrubber was not re-run).
+Upsets were planted with SEM's own injection port; a row counts as corrected only if SEM reports it
+\emph{and} the next JTAG readback is clean under the SEM build's mask; predictions were written
+before the run. Found on silicon: SEM's injection takes a linear frame address (bitstream frame
+order including pad frames; calibration 8/8), and SEM 4.1 does not survive a JTAG readback, so the
+board is reprogrammed after every readback.
+
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}Lp{3.3cm}p{3.3cm}p{2.8cm}@{}}
+\toprule
+ & Scrubber Rev.~1.19d & SEM ER & SEM R \\
+\midrule
+List B, single bits & 172/172 & 171/171 & 171/171 \\
+Last column 7$\times$10 & 70/70 & 70/70 & 70/70 \\
+Capacity A--H $\times$3 & 30/36 (capE\_p0, capG\_p0 declared) & \textbf{36/36} & 18/36 \\
+Replay, $\le1$ bit/frame & 271/271 $\cdot$ 270/270 & 271/271 & 270/270 \\
+Replay, $\ge2$ bits/frame & 22/25 $\cdot$ 23/26 & 14/25 & 0/26 \\
+Replay, all planted & 295/298 & 286/297 & 272/298 \\
+Correction after detection & 56\,$\mu$s median & 604\,$\mu$s/frame; 2.7--17.4\,ms adjacent pair & 604\,$\mu$s \\
+Core LUT / FF & 3{,}327 / 2{,}552 & 539 / 531 & 349 / 348 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+On the 296 replay events planted in both arms the scrubber corrects every event ER corrects plus 8,
+all with two or more bits in a frame; ER corrects none the scrubber misses, and R stops at the first
+double error. The pre-registered predictions held on every event (ER 297/297, R 298/298), so the SEM
+rule of the coverage model holds on this replay; the 99.19\,\% stays a model figure. Counter-example:
+ER corrects capE\_p0 and capG\_p0 (adjacent 2-bit errors in several frames of one column), which the
+2-D code fails by design, because enhanced repair fixes each such frame alone. Detection latency is
+not comparable: SEM's 5.5\,$\mu$s is measured from Enter-Observation with the error already flagged,
+the scrubber's 1.8\,ms is scan-based. On 4 of 300 CERN-2018 replay events (R: 3) SEM wrote 6 (5)
+bits that were not part of the upset: three or more upset bits in one frame had the same ECC
+syndrome as a single neighbouring bit, so SEM ``corrected'' that bit, as its own report shows, before
+its CRC check declared the event uncorrectable; the 2-D scrubber wrote no wrong bits on the same
+events. SEM is about $6\times$ smaller (R about $10\times$): the scrubber's case is
+multi-bit coverage, no wrong writes, faster correction and self-protection, not size.
+
 \section{Position against related work}
 
 The contribution is a self-checking scrubber demonstrated on silicon, not the 2-D code itself. A
@@ -320,8 +367,8 @@ argument is limited to 28\,nm 7-series devices and heavy-ion or space environmen
   BRAM contents are not in the essential-bit population.
 \item \textbf{Builds not fully covered.} S4G64 has run on list~A and the last column only; the prod
   build (re-placed, $+0.267$\,ns, list~A 172/172) cannot be JTAG-adjudicated.
-\item \textbf{SEM comparison is modelled.} The 99.19\,\% for SEM-style repair is a model figure; a
-  measured comparison with the real SEM IP on the same board and lists is prepared but not yet built.
+\item \textbf{SEM comparison is partial.} Correction, correction time and size were measured
+  (Section~\ref{sec:semh2h}); SEM's detection latency and the fatal fraction of its own bits were not.
 
 \end{itemize}
 
@@ -334,8 +381,8 @@ The remaining work is one RTL revision with its board validation, and one extens
   sweeps, bounded grant hold-off) and a hit-storm counting rule with a low-threshold test build; then
   re-test the stalling bit and the flag on the board, with a larger PS-supervised self-upset block.
 \item The PS supervisor extension is done (Section~\ref{sec:board2}). The measured head-to-head with
-  the Xilinx SEM IP (enhanced repair and repair modes) on the same board and lists is built and running
-  on the board; Rev.~1.20 (watchdog and hit-storm fixes, passing in simulation) follows on silicon.
+  the Xilinx SEM IP (enhanced repair and repair modes) on the same board and lists is done
+  (Section~\ref{sec:semh2h}); Rev.~1.20 (watchdog and hit-storm fixes, passing in simulation) follows on silicon.
 \end{enumerate}
 
 \end{document}

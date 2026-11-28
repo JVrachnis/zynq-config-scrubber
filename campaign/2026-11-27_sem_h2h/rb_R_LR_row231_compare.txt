@@ -1,0 +1,7 @@
+readback /home/jvra/Unipi/thesis-extras/sem-ip/campaign/2026-11-27_h2h/rb_R_LR_row231.bin: 520453 words (5153.00 frames); bit sha256 2691b72524e190c9
+alignment candidates (score %, pad words): [(100.0, 101), (39.4, 0), (32.48, 99)]
+vs bitstream under .msk: 4 differing bits in 2 frames
+   by (half,col): 1/53:4
+   FAR 0x401A9C word  81 xor 0x30000000  [CLB]
+   FAR 0x401A9D word  81 xor 0x18000000  [CLB]
+EXPECT FAILED: expected-but-absent []  unexpected [('0x401a9c', 81, '0x30000000'), ('0x401a9d', 81, '0x18000000')] (2 words)

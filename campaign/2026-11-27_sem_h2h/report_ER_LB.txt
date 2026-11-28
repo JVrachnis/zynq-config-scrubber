@@ -1,0 +1,16 @@
+== ER_LB: rows in list 204, run 204
+  colend      verdicts {'CORRECTED': 30}  corrected&clean 30/30 [0.884, 1.000]  landing-by-claims 30/30
+  ctrl        verdicts {'CTRL_OK': 8}  corrected&clean 0/0 [0.000, 1.000]  landing-by-claims 0/0
+  neg_masked  verdicts {'MISSED': 4}  corrected&clean 0/4 [0.000, 0.602]  landing-by-claims 0/4
+  neg_refuse  verdicts {'CORRECTED': 4}  corrected&clean 4/4 [0.398, 1.000]  landing-by-claims 4/4
+  self        verdicts {'SKIP_SELF': 1}  corrected&clean 0/0 [0.000, 1.000]  landing-by-claims 0/0
+  sham        verdicts {'SHAM_OK': 16}  corrected&clean 0/0 [0.000, 1.000]  landing-by-claims 0/0
+  single      verdicts {'CORRECTED': 101}  corrected&clean 101/101 [0.964, 1.000]  landing-by-claims 101/101
+  w50ecc      verdicts {'CORRECTED': 30}  corrected&clean 30/30 [0.884, 1.000]  landing-by-claims 30/30
+  w50hclk     verdicts {'CORRECTED': 10}  corrected&clean 10/10 [0.692, 1.000]  landing-by-claims 10/10
+  ALL injected: corrected&clean 175/179 [0.944, 0.994]
+  prediction (pre-registered SEM_ER): C 179 U 0; agreement 175/179; pred C but not corrected: ['row36:neg_masked', 'row39:neg_masked', 'row136:neg_masked', 'row195:neg_masked']; pred U but corrected: []
+  latency from Enter-Observation: detection n=175 median 5.5 p95 5.6 max 5.6; first correction done n=175 median 609.2 p95 609.8 max 609.9; first-frame correction duration n=175 median 603.8 p95 604.3 max 604.3 (us)
+  UNCORRECTABLE 0; MISSED 4; HUNG 0; CORRECTED but readback dirty 0
+  readbacks with wrong (unplanted) bits: 0 []
+  sham/ctrl: 24 rows, false corrections 0

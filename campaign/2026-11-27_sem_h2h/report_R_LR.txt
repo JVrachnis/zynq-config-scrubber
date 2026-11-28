@@ -1,0 +1,8 @@
+== R_LR: rows in list 655, run 300
+  event       verdicts {'CORRECTED': 272, 'HUNG': 5, 'NOTPLANTED': 1, 'UNCORRECTABLE': 22}  corrected&clean 272/298 [0.875, 0.942]  landing-by-claims 272/298
+  ALL injected: corrected&clean 272/298 [0.875, 0.942]
+  prediction (pre-registered SEM_R): C 272 U 26; agreement 298/298; pred C but not corrected: []; pred U but corrected: []
+  latency from Enter-Observation: detection n=272 median 5.4 p95 5.6 max 5.6; first correction done n=272 median 609.2 p95 609.8 max 609.9; first-frame correction duration n=272 median 603.7 p95 604.3 max 604.4 (us)
+  UNCORRECTABLE 22; MISSED 0; HUNG 4; CORRECTED but readback dirty 0
+  readbacks with wrong (unplanted) bits: 3 [('CERN_204_f4_b21_p0', "clean=0 planted=21 residual=19 wrong=1 wrong_list=['0x001BA2:73:15(planted-frame)']"), ('CERN_365_f4_b8_p0', "clean=0 planted=8 residual=6 wrong=2 wrong_list=['0x00199C:44:31(planted-frame)', '0x00199D:44:26(planted-frame)']"), ('CERN_369_f4_b8_p0', "clean=0 planted=8 residual=6 wrong=2 wrong_list=['0x001BA2:78:31(planted-frame)', '0x001BA3:78:26(planted-frame)']")]
+  sham/ctrl: 0 rows, false corrections 0

@@ -1,0 +1,15 @@
+name: SEM_ER
+revision: sem-ip-20261127   (repo /home/jvra/Unipi/thesis-extras/sem-ip, branch )
+archived: 2026-11-27 10:37:49   bitstream mtime: 2026-11-27 10:31:07
+tool: vivado v2025.2 (64-bit)
+bit_payload_sha256: e6369cb6f7ba15b2dee7d236c596ffdcd451d71ec4430cafd0afe96a378e0570
+maps: ok (payload identical to SEM_ER.bit)
+wns: 0.509
+files:
+  0240932fbb3dd4e8d18a88113684788b6e0a147c12e6541dc38537ebe6cf9448  SEM_ER.bit
+  4f241dd990301c9e3461700f0688cbb3b6e7475f80e8bf4e273b065dab24bd69  SEM_ER.ebd.xz
+  e855cfa435b909f3bf2f136c87c03d964f0ee09a0254ca3e4dadc59348d3b863  SEM_ER.ll.xz
+  08188d3aca1424308c3847748d16aff220367bf9f4e6c1f56e5038f71ebcdec6  SEM_ER.msk
+  2d604040a98bd5f92cd84c6f0706dc073f5d17833bac7f1c2e2a70bf101ee02b  SEM_ER_routed.dcp
+  af01c9f96975a8ab1a49f532a4f5c7124510d648e53976eff6e687b0ea31dd1e  timing_summary.rpt
+  fe360d688bde9ca88724c3ad19a7e547a40ad010bb6ff41942e2d85eda249ef6  utilization.rpt

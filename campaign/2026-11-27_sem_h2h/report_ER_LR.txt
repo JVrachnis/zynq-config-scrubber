@@ -1,0 +1,8 @@
+== ER_LR: rows in list 655, run 300
+  event       verdicts {'CORRECTED': 286, 'HUNG': 4, 'UNCORRECTABLE': 9, 'NOTPLANTED': 1}  corrected&clean 286/297 [0.935, 0.981]  landing-by-claims 286/297
+  ALL injected: corrected&clean 286/297 [0.935, 0.981]
+  prediction (pre-registered SEM_ER): C 286 U 11; agreement 297/297; pred C but not corrected: []; pred U but corrected: []
+  latency from Enter-Observation: detection n=286 median 5.4 p95 5.6 max 5.6; first correction done n=286 median 609.1 p95 609.8 max 18604.4; first-frame correction duration n=286 median 603.8 p95 604.3 max 18599.0 (us)
+  UNCORRECTABLE 9; MISSED 0; HUNG 2; CORRECTED but readback dirty 0
+  readbacks with wrong (unplanted) bits: 4 [('CERN_204_f4_b21_p0', "clean=0 planted=21 residual=19 wrong=1 wrong_list=['0x001BA2:73:15(planted-frame)']"), ('CERN_287_f4_b7_p0', "clean=0 planted=7 residual=3 wrong=1 wrong_list=['0x401B1D:20:31(planted-frame)']"), ('CERN_365_f4_b8_p0', "clean=0 planted=8 residual=6 wrong=2 wrong_list=['0x00199C:44:31(planted-frame)', '0x00199D:44:26(planted-frame)']"), ('CERN_369_f4_b8_p0', "clean=0 planted=8 residual=6 wrong=2 wrong_list=['0x001BA2:78:31(planted-frame)', '0x001BA3:78:26(planted-frame)']")]
+  sham/ctrl: 0 rows, false corrections 0

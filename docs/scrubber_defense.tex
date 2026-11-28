@@ -734,32 +734,33 @@ Claims audit 26 Nov.: 12 overclaimed / unsupported and 13 outdated statements, a
 (Beta quantiles; exact binomial).\par}
 \end{frame}
 
-\begin{frame}{Against the vendor baseline: Xilinx SEM IP (not built here)}
-\vspace{0.15em}
-{\footnotesize
-\begin{tabular}{@{}p{1.9cm}p{5.6cm}p{5.6cm}@{}}
+\begin{frame}{Against the vendor baseline: SEM IP v4.1, measured on the same board}
+{\scriptsize Same Zybo Z7-10, same rows and replay events; SEM planted through its own injection port;
+corrected = SEM reports it \emph{and} the next JTAG readback is clean; predictions pre-registered.\par}
+\vspace{0.2em}
+{\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{3.6cm}p{3.5cm}p{3.3cm}p{3.0cm}@{}}
 \toprule
- & SEM IP v4.1 (vendor figures, PG036) & This design \\ \midrule
-Corrects & \emph{repair}: one bit per frame (ECC); \emph{enhanced repair}: also two-bit
-  \textbf{adjacent} errors (frame CRCs in block RAM); \emph{replace}: any multiplicity, golden
-  frames in external SPI flash
-  & one bit per frame (ECC); a multi-bit frame through the vertical parity if it is the only such
-  frame of its subgroup --- no external storage. Zero-syndrome frames not detected \\[3pt]
-Resources, XC7Z010 & 509 LUT / 361 FF / 3 RAMB18 (no options); 863 / 681 / 3 RAMB18 $+$ 2 RAMB36
-  (all options). Controller $+$ example design, post-synthesis, budgetary
-  & whole Rev.~1.19d design (PS wrapper, AXI, injector, watchdog, canary): 4{,}701 LUT prod,
-  4{,}725 test \\[3pt]
-Own failure rate & $\approx$7 FIT estimated, stated as an upper bound
-  & 8.4\,\% of essential bits fatal (25/299); pins 25/25; 5.2 FIT \\
+ & Scrubber Rev.~1.19d & SEM enhanced repair & SEM repair \\ \midrule
+List B, single bits & 172/172 & 171/171 & 171/171 \\
+Last column, 7$\times$10 & 70/70 & 70/70 & 70/70 \\
+Capacity A--H $\times$3 & 30/36 (E, G declared) & \bad{36/36} & 18/36 \\
+Replay, $\ge$2 bits in a frame & \good{22/25} & 14/25 & 0/26 \\
+Replay, all planted & \good{295/298} & 286/297 & 272/298 \\
+Correction per frame & \good{56\,$\mu$s} & 604\,$\mu$s (pair: 2.7--17.4\,ms) & 604\,$\mu$s \\
+Core LUT / FF & 3{,}327 / 2{,}552 & \good{539 / 531} & 349 / 348 \\
 \bottomrule
 \end{tabular}}
-\vspace{0.5em}
-\begin{itemize}\small
-  \item The adjacent double-bit class that motivates the second dimension is \emph{also} covered by
-        SEM's enhanced repair. What the 2-D code adds by construction: non-adjacent and
-        $\ge$3-bit frames, one per subgroup, without off-chip golden data.
-  \item \bad{No measured comparison exists}: SEM IP was not built or run on this board.
-        Enhanced repair now has a \emph{model} row (next slide); a same-board build is future work.
+\vspace{0.3em}
+\begin{itemize}\scriptsize
+  \item Single bits: \textbf{indistinguishable}. 296 replay events in both arms: scrubber $\supseteq$
+        enhanced repair, \good{+8 events}, all $\ge$2 bits/frame; enhanced repair corrects none the scrubber misses.
+  \item \bad{Counter-example:} enhanced repair corrects capE\_p0/capG\_p0 (adjacent pairs in several frames of
+        a column), each frame alone; the 2-D code fails them by design.
+  \item SEM is \bad{$\sim$6$\times$ smaller}. The scrubber's case: multi-bit coverage, no wrong writes, 10$\times$
+        faster correction, self-protection. Detection latency not comparable (SEM's flag pre-set by its injection).
+  \item Model SEM rule predicted every SEM verdict (297/297, 298/298); 99.19\,\% stays a model figure.
+        \bad{SEM miscorrection:} on 4/300 replay events SEM wrote 6 bits (R: 5) outside the upset (3+ bits mimic one neighbour's syndrome); scrubber 0.
 \end{itemize}
 \end{frame}
 
@@ -805,15 +806,16 @@ SEM-like enhanced repair (model) & 18{,}357 & 99.19 (99.05--99.31) & 0 & 0 & 635
         \good{172/172} [97.9, 100\,\%], beam replay 295/300 with the 3 failures predicted, 31{,}027
         soak injections all corrected, 56\,$\mu$s median correction.
   \item Model and silicon agree on 298/298 replayed events with a verdict; 99.88\,\% stays a \emph{model} figure; ``100\,\%''
-        withdrawn. Scope: 28\,nm 7-series, heavy-ion or space environments.
+        withdrawn. Against SEM IP on the same board: equal on single bits, \good{+8} multi-bit replay events
+        over enhanced repair, 2 capacity cases lost to it, $\sim$6$\times$ the logic. Scope: 28\,nm 7-series.
   \item The verification campaign is itself a contribution: latent RTL defects found by ILA and audit, and a
         self-repair mechanism (the old watchdog) that had to be put \emph{inside} the fault-injection campaign.
   \item Honest limits: fault injection, not beam; one board; watchdog bound and escalation defeated by one
-        stalling bit; hit-storm threshold not demonstrated; on-chip recovery on small $n$; SEM comparison modelled.
+        stalling bit; hit-storm threshold not demonstrated; on-chip recovery on small $n$; SEM measured for correction, time and size only.
 \end{itemize}
 \vfill
 \scriptsize\textbf{Next:} Rev.~1.20 (sweep-based watchdog timer and fire count, bounded hold-off; hit-storm
-rule, low-threshold build) with a larger PS-supervised block; then SEM IP head-to-head on the same board.
+rule, low-threshold build) with a larger PS-supervised block; fatal fraction of SEM's own bits.
 \end{frame}
 
 \begin{frame}[plain]

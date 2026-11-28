@@ -1,0 +1,2 @@
+0240932fbb3dd4e8d18a88113684788b6e0a147c12e6541dc38537ebe6cf9448 addrmode=linear layout={ bit {0 5} word {5 7} minor {12 7} col {19 10} row {29 5} half {34 1} block {35 1} } Fri Nov 27 12:37:26 EET 2026 rows=8
+2691b72524e190c924d528677b2e69cf6fd67e18eb1ba4b4c19525a50d82b736 addrmode=linear layout={ bit {0 5} word {5 7} minor {12 7} col {19 10} row {29 5} half {34 1} block {35 1} } Fri Nov 27 13:41:38 EET 2026 rows=8

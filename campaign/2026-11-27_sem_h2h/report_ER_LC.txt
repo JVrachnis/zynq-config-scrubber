@@ -1,0 +1,8 @@
+== ER_LC: rows in list 70, run 70
+  event       verdicts {'CORRECTED': 70}  corrected&clean 70/70 [0.949, 1.000]  landing-by-claims 70/70
+  ALL injected: corrected&clean 70/70 [0.949, 1.000]
+  prediction (pre-registered SEM_ER): C 70 U 0; agreement 70/70; pred C but not corrected: []; pred U but corrected: []
+  latency from Enter-Observation: detection n=70 median 5.4 p95 5.6 max 5.6; first correction done n=70 median 609.1 p95 609.6 max 609.7; first-frame correction duration n=70 median 603.6 p95 604.1 max 604.1 (us)
+  UNCORRECTABLE 0; MISSED 0; HUNG 0; CORRECTED but readback dirty 0
+  readbacks with wrong (unplanted) bits: 0 []
+  sham/ctrl: 0 rows, false corrections 0

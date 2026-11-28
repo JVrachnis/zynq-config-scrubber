@@ -1,0 +1,37 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Fri Nov 27 23:43:26 2026
+| Host         : fedora running 64-bit Fedora Linux 45 (Workstation Edition)
+| Command      : report_utilization -hierarchical -hierarchical_depth 4 -file /home/jvra/Unipi/thesis-extras/sem-ip/campaign/2026-11-27_h2h/r119d_prod_hier_util.rpt
+| Design       : scrubber_injection_wrapper
+| Device       : xc7z010clg400-1
+| Speed File   : -1
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++----------------------------+----------------------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+|          Instance          |                                Module                                | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++----------------------------+----------------------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+| scrubber_injection_wrapper |                                                                (top) |       4701 |       4641 |       0 |   60 | 4134 |      1 |     39 |          0 |
+|   scrubber_injection_i     |                                                   scrubber_injection |       4701 |       4641 |       0 |   60 | 4134 |      1 |     39 |          0 |
+|     scrubber_wrapper_0     |                              scrubber_injection_scrubber_wrapper_0_0 |       4331 |       4331 |       0 |    0 | 3675 |      1 |     39 |          0 |
+|       inst                 |             scrubber_injection_scrubber_wrapper_0_0_scrubber_wrapper |       4331 |       4331 |       0 |    0 | 3675 |      1 |     39 |          0 |
+|         scrubber           |                  scrubber_injection_scrubber_wrapper_0_0_scrubber_ip |       3327 |       3327 |       0 |    0 | 2552 |      0 |     39 |          0 |
+|         injector           | scrubber_injection_scrubber_wrapper_0_0_Fault_Injection_v1_0_S00_AXI |       1005 |       1005 |       0 |    0 | 1123 |      1 |      0 |          0 |
+|     ps7_0_axi_periph       |                                scrubber_injection_ps7_0_axi_periph_0 |        353 |        294 |       0 |   59 |  426 |      0 |      0 |          0 |
+|       s00_couplers         |                                             s00_couplers_imp_1IZZXEF |        353 |        294 |       0 |   59 |  426 |      0 |      0 |          0 |
+|         auto_pc            |                    scrubber_injection_ps7_0_axi_periph_imp_auto_pc_0 |        353 |        294 |       0 |   59 |  426 |      0 |      0 |          0 |
++----------------------------+----------------------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

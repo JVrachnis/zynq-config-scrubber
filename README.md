@@ -60,6 +60,11 @@ Board session 2 on 27 November (`campaign/2026-11-27_board2/README.md`):
   0 alarms; dead and blind targeted bits recovered in 468 / 464 ms; three-arm block of 70 trials:
   46 healed by the scrubber, 4/4 fatals recovered by the PS (463-477 ms), 0 false actions, 0 host
   reprograms, JTAG readbacks clean. Detection and recovery are now on-chip (small n: 6/6, CP 54-100 %).
+- SEM IP v4.1 head-to-head on the same board and rows (`campaign/2026-11-27_sem_h2h/README.md`,
+  FINDINGS 22.9): single bits 172/172 (scrubber) vs 171/171 (SEM enhanced repair and repair); replay
+  events with >=2 bits/frame 22/25 vs 14/25 (enhanced repair) and 0/26 (repair); enhanced repair
+  corrects the two declared capacity cases the scrubber fails (36/36 vs 30/36); correction 56 us vs
+  ~604 us per frame; SEM is ~6x smaller (539 vs 3,327 LUT).
 - Open: the Rev. 1.20 fixes above; a larger PS-supervised block; boot from SD (the PL image is
   loaded into DDR over JTAG).
 

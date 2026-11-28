@@ -1,0 +1,17 @@
+# Risks (SEM head-to-head) — ranked, with the check that retires each
+
+| # | risk | effect | mitigation / check |
+|---|---|---|---|
+| R1 | **Injection command encodings & physical-address layout are my reading of PG036, not verified** (the IP's templates are encrypted; docs.amd.com pages did not render the table) | every plant lands on the wrong bit, or nothing happens | `SEM_CMD`/`SEM_LAYOUT` isolated in `sem_lib.tcl`; F1 `sem_calibrate.tcl` compares SEM's OWN report with the intended bit + held JTAG readback; campaigns refuse to run without `calib_ok.txt` for the bitstream. Fetch PG036 v4.1 PDF (Error Injection Interface Commands table) before Friday if possible. |
+| R2 | Monitor report format (PA/WD/BT tokens, hex vs decimal) assumed | SEM "claims" column empty/wrong (verdicts do NOT depend on it: they use status pins + JTAG) | raw report logged per row; parser fixed after F1 |
+| R3 | Dynamic frames (AXI-interconnect SRL FIFOs, cols 19–24; proc_sys_reset SRLs) seen by SEM's ECC/CRC | false corrections that rewrite live SRL contents, or a CRC-only "uncorrectable" at idle | F0: 10-min idle must give N_CORR=0; if not, check GLUTMASK default in the bitstream, else report SEM's behaviour as a finding (the scrubber needed a guard for the same columns) and exclude those rows from both arms |
+| R4 | JTAG readback while SEM not truly idle | readback corrupted / SEM sees config-port contention | `sem_rb_prep` requires observation=0 & correction=0 and a stable status for 200 ms; post step checks SEM's state survived |
+| R5 | Placement differs from the scrubber build, so "same vectors" hit different logic | essential/critical classes not comparable | only configuration-memory correction is compared (corrected k/n, residues, wrong writes); `sem_lists.py` re-masks with the SEM build's .msk and drops `self` frames; masked counts reported |
+| R6 | Replay list has 123 frame clashes within 25-row blocks | block readback cannot attribute a residue | dirty block -> automatic per-row bisect with `sem_rb.sh event` (costs ~1.5 min/row) |
+| R7 | SEM behaviour after UNCORRECTABLE (stays idle / needs reset) | later rows run on a halted controller | every UNC/HUNG row: JTAG adjudication + reprogram; next row `reprog=1` |
+| R8 | 100 MHz is SEM's 7-series maximum; WNS may be thin | timing failure | if WNS < 0: FCLK1 = 50 MHz for SEM+harness (latency then scaled; ICAP clock differs from the scrubber's 100 MHz -> report both) |
+| R9 | `sem_axi_harness.vhd` is analysed/elaborated with GHDL only, never simulated | AXI or FIFO bug | F0 register smoke test (ID, CYC_NOW advances, idle/observe round trip, sham trial); monitor FIFO byte count vs report text |
+| R10 | Monitor FIFO full -> SEM stalls -> latency distorted | wrong latency | drained per trial; sticky txfull bit logged; such rows' latency invalid |
+| R11 | PS7 config copied by regexp from the repo BD script | different ps7_init/FCLK | `run_builds.sh` compares the SEM build's ps7_init.tcl with the scrubber's; build log prints FCLK0 |
+| R12 | Host load (Vivado builds) during a campaign | VOID rows, JTAG slowness | builds only after the r119d run ends; never in parallel with `sem_drive.sh` |
+| R13 | Enhanced-repair "adjacent" definition in the pre-registered prediction may not be PG036's | P2 mismatches that are a definition issue, not a model failure | prediction rule written in `sem_lists.py`; any mismatch inspected by shape before it counts against the model |

@@ -1,0 +1,45 @@
+2026-11-27 13:43:40 START R_LB from 1
+2026-11-27 13:50:02 END R_LB rc=0
+2026-11-27 13:50:02 START R_LK
+2026-11-27 13:50:43 R_LK_rep1_capA8_p1 rc=0
+2026-11-27 13:51:26 R_LK_rep1_capA16_p1 rc=0
+2026-11-27 13:52:06 R_LK_rep1_capB_p1 rc=0
+2026-11-27 13:52:46 R_LK_rep1_capC2_p1 rc=0
+2026-11-27 13:53:28 R_LK_rep1_capC4_p1 rc=0
+2026-11-27 13:54:09 R_LK_rep1_capD_p1 rc=1
+2026-11-27 13:54:58 R_LK_rep1_capF_p1 rc=1
+2026-11-27 13:55:42 R_LK_rep1_capEprime_p1 rc=1
+2026-11-27 13:56:23 R_LK_rep1_capH_p1 rc=1
+2026-11-27 13:57:03 R_LK_rep1_capE_p0 rc=1
+2026-11-27 13:57:44 R_LK_rep1_capG_p0 rc=1
+2026-11-27 13:58:23 R_LK_rep1_cern0shape_p1 rc=0
+2026-11-27 13:59:04 R_LK_rep2_capA8_p1 rc=0
+2026-11-27 13:59:46 R_LK_rep2_capA16_p1 rc=0
+2026-11-27 14:00:26 R_LK_rep2_capB_p1 rc=0
+2026-11-27 14:01:05 R_LK_rep2_capC2_p1 rc=0
+2026-11-27 14:01:47 R_LK_rep2_capC4_p1 rc=0
+2026-11-27 14:02:32 R_LK_rep2_capD_p1 rc=1
+2026-11-27 14:03:13 R_LK_rep2_capF_p1 rc=1
+2026-11-27 14:04:00 R_LK_rep2_capEprime_p1 rc=1
+2026-11-27 14:04:44 R_LK_rep2_capH_p1 rc=1
+2026-11-27 14:05:28 R_LK_rep2_capE_p0 rc=1
+2026-11-27 14:06:12 R_LK_rep2_capG_p0 rc=1
+2026-11-27 14:06:57 R_LK_rep2_cern0shape_p1 rc=0
+2026-11-27 14:07:43 R_LK_rep3_capA8_p1 rc=0
+2026-11-27 14:08:29 R_LK_rep3_capA16_p1 rc=0
+2026-11-27 14:09:12 R_LK_rep3_capB_p1 rc=0
+2026-11-27 14:09:55 R_LK_rep3_capC2_p1 rc=0
+2026-11-27 14:10:38 R_LK_rep3_capC4_p1 rc=0
+2026-11-27 14:11:20 R_LK_rep3_capD_p1 rc=1
+2026-11-27 14:12:04 R_LK_rep3_capF_p1 rc=1
+2026-11-27 14:12:51 R_LK_rep3_capEprime_p1 rc=1
+2026-11-27 14:13:38 R_LK_rep3_capH_p1 rc=1
+2026-11-27 14:14:21 R_LK_rep3_capE_p0 rc=1
+2026-11-27 14:15:07 R_LK_rep3_capG_p0 rc=1
+2026-11-27 14:15:49 R_LK_rep3_cern0shape_p1 rc=0
+2026-11-27 14:15:49 END R_LK
+2026-11-27 14:15:49 START R_LC from 1
+2026-11-27 14:17:33 END R_LC rc=0
+2026-11-27 14:17:33 START R_LR from 1
+2026-11-27 14:34:16 END R_LR rc=0
+2026-11-27 14:34:16 run_arm R LB LK LC LR done

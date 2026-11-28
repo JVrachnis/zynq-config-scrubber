@@ -40,7 +40,10 @@ on/off test shows that the canary is what detects a scrubber that has gone blind
 without). A bare-metal PS supervisor acting on the pins re-loads the logic through the PCAP; on
 silicon it recovered every fatal upset it saw (6/6, in under 0.5\,s, a small sample) with no false
 action, so detection and recovery are both on-chip. A bit-level model of the correction logic agrees
-with silicon on all 298 replayed events that have a verdict.
+with silicon on all 298 replayed events that have a verdict. Against the vendor's SEM IP on the
+same board and rows, all corrected every single-bit upset; on replayed events with two or more bits
+in a frame the scrubber corrected 22/25 against 14/25 for enhanced repair, which in turn corrected
+two capacity cases the 2-D code fails by design; SEM is about $6\times$ smaller.
 All results come from fault injection, not beam testing.
 \end{abstract}
 
@@ -172,9 +175,8 @@ Table~\ref{tab:corr} summarizes the correction tests. Every whole-device JTAG re
 showed 0 differing configuration bits. Median correction time after capture was 56\,$\mu$s, and median
 detection (release to capture) about 1.8\,ms. Two adjudication scripts (the capacity positives and a
 20-event replay sample) stopped on a harness exit-status bug; their saved readbacks, compared offline,
-show 0 differing bits. In a follow-up on 27 November the S4G64 build of Rev.~1.19d corrected 172/172
-injected upsets of list~A (95\,\% CI 97.9--100\,\%; shams 16/16, controls 8/8, refused 4/4) and the
-last-column set 35/35, with 122 idle canary passes without a miss and every JTAG readback clean.
+show 0 differing bits. On 27 November the S4G64 build also corrected the last-column set 35/35,
+with every JTAG readback clean.
 
 \begin{table}[!t]
 \caption{Correction on silicon, Rev.~1.19d (test build unless noted)}
@@ -228,13 +230,10 @@ independent host check confirmed that the scrubber was blind. A third bit is not
 ends in a hit storm when the canary is running; the alarm is correct, and the interaction is still
 being explained.
 
-\emph{Hit storm.} A deliberate burst test did not raise the flag: control, sham and 24-frame arms were
-correct, but three 80-frame bursts above the threshold of 64 left it low, with 0/264 wrong writes, all
-frames recovered and JTAG clean. The detector counts writing correction episodes, one episode covers a
-64-frame group and the scan has about 51 groups, so a burst cannot reach the threshold. The flag's
-purpose, repeated writes without a clean pass, is unaffected and it fires in such a loop (record-run
-trial 131, 128\,ms after the upset), but its threshold is not demonstrated; a revised counting rule and
-a low-threshold test build are in progress.
+\emph{Hit storm.} Three 80-frame bursts left the flag low (0/264 wrong writes, JTAG clean): it
+counts writing episodes, one per 64-frame group, and the scan has about 51 groups, so a burst cannot
+reach the threshold of 64. It does fire in a writing loop (record-run trial 131, after 128\,ms); its
+threshold is not demonstrated.
 
 \emph{Watchdog.} Thirteen stalling bits were found among 320 screened, and each was tested 5 times with
 a 32\,s window. Five trials recovered at about 21.3\,s (the absolute limit); 50 fired without recovery,
@@ -242,12 +241,42 @@ the class that escalation is designed to report; controls and shams stayed quiet
 (\code{0x40169C}, word 78, bit 4) stalled the scan in 5/5 trials without a fire in 32\,s. A follow-up
 with a 60\,s window explains it: the canary's port request holds the scan and episode timers, and when
 it is granted (about 16.8\,s) the hung pass ends with a pass-done edge that restarts the 21.5\,s
-absolute timer, so the watchdog fires at 38.3\,s and 59.8\,s (3/3). It never escalates, because each
-reset yields about 1.3 sweeps before the hang and a completed sweep clears the fire count; with the
-canary off it fires at 2.5, 13.3 and 24.0\,s and escalates at about 36\,s, as designed. The pins still
-catch the hang (heartbeat dead at once; SELF\_FAULT from the canary at about 8.5\,s). A fix is in
-progress. The record run's 50 fires without recovery are inconclusive on escalation: the 32\,s window
-ended before the fourth expiry.
+absolute timer, so the watchdog fires at 38.3\,s and 59.8\,s (3/3) and never escalates, because a
+completed sweep after each reset clears the fire count; with the canary off it escalates at about
+36\,s, as designed. The pins still catch the hang. A fix is in progress.
+
+\subsection{Head-to-head with the SEM IP}
+SEM IP v4.1~\cite{pg036}, in enhanced-repair (ER) and repair (R) mode, ran on the same board, rows
+and replay events (Table~\ref{tab:sem}), planted through its own injection port and adjudicated by
+JTAG readback (SEM~4.1 needs a reprogram after each readback). On the 296 events planted in both
+arms the scrubber corrects all that ER corrects plus 8, all with $\ge2$ bits in a frame. ER beats
+it on capE\_p0/capG\_p0 (adjacent pairs in several frames of a column), repairing each frame alone,
+at 2.7--17.4\,ms per pair. Detection latency is not comparable (SEM's injection pre-sets its
+flag).
+On 4 of 300 replay events (R: 3) SEM wrote 6 (5) bits that were not part of the upset: three or
+more upset bits in a frame had the syndrome of one neighbouring bit, so SEM ``corrected'' it, as its
+own report shows, before its CRC check declared the event uncorrectable; the scrubber wrote no
+wrong bits on the same events. SEM is about $6\times$ smaller: the scrubber's case is multi-bit coverage,
+speed and self-protection.
+
+\begin{table}[!t]
+\caption{Same rows, same board: scrubber Rev.~1.19d vs SEM IP v4.1}
+\label{tab:sem}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{2.9cm}p{1.9cm}p{1.6cm}p{1.6cm}@{}}
+\toprule
+ & Scrubber & SEM ER & SEM R \\ \midrule
+List B, single bits & 172/172 & 171/171 & 171/171 \\
+Last column, 70 & 70/70 & 70/70 & 70/70 \\
+Capacity A--H $\times$3 & 30/36 & \textbf{36/36} & 18/36 \\
+Replay, $\le1$ bit/frame & 271/271 & 271/271 & 270/270 \\
+Replay, $\ge2$ bits/frame & 22/25 & 14/25 & 0/26 \\
+Replay, all planted & 295/298 & 286/297 & 272/298 \\
+Correction/frame & 56\,$\mu$s & 604\,$\mu$s & 604\,$\mu$s \\
+Core LUT / FF & 3{,}327/2{,}552 & 539/531 & 349/348 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{On-chip recovery by the PS}
 A bare-metal program on the first A9 core (no BSP) watches HEARTBEAT (alarm after 100\,ms without an
@@ -260,22 +289,19 @@ recovered in 468\,ms; a targeted blind bit (\code{0x401408} w17 b21) caused cana
 interrupt 61, and was recovered in 464\,ms. In a three-arm block of 70 trials (50 essential, 10 sham,
 10 control) the scrubber healed 46; the 4 fatal ones were all recovered by the PS (4/4, 463--477\,ms,
 about 0.3\,s of it the image CRC check), with 0 false actions, 0 host reprograms and all 5 JTAG readbacks
-at 0 bits. The host only injected and observed. The sample is small (6/6, 95\,\% CI 54--100\,\%); a larger
-PS-supervised block is planned on Rev.~1.20.
+at 0 bits. The host only injected and observed.
 
 \section{Coverage Model and Reconciliation}
 A bit-level model of the RTL decision table, applied to the CERN~2018 events (static bits,
 single-particle events, $S=2$), gives 99.88\,\% of events corrected (99.81--99.92) for the 2-D code,
-against 96.81\,\% for Frame-ECC alone and 99.19\,\% for a SEM-style enhanced repair, also modelled.
+against 96.81\,\% for Frame-ECC alone and 99.19\,\% for a SEM-style enhanced repair, also modelled (on the board the model's SEM rule
+predicted SEM's verdict on every replay event; Table~\ref{tab:sem}).
 $S=4$ adds nothing over $S=2$. Twenty-three events hold a four-bit run with a zero Frame-ECC syndrome
 and go undetected at any $S$; an earlier ``100\,\%'' figure has therefore been withdrawn.
 
-On Rev.~1.17d the board corrected 23 of the 26 replayed events whose stored label predicted failure,
-an apparent agreement of only 277/300. The cause was an outdated label rule (a multi-bit frame had to be
-alone in its parity subgroup), not the relocation of events to injectable columns: relocation keeps each
-event's shape, and 7 of the 23 were never moved. On the board Frame-ECC first fixes the single-bit frames
-and parity then fixes the remaining multi-bit frame. Re-evaluated with the decision table that the RTL
-implements, the model agrees with silicon on 300/300 events of that replay and, on the Rev.~1.19d
+An apparent agreement of only 277/300 on Rev.~1.17d came from an outdated label rule (a multi-bit
+frame had to be alone in its subgroup; on the board Frame-ECC first fixes the single-bit frames).
+Re-evaluated with the decision table that the RTL implements, the model agrees with silicon on 300/300 events of that replay and, on the Rev.~1.19d
 replay, on all 298 events with a verdict (95\,\% lower bound 98.8\,\%; the stored labels give 275/300),
 including the 3 that fail. The replay validates the correction logic, not the model's assumptions about event windows
 and geometry; the 99.88\,\% remains a model result.
@@ -283,8 +309,7 @@ and geometry; the 99.88\,\% remains a model result.
 \emph{Field estimate.} Combining the record-run fatal fraction (25/299) with the 836{,}456 essential bits
 of the whole 1.19d test design in the injectable columns gives 5.2\,FIT of fatal self-failure at sea
 level (range 3.1--8.2) and about 2.6 per year in a quiet low Earth orbit; the scrubber corrects about 97
-device upset events for each fatal self-failure. Pooled over all runs (85/882) the figures are 6.0\,FIT,
-2.95 per year and 84. The CERN data enter only as a stress case, since no per-bit cross-section is
+device upset events for each fatal self-failure. The CERN data enter only as a stress case, since no per-bit cross-section is
 available.
 
 \section{Limitations}
@@ -302,7 +327,8 @@ progress. The hit-storm threshold is not demonstrated (a burst cannot reach it).
 (95\,\% CI 54--100\,\%); its PL image is loaded into DDR over JTAG, not from boot media.
 \item \emph{Builds not fully covered.} S4G64 has run on list~A and the last column only; the prod build
 (re-placed, $+0.267$\,ns, list~A 172/172) cannot be JTAG-adjudicated.
-\item \emph{SEM comparison is modelled.} No measured comparison with the SEM IP on the same board exists.
+\item \emph{SEM comparison is partial.} Correction, correction time and size were measured; SEM's
+detection latency and the fatal fraction of its own bits were not.
 \end{itemize}
 
 \section{Conclusion}
@@ -313,8 +339,8 @@ heartbeat misses. A bare-metal PS supervisor recovered every fatal upset it saw 
 is on-chip as well. The 2-D correction passed every test of the record run, and its model now agrees with
 the silicon replay; the S4G64 build passed list~A on silicon. Open items are the watchdog's bound and
 escalation for one stalling bit (fix in progress), a hit-storm threshold test that can reach the
-threshold, a larger PS-supervised self-upset block (planned on Rev.~1.20) and a measured comparison
-with the SEM IP.
+threshold and a larger PS-supervised self-upset block (planned on Rev.~1.20). Measured against the
+SEM IP, the scrubber corrects more multi-bit events and corrects faster, at about six times the logic.
 
 \begin{thebibliography}{99}
 

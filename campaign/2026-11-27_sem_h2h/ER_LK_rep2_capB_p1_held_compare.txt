@@ -1,0 +1,7 @@
+readback /home/jvra/Unipi/thesis-extras/sem-ip/campaign/2026-11-27_h2h/ER_LK_rep2_capB_p1_held.bin: 520453 words (5153.00 frames); bit sha256 0240932fbb3dd4e8
+alignment candidates (score %, pad words): [(100.0, 101), (38.5, 0), (34.56, 99)]
+vs bitstream under .msk: 2 differing bits in 2 frames
+   by (half,col): 0/43:2
+   FAR 0x001586 word  20 xor 0x00000080  [INT]
+   FAR 0x001587 word  71 xor 0x40000000  [INT]
+EXPECT OK: diff is exactly the 2 expected word(s)

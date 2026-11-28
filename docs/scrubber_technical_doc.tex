@@ -201,6 +201,12 @@ directly.
   with a verdict of Rev.~1.19d (95\,\% lower bound 98.8\,\%). The replay checks the correction logic,
   not the model's assumptions about event windows
   and geometry.
+  \item \textbf{SEM head-to-head, 27 November} (Section~\ref{sec:semcmp}). SEM IP v4.1, enhanced
+  repair and repair, on the same board, rows and replay events, JTAG-adjudicated: single bits
+  172/172 (scrubber) vs 171/171 (both SEM modes); replay events with $\ge2$ bits in a frame 22/25 vs
+  14/25 (enhanced repair) and 0/26 (repair); enhanced repair corrects capE\_p0/capG\_p0, which the
+  scrubber fails by design (36/36 vs 30/36); correction 56\,$\mu$s vs $\sim$604\,$\mu$s per frame;
+  SEM is about 6$\times$ smaller (539 vs 3{,}327 LUT).
   \item \textbf{Board follow-up, 27 November.} S4G64 on silicon: list~A 172/172 [97.9, 100\,\%],
   last column 35/35, JTAG 0 bits. Hit storm: a burst cannot reach the threshold of 64 (one episode
   per 64-frame group, about 51 groups), so the threshold is not demonstrated; 0/264 wrong writes.
@@ -817,7 +823,9 @@ are counted apart, never as passes. Stratified list B: \textbf{172/172 corrected
 CERN~2018 replay at $S=2$: \textbf{295 of 300 corrected}, 3 predicted failures, 1 not landed, 1
 void; soak: 31{,}027 injections in 14 blocks (13.6\,h), \textbf{all corrected}; every JTAG readback after
 a block 0 differing bits. Self-upset: 25/299 fatal, \textbf{pins 25/25}. Correction 56\,$\mu$s
-median after capture; detection median 1.8\,ms.
+median after capture; detection median 1.8\,ms. Against the SEM IP on the same rows: equal on
+single bits, more multi-bit replay events corrected than enhanced repair (none fewer), two
+declared capacity cases lost to it (Section~\ref{sec:semcmp}).
 \end{keybox}
 
 \begin{keybox}[colframe=Ok]
@@ -989,6 +997,59 @@ without a canary; Rev.~1.19d first light (25 November): canary idle 600\,s, 607 
   \item Injector guard refuses invalid and dynamic-column FARs (silicon, Rev.~1.15).
 \end{itemize}
 What is \emph{not} verified, and what is known to be wrong, is in Section~\ref{sec:limits}.
+
+% ---------- SEM comparison ----------
+\section{Comparison with the SEM IP}
+\label{sec:semcmp}
+
+On 27 November 2026 the vendor's SEM controller v4.1 was built in two configurations, enhanced
+repair (SEM\_ER) and repair (SEM\_R), and run on the same Zybo Z7-10 on the rows and events of the
+Rev.~1.19d record run (campaign \texttt{2026-11-27\_sem\_h2h}). The scrubber's figures are those of
+its own record run; it was not re-run.
+
+\textbf{Method.} Upsets planted with SEM's own injection port in Idle, then Observation until SEM
+reports. Corrected = SEM reports CORRECTED \emph{and} the following JTAG readback is clean under the
+SEM build's mask. Predictions pre-registered from the coverage model's SEM rule. Found on silicon:
+SEM's injection command takes the \emph{linear} frame address (frame order of the bitstream incl.\
+the two pad frames per row; calibration 8/8); SEM 4.1 does not survive a JTAG readback and needs a
+reprogram after every one (capacity events: plant, held readback, reprogram, re-plant, correct,
+readback); with its own injection port the error is already flagged when Observation starts, so
+SEM's detection latency is not measured. 600\,s idle in Observation: 0 corrections, readback clean.
+One list-B row lies in a SEM-harness frame and was dropped.
+
+\begin{center}\small
+\begin{tabular}{@{}p{4.3cm}p{3.5cm}p{3.5cm}p{3.2cm}@{}}
+\toprule
+ & Scrubber Rev.~1.19d & SEM\_ER & SEM\_R \\ \midrule
+List B, single bits & 172/172 [97.9, 100] & 171/171 [97.9, 100] & 171/171 [97.9, 100] \\
+Last column 7$\times$10 & 70/70 & 70/70 & 70/70 \\
+Capacity A--H $\times$3 & 30/36 (capE\_p0, capG\_p0 declared) & \textbf{36/36} [90.3, 100] & 18/36 \\
+Replay, $\le1$ bit/frame & 271/271 $\cdot$ 270/270 & 271/271 & 270/270 \\
+Replay, $\ge2$ bits/frame & 22/25 $\cdot$ 23/26 & 14/25 & 0/26 \\
+Replay, all planted & 295/298 & 286/297 [93.5, 98.1] & 272/298 [87.5, 94.2] \\
+Replay HUNG & 0 & 2 & 4 \\
+Correction after detection & 56\,$\mu$s median, 76 max & 604\,$\mu$s/frame; 2.7--17.4\,ms adjacent pair & 604\,$\mu$s; gives up on a 2-bit frame \\
+Detection & 1.8\,ms (scan) & not comparable (5.5\,$\mu$s, flag pre-set) & same \\
+Core LUT / FF / BRAM & 3{,}327 / 2{,}552 / 39 RAMB18 (\texttt{scrubber\_ip}) & 539 / 531 / 2 RAMB36 $+$ 1 RAMB18 & 349 / 348 / 3 RAMB18 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Reading.} On one bit per frame the three are equal. On the 296 replay events planted in
+both arms the scrubber corrects every event SEM\_ER corrects plus 8 (CERN 91, 159, 268, 287, 291,
+337, 365, 369), all with $\ge2$ bits in a frame; SEM\_ER corrects none the scrubber misses. SEM\_R
+stops at the first double error. Prediction agreement: SEM\_ER 297/297, SEM\_R 298/298, so the SEM
+rule of the coverage model (99.19\,\%, still a model figure) holds on this replay.
+\emph{Counter-example:} SEM\_ER corrects capE\_p0 and capG\_p0 (adjacent 2-bit errors in several
+frames of one column), which the 2-D code fails by design: enhanced repair fixes each such frame
+alone. \emph{SEM wrong writes (miscorrection):} on 4 of 300 CERN-2018 replay events (SEM\_R: 3)
+SEM wrote 6 (5) bits that were not part of the upset, the same 5 in both modes: three or more upset
+bits in one frame had the same ECC syndrome as a single neighbouring bit, so SEM ``corrected'' that
+bit, as its own monitor report shows (\texttt{SED OK PA \ldots{} BT \ldots{} COR}), before its CRC
+check declared the event uncorrectable; the 2-D scrubber wrote no wrong bits on the same events. SEM
+is about 6$\times$ smaller (SEM\_R about 10$\times$); the scrubber's case is multi-bit coverage, no
+wrong writes, $\sim$10$\times$ faster correction and self-protection. The fatal fraction of SEM's
+own bits was not measured.
 
 % ---------- Module Implementation Reference (TRM) ----------
 \section{Module Implementation Reference}
@@ -2122,7 +2183,9 @@ How to read the table:
   same figures as S2G64 on single-particle events; $S=1$ mis-corrects 40 events. GSI~2019
   (5824 events): $+2$ events over ECC-only, none over enhanced repair. Adjacent-frame pairs occur
   only at minors $(2k,2k{+}1)$ (9148 to 0 at CERN), which is why minor mod 2 is the matched
-  interleave. SEM IP was not built; its row is its documented capability applied to the data.
+  interleave. The SEM row is its documented capability applied to the data; the SEM IP was later
+  measured on the board (Section~\ref{sec:semcmp}), and on the replay this rule predicted every SEM
+  verdict.
   \item \textbf{Is the layer worth its logic?} A first-order estimate
   (\texttt{reliability.md}, FINDINGS~\S21.6) compares reconfigurations prevented with
   reconfigurations caused by the extra essential bits. Central ratio and range over the inputs'
@@ -2380,7 +2443,7 @@ Production build & With \reg{TEST\_MODE\_G} false the hold, freeze and clock-gat
  & Read from code; timing report \\
 S4G64 & Rev.~1.19d on silicon (27 November): list~A 172/172 [97.9, 100\,\%], shams 16/16, controls 8/8, refused 4/4; last column 35/35; canary 20/20, 122 idle passes, 0 misses; JTAG 0 bits. One readback-masked row landed and was corrected exactly (list label). Not covered: replay and self-upset. & Measured \\
 One board & Every silicon number is from one Zybo Z7-10, one placement per configuration, room temperature, an injector rather than a beam. Columns 19--24 are refused by the injector guard, so the column-19 race of the CERN data cannot be staged. & -- \\
-SEM comparison & The 99.19\,\% for SEM-style repair is a model figure; a measured comparison with the SEM IP on the same board and lists is prepared, not built. & Model \\
+SEM comparison & The 99.19\,\% for SEM-style repair remains a model figure. Measured on the same board and lists (Section~\ref{sec:semcmp}): correction, correction time, size. Not measured: SEM's detection latency (its injection pre-sets the flag) and the fatal fraction of its own bits. SEM miscorrected 6 bits (SEM\_R 5) on 4 uncorrectable replay events (frame-ECC syndrome aliasing). & Measured / model \\
 \bottomrule
 \end{longtable}
 
@@ -2397,8 +2460,9 @@ SEM comparison & The 99.19\,\% for SEM-style repair is a model figure; a measure
   \item \textbf{On-chip recovery, larger $n$}: the PS supervisor recovered 6/6 fatals; a larger
   PS-supervised block is planned on Rev.~1.20, and a boot-from-SD flow (today the PL image is loaded
   into DDR over JTAG).
-  \item \textbf{Measured SEM comparison} (SEM IP, enhanced repair, same board and lists): prepared,
-  not built.
+  \item \textbf{SEM comparison, remainder}: done on 27 November for correction, time and size
+  (Section~\ref{sec:semcmp}); open: fatal fraction of SEM's own bits and its detection latency with
+  independent injection.
   \item \textbf{Closed since Rev.~1.15a:} the watchdog counter (D9, on silicon); D1, D3, D7 (fixed in
   Rev.~1.17; D1 and D3 checked by the last-column and check-bit rows); the hit-storm flag (merged);
   ``no fault output'' (pins); ``no independent readback'' (JTAG adjudication); the beam replay re-run

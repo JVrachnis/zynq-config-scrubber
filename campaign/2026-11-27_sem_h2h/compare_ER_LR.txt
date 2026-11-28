@@ -1,0 +1,16 @@
+shape            scrubber  SEM   events
+multi            F         F     3
+multi            C         F     8
+multi            C         C     14
+single/frame     C         C     271
+single/frame: n=271 scrubber corrected 271, SEM corrected 271, SEM-only 0, scrubber-only 0
+multi: n=25 scrubber corrected 22, SEM corrected 14, SEM-only 0, scrubber-only 8
+differences (name, max bits/frame, scrubber verdicts, SEM):
+   ('CERN_91_f4_b5_p0', 2, ['CORRECTED'], ['HUNG'])
+   ('CERN_159_f4_b6_p0', 2, ['CORRECTED'], ['UNCORRECTABLE'])
+   ('CERN_268_f4_b6_p0', 2, ['CORRECTED'], ['UNCORRECTABLE'])
+   ('CERN_287_f4_b7_p0', 3, ['CORRECTED'], ['UNCORRECTABLE'])
+   ('CERN_291_f4_b6_p0', 2, ['CORRECTED'], ['HUNG'])
+   ('CERN_337_f4_b5_p0', 2, ['CORRECTED'], ['UNCORRECTABLE'])
+   ('CERN_365_f4_b8_p0', 3, ['CORRECTED'], ['UNCORRECTABLE'])
+   ('CERN_369_f4_b8_p0', 3, ['CORRECTED'], ['UNCORRECTABLE'])

@@ -1,0 +1,2078 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Fri Nov 27 10:30:32 2026
+| Host         : fedora running 64-bit Fedora Linux 45 (Workstation Edition)
+| Command      : report_timing_summary -max_paths 10 -routable_nets -report_unconstrained -file sem_top_timing_summary_routed.rpt -pb sem_top_timing_summary_routed.pb -rpx sem_top_timing_summary_routed.rpx -warn_on_violation
+| Design       : sem_top
+| Device       : 7z010-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+  Inter-SLR Compensation                     :  Conservative
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+Rule     Severity  Description                                  Violations  
+-------  --------  -------------------------------------------  ----------  
+SYNTH-6  Warning   Timing of a RAM block might be sub-optimal   1           
+XDCB-5   Warning   Runtime inefficient way to find pin objects  1           
+
+Note: This report is based on the most recent report_methodology run and may not be up-to-date. Run report_methodology on the current design for the latest report.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (0)
+6. checking no_output_delay (0)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (0)
+------------------------------
+ There are 0 input ports with no input delay specified.
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (0)
+-------------------------------
+ There are 0 ports with no output delay specified.
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+      0.509        0.000                      0                 4018        0.053        0.000                      0                 3888        0.000        0.000                       0                  1671  
+
+
+All user specified timing constraints are met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock       Waveform(ns)       Period(ns)      Frequency(MHz)
+-----       ------------       ----------      --------------
+clk_fpga_0  {0.000 5.000}      10.000          100.000         
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+clk_fpga_0          0.509        0.000                      0                 3888        0.053        0.000                      0                 3888        0.000        0.000                       0                  1671  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+              clk_fpga_0          0.750        0.000                      0                  218                                                                        
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    ----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| User Ignored Path Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock    
+----------    ----------    --------    
+(none)                      clk_fpga_0    
+
+
+------------------------------------------------------------------------------------------------
+| Unconstrained Path Table
+| ------------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock    
+----------    ----------    --------    
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clk_fpga_0
+  To Clock:  clk_fpga_0
+
+Setup :            0  Failing Endpoints,  Worst Slack        0.509ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.053ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        0.000ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.509ns  (required time - arrival time)
+  Source:                 u_semh/u_harness/wp_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        9.286ns  (logic 4.334ns (46.674%)  route 4.952ns (53.326%))
+  Logic Levels:           13  (CARRY4=3 LUT2=1 LUT3=2 LUT4=1 LUT5=2 LUT6=2 MUXF7=2)
+  Clock Path Skew:        -0.161ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.682ns = ( 12.682 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.973ns
+    Clock Pessimism Removal (CPR):    0.130ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    PBlock               Netlist Resource(s)
+  -------------------------------------------------------------------    ----------------------------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r                       
+    PS7_X0Y0             PS7                          0.000     0.000 r                       u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.207     1.207                         u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.101     1.308 r                       u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        1.665     2.973                         u_semh/u_harness/FCLK
+    SLICE_X16Y32         FDRE                                         r                       u_semh/u_harness/wp_reg[1]/C
+  -------------------------------------------------------------------    ----------------------------------------
+    SLICE_X16Y32         FDRE (Prop_fdre_C_Q)         0.518     3.491 r                       u_semh/u_harness/wp_reg[1]/Q
+                         net (fo=7, routed)           0.668     4.159                         u_semh/u_harness/wp_reg[1]
+    SLICE_X14Y32         LUT2 (Prop_lut2_I0_O)        0.124     4.283 r                       u_semh/u_harness/wp1_carry_i_3/O
+                         net (fo=1, routed)           0.000     4.283                         u_semh/u_harness/wp1_carry_i_3_n_0
+    SLICE_X14Y32         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     4.833 r                       u_semh/u_harness/wp1_carry/CO[3]
+                         net (fo=1, routed)           0.000     4.833                         u_semh/u_harness/wp1_carry_n_0
+    SLICE_X14Y33         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239     5.072 f                       u_semh/u_harness/wp1_carry__0/O[2]
+                         net (fo=1, routed)           1.142     6.214                         u_semh/u_harness/wp1[6]
+    SLICE_X15Y34         LUT6 (Prop_lut6_I0_O)        0.302     6.516 f                       u_semh/u_harness/u_sem_i_11/O
+                         net (fo=2, routed)           0.414     6.930                         u_semh/u_harness/u_sem_i_11_n_0
+    SLICE_X15Y34         LUT5 (Prop_lut5_I3_O)        0.124     7.054 f                       u_semh/u_harness/u_sem_i_1/O
+                         net (fo=2, routed)           0.311     7.365                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X17Y34         LUT5 (Prop_lut5_I0_O)        0.124     7.489 f  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=1, routed)           0.000     7.489                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X17Y34         MUXF7 (Prop_muxf7_I1_O)      0.217     7.706 f  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=1, routed)           0.303     8.009                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+    SLICE_X19Y33         LUT6 (Prop_lut6_I5_O)        0.299     8.308 f  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.000     8.308                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+    SLICE_X19Y33         MUXF7 (Prop_muxf7_I0_O)      0.212     8.520 f  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.714     9.234                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X21Y35         LUT3 (Prop_lut3_I1_O)        0.292     9.526 f  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=1, routed)           0.586    10.112                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X23Y35         LUT3 (Prop_lut3_I1_O)        0.358    10.470 f  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=3, routed)           0.814    11.284                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X24Y35         LUT4 (Prop_lut4_I0_O)        0.332    11.616 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=1, routed)           0.000    11.616                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X24Y35         CARRY4 (Prop_carry4_S[1]_O[3])
+                                                      0.643    12.259 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=1, routed)           0.000    12.259                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X24Y35         FDRE                                         r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+  -------------------------------------------------------------------    ----------------------------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r                       
+    PS7_X0Y0             PS7                          0.000    10.000 r                       u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.101    11.101                         u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.091    11.192 r                       u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        1.490    12.682                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X24Y35         FDRE                                         r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         clock pessimism              0.130    12.812                           
+                         clock uncertainty           -0.154    12.658                           
+    SLICE_X24Y35         FDRE (Setup_fdre_C_D)        0.109    12.767    SEM_CONTROLLER         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+  -------------------------------------------------------------------
+                         required time                         12.767                           
+                         arrival time                         -12.259                           
+  -------------------------------------------------------------------
+                         slack                                  0.509                           
+
+Slack (MET) :             0.658ns  (required time - arrival time)
+  Source:                 sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+                            (rising edge-triggered cell RAMB18E1 clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        9.020ns  (logic 4.591ns (50.899%)  route 4.429ns (49.101%))
+  Logic Levels:           7  (CARRY4=2 LUT3=4 LUT4=1)
+  Clock Path Skew:        -0.199ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.689ns = ( 12.689 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.018ns
+    Clock Pessimism Removal (CPR):    0.130ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    PBlock               Netlist Resource(s)
+  -------------------------------------------------------------------    ----------------------------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r                       
+    PS7_X0Y0             PS7                          0.000     0.000 r                       u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.207     1.207                         u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.101     1.308 r                       u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        1.710     3.018                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+    RAMB18_X1Y14         RAMB18E1                                     r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------    ----------------------------------------
+    RAMB18_X1Y14         RAMB18E1 (Prop_ramb18e1_CLKBWRCLK_DOPBDOP[0])
+                                                      2.454     5.472 f  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           1.489     6.961                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X23Y39         LUT3 (Prop_lut3_I1_O)        0.152     7.113 f  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=13, routed)          0.838     7.951                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X22Y36         LUT4 (Prop_lut4_I2_O)        0.332     8.283 f  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=1, routed)           0.817     9.100                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X22Y35         LUT3 (Prop_lut3_I2_O)        0.152     9.252 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=11, routed)          0.842    10.095                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X18Y36         LUT3 (Prop_lut3_I0_O)        0.332    10.427 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=1, routed)           0.000    10.427                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X18Y36         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532    10.959 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=1, routed)           0.000    10.959                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X18Y37         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    11.293 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=1, routed)           0.443    11.735                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X19Y38         LUT3 (Prop_lut3_I2_O)        0.303    12.038 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=1, routed)           0.000    12.038                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X19Y38         FDRE                                         r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+  -------------------------------------------------------------------    ----------------------------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r                       
+    PS7_X0Y0             PS7                          0.000    10.000 r                       u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.101    11.101                         u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.091    11.192 r                       u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        1.497    12.689                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X19Y38         FDRE                                         r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         clock pessimism              0.130    12.819                           
+                         clock uncertainty           -0.154    12.665                           
+    SLICE_X19Y38         FDRE (Setup_fdre_C_D)        0.031    12.696    SEM_CONTROLLER         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+  -------------------------------------------------------------------
+                         required time                         12.696                           
+                         arrival time                         -12.038                           
+  -------------------------------------------------------------------
+                         slack                                  0.658                           
+
+Slack (MET) :             0.709ns  (required time - arrival time)
+  Source:                 sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+                            (rising edge-triggered cell RAMB18E1 clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        9.011ns  (logic 4.591ns (50.947%)  route 4.420ns (49.053%))
+  Logic Levels:           7  (CARRY4=2 LUT3=4 LUT4=1)
+  Clock Path Skew:        -0.203ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.685ns = ( 12.686 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.018ns
+    Clock Pessimism Removal (CPR):    0.130ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    PBlock               Netlist Resource(s)
+  -------------------------------------------------------------------    ----------------------------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r                       
+    PS7_X0Y0             PS7                          0.000     0.000 r                       u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.207     1.207                         u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.101     1.308 r                       u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        1.710     3.018                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+    RAMB18_X1Y14         RAMB18E1                                     r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------    ----------------------------------------
+    RAMB18_X1Y14         RAMB18E1 (Prop_ramb18e1_CLKBWRCLK_DOPBDOP[0])
+                                                      2.454     5.472 f  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           1.489     6.961                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X23Y39         LUT3 (Prop_lut3_I1_O)        0.152     7.113 f  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=13, routed)          0.838     7.951                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X22Y36         LUT4 (Prop_lut4_I2_O)        0.332     8.283 f  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=1, routed)           0.817     9.100                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X22Y35         LUT3 (Prop_lut3_I2_O)        0.152     9.252 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=11, routed)          0.688     9.940                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X18Y35         LUT3 (Prop_lut3_I0_O)        0.332    10.272 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=1, routed)           0.000    10.272                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X18Y35         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532    10.804 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=1, routed)           0.000    10.804                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X18Y36         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    11.138 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=1, routed)           0.589    11.727                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X20Y34         LUT3 (Prop_lut3_I2_O)        0.303    12.030 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=1, routed)           0.000    12.030                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X20Y34         FDRE                                         r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+  -------------------------------------------------------------------    ----------------------------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r                       
+    PS7_X0Y0             PS7                          0.000    10.000 r                       u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.101    11.101                         u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.091    11.192 r                       u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        1.493    12.685                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X20Y34         FDRE                                         r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         clock pessimism              0.130    12.815                           
+                         clock uncertainty           -0.154    12.661                           
+    SLICE_X20Y34         FDRE (Setup_fdre_C_D)        0.077    12.738    SEM_CONTROLLER         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+  -------------------------------------------------------------------
+                         required time                         12.738                           
+                         arrival time                         -12.030                           
+  -------------------------------------------------------------------
+                         slack                                  0.709                           
+
+Slack (MET) :             0.719ns  (required time - arrival time)
+  Source:                 sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+                            (rising edge-triggered cell RAMB18E1 clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_semh/u_harness/wp_reg[0]/CE
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        8.718ns  (logic 3.691ns (42.337%)  route 5.027ns (57.663%))
+  Logic Levels:           6  (LUT2=2 LUT3=2 LUT6=1 RAMD32=1)
+  Clock Path Skew:        -0.204ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.684ns = ( 12.684 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.018ns
+    Clock Pessimism Removal (CPR):    0.130ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    PBlock               Netlist Resource(s)
+  -------------------------------------------------------------------    ----------------------------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r                       
+    PS7_X0Y0             PS7                          0.000     0.000 r                       u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.207     1.207                         u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.101     1.308 r                       u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        1.710     3.018                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+    RAMB18_X1Y14         RAMB18E1                                     r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------    ----------------------------------------
+    RAMB18_X1Y14         RAMB18E1 (Prop_ramb18e1_CLKBWRCLK_DOBDO[5])
+                                                      2.454     5.472 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           1.263     6.735                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X24Y38         LUT3 (Prop_lut3_I1_O)        0.150     6.885 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=10, routed)          1.002     7.887                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+    SLICE_X24Y36         RAMD32 (Prop_ramd32_RADR1_O)
+                                                      0.384     8.271 f  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.403     8.674                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X23Y36         LUT3 (Prop_lut3_I2_O)        0.331     9.005 f  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=19, routed)          0.870     9.875                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X21Y36         LUT6 (Prop_lut6_I1_O)        0.124     9.999 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=2, routed)           0.275    10.274                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X21Y36         LUT2 (Prop_lut2_I0_O)        0.124    10.398 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=4, routed)           0.703    11.101                         u_semh/u_harness/monitor_txwrite
+    SLICE_X19Y32         LUT2 (Prop_lut2_I0_O)        0.124    11.225 r                       u_semh/u_harness/wp[0]_i_1/O
+                         net (fo=13, routed)          0.512    11.737                         u_semh/u_harness/wp[0]
+    SLICE_X17Y32         FDRE                                         r                       u_semh/u_harness/wp_reg[0]/CE
+  -------------------------------------------------------------------    ----------------------------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r                       
+    PS7_X0Y0             PS7                          0.000    10.000 r                       u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.101    11.101                         u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.091    11.192 r                       u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        1.492    12.684                         u_semh/u_harness/FCLK
+    SLICE_X17Y32         FDRE                                         r                       u_semh/u_harness/wp_reg[0]/C
+                         clock pessimism              0.130    12.814                           
+                         clock uncertainty           -0.154    12.660                           
+    SLICE_X17Y32         FDRE (Setup_fdre_C_CE)      -0.205    12.455                           u_semh/u_harness/wp_reg[0]
+  -------------------------------------------------------------------
+                         required time                         12.455                           
+                         arrival time                         -11.737                           
+  -------------------------------------------------------------------
+                         slack                                  0.719                           
+
+Slack (MET) :             0.719ns  (required time - arrival time)
+  Source:                 sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+                            (rising edge-triggered cell RAMB18E1 clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_semh/u_harness/wp_reg[5]/CE
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        8.718ns  (logic 3.691ns (42.337%)  route 5.027ns (57.663%))
+  Logic Levels:           6  (LUT2=2 LUT3=2 LUT6=1 RAMD32=1)
+  Clock Path Skew:        -0.204ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.684ns = ( 12.684 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.018ns
+    Clock Pessimism Removal (CPR):    0.130ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    PBlock               Netlist Resource(s)
+  -------------------------------------------------------------------    ----------------------------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r                       
+    PS7_X0Y0             PS7                          0.000     0.000 r                       u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.207     1.207                         u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.101     1.308 r                       u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        1.710     3.018                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+    RAMB18_X1Y14         RAMB18E1                                     r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------    ----------------------------------------
+    RAMB18_X1Y14         RAMB18E1 (Prop_ramb18e1_CLKBWRCLK_DOBDO[5])
+                                                      2.454     5.472 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           1.263     6.735                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X24Y38         LUT3 (Prop_lut3_I1_O)        0.150     6.885 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=10, routed)          1.002     7.887                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+    SLICE_X24Y36         RAMD32 (Prop_ramd32_RADR1_O)
+                                                      0.384     8.271 f  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.403     8.674                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X23Y36         LUT3 (Prop_lut3_I2_O)        0.331     9.005 f  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=19, routed)          0.870     9.875                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X21Y36         LUT6 (Prop_lut6_I1_O)        0.124     9.999 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=2, routed)           0.275    10.274                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X21Y36         LUT2 (Prop_lut2_I0_O)        0.124    10.398 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=4, routed)           0.703    11.101                         u_semh/u_harness/monitor_txwrite
+    SLICE_X19Y32         LUT2 (Prop_lut2_I0_O)        0.124    11.225 r                       u_semh/u_harness/wp[0]_i_1/O
+                         net (fo=13, routed)          0.512    11.737                         u_semh/u_harness/wp[0]
+    SLICE_X17Y32         FDRE                                         r                       u_semh/u_harness/wp_reg[5]/CE
+  -------------------------------------------------------------------    ----------------------------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r                       
+    PS7_X0Y0             PS7                          0.000    10.000 r                       u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.101    11.101                         u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.091    11.192 r                       u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        1.492    12.684                         u_semh/u_harness/FCLK
+    SLICE_X17Y32         FDRE                                         r                       u_semh/u_harness/wp_reg[5]/C
+                         clock pessimism              0.130    12.814                           
+                         clock uncertainty           -0.154    12.660                           
+    SLICE_X17Y32         FDRE (Setup_fdre_C_CE)      -0.205    12.455                           u_semh/u_harness/wp_reg[5]
+  -------------------------------------------------------------------
+                         required time                         12.455                           
+                         arrival time                         -11.737                           
+  -------------------------------------------------------------------
+                         slack                                  0.719                           
+
+Slack (MET) :             0.755ns  (required time - arrival time)
+  Source:                 sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+                            (rising edge-triggered cell RAMB18E1 clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_semh/u_harness/wp_reg[12]/CE
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        8.718ns  (logic 3.691ns (42.337%)  route 5.027ns (57.663%))
+  Logic Levels:           6  (LUT2=2 LUT3=2 LUT6=1 RAMD32=1)
+  Clock Path Skew:        -0.204ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.684ns = ( 12.684 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.018ns
+    Clock Pessimism Removal (CPR):    0.130ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    PBlock               Netlist Resource(s)
+  -------------------------------------------------------------------    ----------------------------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r                       
+    PS7_X0Y0             PS7                          0.000     0.000 r                       u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.207     1.207                         u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.101     1.308 r                       u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        1.710     3.018                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+    RAMB18_X1Y14         RAMB18E1                                     r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------    ----------------------------------------
+    RAMB18_X1Y14         RAMB18E1 (Prop_ramb18e1_CLKBWRCLK_DOBDO[5])
+                                                      2.454     5.472 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           1.263     6.735                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X24Y38         LUT3 (Prop_lut3_I1_O)        0.150     6.885 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=10, routed)          1.002     7.887                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+    SLICE_X24Y36         RAMD32 (Prop_ramd32_RADR1_O)
+                                                      0.384     8.271 f  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.403     8.674                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X23Y36         LUT3 (Prop_lut3_I2_O)        0.331     9.005 f  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=19, routed)          0.870     9.875                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X21Y36         LUT6 (Prop_lut6_I1_O)        0.124     9.999 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=2, routed)           0.275    10.274                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X21Y36         LUT2 (Prop_lut2_I0_O)        0.124    10.398 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=4, routed)           0.703    11.101                         u_semh/u_harness/monitor_txwrite
+    SLICE_X19Y32         LUT2 (Prop_lut2_I0_O)        0.124    11.225 r                       u_semh/u_harness/wp[0]_i_1/O
+                         net (fo=13, routed)          0.512    11.737                         u_semh/u_harness/wp[0]
+    SLICE_X16Y32         FDRE                                         r                       u_semh/u_harness/wp_reg[12]/CE
+  -------------------------------------------------------------------    ----------------------------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r                       
+    PS7_X0Y0             PS7                          0.000    10.000 r                       u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.101    11.101                         u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.091    11.192 r                       u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        1.492    12.684                         u_semh/u_harness/FCLK
+    SLICE_X16Y32         FDRE                                         r                       u_semh/u_harness/wp_reg[12]/C
+                         clock pessimism              0.130    12.814                           
+                         clock uncertainty           -0.154    12.660                           
+    SLICE_X16Y32         FDRE (Setup_fdre_C_CE)      -0.169    12.491                           u_semh/u_harness/wp_reg[12]
+  -------------------------------------------------------------------
+                         required time                         12.491                           
+                         arrival time                         -11.737                           
+  -------------------------------------------------------------------
+                         slack                                  0.755                           
+
+Slack (MET) :             0.755ns  (required time - arrival time)
+  Source:                 sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+                            (rising edge-triggered cell RAMB18E1 clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_semh/u_harness/wp_reg[1]/CE
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        8.718ns  (logic 3.691ns (42.337%)  route 5.027ns (57.663%))
+  Logic Levels:           6  (LUT2=2 LUT3=2 LUT6=1 RAMD32=1)
+  Clock Path Skew:        -0.204ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.684ns = ( 12.684 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.018ns
+    Clock Pessimism Removal (CPR):    0.130ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    PBlock               Netlist Resource(s)
+  -------------------------------------------------------------------    ----------------------------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r                       
+    PS7_X0Y0             PS7                          0.000     0.000 r                       u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.207     1.207                         u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.101     1.308 r                       u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        1.710     3.018                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+    RAMB18_X1Y14         RAMB18E1                                     r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------    ----------------------------------------
+    RAMB18_X1Y14         RAMB18E1 (Prop_ramb18e1_CLKBWRCLK_DOBDO[5])
+                                                      2.454     5.472 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           1.263     6.735                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X24Y38         LUT3 (Prop_lut3_I1_O)        0.150     6.885 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=10, routed)          1.002     7.887                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+    SLICE_X24Y36         RAMD32 (Prop_ramd32_RADR1_O)
+                                                      0.384     8.271 f  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.403     8.674                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X23Y36         LUT3 (Prop_lut3_I2_O)        0.331     9.005 f  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=19, routed)          0.870     9.875                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X21Y36         LUT6 (Prop_lut6_I1_O)        0.124     9.999 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=2, routed)           0.275    10.274                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X21Y36         LUT2 (Prop_lut2_I0_O)        0.124    10.398 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=4, routed)           0.703    11.101                         u_semh/u_harness/monitor_txwrite
+    SLICE_X19Y32         LUT2 (Prop_lut2_I0_O)        0.124    11.225 r                       u_semh/u_harness/wp[0]_i_1/O
+                         net (fo=13, routed)          0.512    11.737                         u_semh/u_harness/wp[0]
+    SLICE_X16Y32         FDRE                                         r                       u_semh/u_harness/wp_reg[1]/CE
+  -------------------------------------------------------------------    ----------------------------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r                       
+    PS7_X0Y0             PS7                          0.000    10.000 r                       u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.101    11.101                         u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.091    11.192 r                       u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        1.492    12.684                         u_semh/u_harness/FCLK
+    SLICE_X16Y32         FDRE                                         r                       u_semh/u_harness/wp_reg[1]/C
+                         clock pessimism              0.130    12.814                           
+                         clock uncertainty           -0.154    12.660                           
+    SLICE_X16Y32         FDRE (Setup_fdre_C_CE)      -0.169    12.491                           u_semh/u_harness/wp_reg[1]
+  -------------------------------------------------------------------
+                         required time                         12.491                           
+                         arrival time                         -11.737                           
+  -------------------------------------------------------------------
+                         slack                                  0.755                           
+
+Slack (MET) :             0.755ns  (required time - arrival time)
+  Source:                 sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+                            (rising edge-triggered cell RAMB18E1 clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_semh/u_harness/wp_reg[4]/CE
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        8.718ns  (logic 3.691ns (42.337%)  route 5.027ns (57.663%))
+  Logic Levels:           6  (LUT2=2 LUT3=2 LUT6=1 RAMD32=1)
+  Clock Path Skew:        -0.204ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.684ns = ( 12.684 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.018ns
+    Clock Pessimism Removal (CPR):    0.130ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    PBlock               Netlist Resource(s)
+  -------------------------------------------------------------------    ----------------------------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r                       
+    PS7_X0Y0             PS7                          0.000     0.000 r                       u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.207     1.207                         u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.101     1.308 r                       u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        1.710     3.018                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+    RAMB18_X1Y14         RAMB18E1                                     r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------    ----------------------------------------
+    RAMB18_X1Y14         RAMB18E1 (Prop_ramb18e1_CLKBWRCLK_DOBDO[5])
+                                                      2.454     5.472 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           1.263     6.735                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X24Y38         LUT3 (Prop_lut3_I1_O)        0.150     6.885 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=10, routed)          1.002     7.887                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+    SLICE_X24Y36         RAMD32 (Prop_ramd32_RADR1_O)
+                                                      0.384     8.271 f  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.403     8.674                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X23Y36         LUT3 (Prop_lut3_I2_O)        0.331     9.005 f  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=19, routed)          0.870     9.875                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X21Y36         LUT6 (Prop_lut6_I1_O)        0.124     9.999 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=2, routed)           0.275    10.274                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X21Y36         LUT2 (Prop_lut2_I0_O)        0.124    10.398 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=4, routed)           0.703    11.101                         u_semh/u_harness/monitor_txwrite
+    SLICE_X19Y32         LUT2 (Prop_lut2_I0_O)        0.124    11.225 r                       u_semh/u_harness/wp[0]_i_1/O
+                         net (fo=13, routed)          0.512    11.737                         u_semh/u_harness/wp[0]
+    SLICE_X16Y32         FDRE                                         r                       u_semh/u_harness/wp_reg[4]/CE
+  -------------------------------------------------------------------    ----------------------------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r                       
+    PS7_X0Y0             PS7                          0.000    10.000 r                       u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.101    11.101                         u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.091    11.192 r                       u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        1.492    12.684                         u_semh/u_harness/FCLK
+    SLICE_X16Y32         FDRE                                         r                       u_semh/u_harness/wp_reg[4]/C
+                         clock pessimism              0.130    12.814                           
+                         clock uncertainty           -0.154    12.660                           
+    SLICE_X16Y32         FDRE (Setup_fdre_C_CE)      -0.169    12.491                           u_semh/u_harness/wp_reg[4]
+  -------------------------------------------------------------------
+                         required time                         12.491                           
+                         arrival time                         -11.737                           
+  -------------------------------------------------------------------
+                         slack                                  0.755                           
+
+Slack (MET) :             0.755ns  (required time - arrival time)
+  Source:                 sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+                            (rising edge-triggered cell RAMB18E1 clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_semh/u_harness/wp_reg[6]/CE
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        8.718ns  (logic 3.691ns (42.337%)  route 5.027ns (57.663%))
+  Logic Levels:           6  (LUT2=2 LUT3=2 LUT6=1 RAMD32=1)
+  Clock Path Skew:        -0.204ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.684ns = ( 12.684 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.018ns
+    Clock Pessimism Removal (CPR):    0.130ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    PBlock               Netlist Resource(s)
+  -------------------------------------------------------------------    ----------------------------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r                       
+    PS7_X0Y0             PS7                          0.000     0.000 r                       u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.207     1.207                         u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.101     1.308 r                       u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        1.710     3.018                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+    RAMB18_X1Y14         RAMB18E1                                     r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------    ----------------------------------------
+    RAMB18_X1Y14         RAMB18E1 (Prop_ramb18e1_CLKBWRCLK_DOBDO[5])
+                                                      2.454     5.472 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           1.263     6.735                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X24Y38         LUT3 (Prop_lut3_I1_O)        0.150     6.885 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=10, routed)          1.002     7.887                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+    SLICE_X24Y36         RAMD32 (Prop_ramd32_RADR1_O)
+                                                      0.384     8.271 f  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.403     8.674                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X23Y36         LUT3 (Prop_lut3_I2_O)        0.331     9.005 f  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=19, routed)          0.870     9.875                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X21Y36         LUT6 (Prop_lut6_I1_O)        0.124     9.999 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=2, routed)           0.275    10.274                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X21Y36         LUT2 (Prop_lut2_I0_O)        0.124    10.398 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=4, routed)           0.703    11.101                         u_semh/u_harness/monitor_txwrite
+    SLICE_X19Y32         LUT2 (Prop_lut2_I0_O)        0.124    11.225 r                       u_semh/u_harness/wp[0]_i_1/O
+                         net (fo=13, routed)          0.512    11.737                         u_semh/u_harness/wp[0]
+    SLICE_X16Y32         FDRE                                         r                       u_semh/u_harness/wp_reg[6]/CE
+  -------------------------------------------------------------------    ----------------------------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r                       
+    PS7_X0Y0             PS7                          0.000    10.000 r                       u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.101    11.101                         u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.091    11.192 r                       u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        1.492    12.684                         u_semh/u_harness/FCLK
+    SLICE_X16Y32         FDRE                                         r                       u_semh/u_harness/wp_reg[6]/C
+                         clock pessimism              0.130    12.814                           
+                         clock uncertainty           -0.154    12.660                           
+    SLICE_X16Y32         FDRE (Setup_fdre_C_CE)      -0.169    12.491                           u_semh/u_harness/wp_reg[6]
+  -------------------------------------------------------------------
+                         required time                         12.491                           
+                         arrival time                         -11.737                           
+  -------------------------------------------------------------------
+                         slack                                  0.755                           
+
+Slack (MET) :             0.755ns  (required time - arrival time)
+  Source:                 sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+                            (rising edge-triggered cell RAMB18E1 clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_semh/u_harness/wp_reg[7]/CE
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        8.718ns  (logic 3.691ns (42.337%)  route 5.027ns (57.663%))
+  Logic Levels:           6  (LUT2=2 LUT3=2 LUT6=1 RAMD32=1)
+  Clock Path Skew:        -0.204ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.684ns = ( 12.684 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.018ns
+    Clock Pessimism Removal (CPR):    0.130ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    PBlock               Netlist Resource(s)
+  -------------------------------------------------------------------    ----------------------------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r                       
+    PS7_X0Y0             PS7                          0.000     0.000 r                       u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.207     1.207                         u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.101     1.308 r                       u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        1.710     3.018                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+    RAMB18_X1Y14         RAMB18E1                                     r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------    ----------------------------------------
+    RAMB18_X1Y14         RAMB18E1 (Prop_ramb18e1_CLKBWRCLK_DOBDO[5])
+                                                      2.454     5.472 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           1.263     6.735                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X24Y38         LUT3 (Prop_lut3_I1_O)        0.150     6.885 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=10, routed)          1.002     7.887                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+    SLICE_X24Y36         RAMD32 (Prop_ramd32_RADR1_O)
+                                                      0.384     8.271 f  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.403     8.674                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X23Y36         LUT3 (Prop_lut3_I2_O)        0.331     9.005 f  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=19, routed)          0.870     9.875                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X21Y36         LUT6 (Prop_lut6_I1_O)        0.124     9.999 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=2, routed)           0.275    10.274                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X21Y36         LUT2 (Prop_lut2_I0_O)        0.124    10.398 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=4, routed)           0.703    11.101                         u_semh/u_harness/monitor_txwrite
+    SLICE_X19Y32         LUT2 (Prop_lut2_I0_O)        0.124    11.225 r                       u_semh/u_harness/wp[0]_i_1/O
+                         net (fo=13, routed)          0.512    11.737                         u_semh/u_harness/wp[0]
+    SLICE_X16Y32         FDRE                                         r                       u_semh/u_harness/wp_reg[7]/CE
+  -------------------------------------------------------------------    ----------------------------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r                       
+    PS7_X0Y0             PS7                          0.000    10.000 r                       u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.101    11.101                         u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.091    11.192 r                       u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        1.492    12.684                         u_semh/u_harness/FCLK
+    SLICE_X16Y32         FDRE                                         r                       u_semh/u_harness/wp_reg[7]/C
+                         clock pessimism              0.130    12.814                           
+                         clock uncertainty           -0.154    12.660                           
+    SLICE_X16Y32         FDRE (Setup_fdre_C_CE)      -0.169    12.491                           u_semh/u_harness/wp_reg[7]
+  -------------------------------------------------------------------
+                         required time                         12.491                           
+                         arrival time                         -11.737                           
+  -------------------------------------------------------------------
+                         slack                                  0.755                           
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.053ns  (arrival time - required time)
+  Source:                 u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/mhandshake_r_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bresp_cnt_reg[0]/CE
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_fpga_0 rise@0.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        0.282ns  (logic 0.141ns (50.041%)  route 0.141ns (49.959%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.267ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.223ns
+    Source Clock Delay      (SCD):    0.927ns
+    Clock Pessimism Removal (CPR):    0.029ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.315     0.315    u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.026     0.341 r  u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        0.586     0.927    u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/aclk
+    SLICE_X5Y49          FDRE                                         r  u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/mhandshake_r_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X5Y49          FDRE (Prop_fdre_C_Q)         0.141     1.068 r  u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/mhandshake_r_reg/Q
+                         net (fo=12, routed)          0.141     1.208    u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/mhandshake_r
+    SLICE_X5Y51          FDRE                                         r  u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bresp_cnt_reg[0]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.341     0.341    u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.029     0.370 r  u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        0.853     1.223    u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/aclk
+    SLICE_X5Y51          FDRE                                         r  u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bresp_cnt_reg[0]/C
+                         clock pessimism             -0.029     1.194    
+    SLICE_X5Y51          FDRE (Hold_fdre_C_CE)       -0.039     1.155    u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bresp_cnt_reg[0]
+  -------------------------------------------------------------------
+                         required time                         -1.155    
+                         arrival time                           1.208    
+  -------------------------------------------------------------------
+                         slack                                  0.053    
+
+Slack (MET) :             0.053ns  (arrival time - required time)
+  Source:                 u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/mhandshake_r_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bresp_cnt_reg[1]/CE
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_fpga_0 rise@0.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        0.282ns  (logic 0.141ns (50.041%)  route 0.141ns (49.959%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.267ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.223ns
+    Source Clock Delay      (SCD):    0.927ns
+    Clock Pessimism Removal (CPR):    0.029ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.315     0.315    u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.026     0.341 r  u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        0.586     0.927    u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/aclk
+    SLICE_X5Y49          FDRE                                         r  u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/mhandshake_r_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X5Y49          FDRE (Prop_fdre_C_Q)         0.141     1.068 r  u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/mhandshake_r_reg/Q
+                         net (fo=12, routed)          0.141     1.208    u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/mhandshake_r
+    SLICE_X5Y51          FDRE                                         r  u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bresp_cnt_reg[1]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.341     0.341    u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.029     0.370 r  u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        0.853     1.223    u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/aclk
+    SLICE_X5Y51          FDRE                                         r  u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bresp_cnt_reg[1]/C
+                         clock pessimism             -0.029     1.194    
+    SLICE_X5Y51          FDRE (Hold_fdre_C_CE)       -0.039     1.155    u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bresp_cnt_reg[1]
+  -------------------------------------------------------------------
+                         required time                         -1.155    
+                         arrival time                           1.208    
+  -------------------------------------------------------------------
+                         slack                                  0.053    
+
+Slack (MET) :             0.053ns  (arrival time - required time)
+  Source:                 u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/mhandshake_r_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bresp_cnt_reg[2]/CE
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_fpga_0 rise@0.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        0.282ns  (logic 0.141ns (50.041%)  route 0.141ns (49.959%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.267ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.223ns
+    Source Clock Delay      (SCD):    0.927ns
+    Clock Pessimism Removal (CPR):    0.029ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.315     0.315    u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.026     0.341 r  u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        0.586     0.927    u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/aclk
+    SLICE_X5Y49          FDRE                                         r  u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/mhandshake_r_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X5Y49          FDRE (Prop_fdre_C_Q)         0.141     1.068 r  u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/mhandshake_r_reg/Q
+                         net (fo=12, routed)          0.141     1.208    u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/mhandshake_r
+    SLICE_X5Y51          FDRE                                         r  u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bresp_cnt_reg[2]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.341     0.341    u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.029     0.370 r  u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        0.853     1.223    u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/aclk
+    SLICE_X5Y51          FDRE                                         r  u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bresp_cnt_reg[2]/C
+                         clock pessimism             -0.029     1.194    
+    SLICE_X5Y51          FDRE (Hold_fdre_C_CE)       -0.039     1.155    u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bresp_cnt_reg[2]
+  -------------------------------------------------------------------
+                         required time                         -1.155    
+                         arrival time                           1.208    
+  -------------------------------------------------------------------
+                         slack                                  0.053    
+
+Slack (MET) :             0.053ns  (arrival time - required time)
+  Source:                 u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/mhandshake_r_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bresp_cnt_reg[3]/CE
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_fpga_0 rise@0.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        0.282ns  (logic 0.141ns (50.041%)  route 0.141ns (49.959%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.267ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.223ns
+    Source Clock Delay      (SCD):    0.927ns
+    Clock Pessimism Removal (CPR):    0.029ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.315     0.315    u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.026     0.341 r  u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        0.586     0.927    u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/aclk
+    SLICE_X5Y49          FDRE                                         r  u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/mhandshake_r_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X5Y49          FDRE (Prop_fdre_C_Q)         0.141     1.068 r  u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/mhandshake_r_reg/Q
+                         net (fo=12, routed)          0.141     1.208    u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/mhandshake_r
+    SLICE_X5Y51          FDRE                                         r  u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bresp_cnt_reg[3]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.341     0.341    u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.029     0.370 r  u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        0.853     1.223    u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/aclk
+    SLICE_X5Y51          FDRE                                         r  u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bresp_cnt_reg[3]/C
+                         clock pessimism             -0.029     1.194    
+    SLICE_X5Y51          FDRE (Hold_fdre_C_CE)       -0.039     1.155    u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bresp_cnt_reg[3]
+  -------------------------------------------------------------------
+                         required time                         -1.155    
+                         arrival time                           1.208    
+  -------------------------------------------------------------------
+                         slack                                  0.053    
+
+Slack (MET) :             0.053ns  (arrival time - required time)
+  Source:                 u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/mhandshake_r_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bresp_cnt_reg[4]/CE
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_fpga_0 rise@0.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        0.282ns  (logic 0.141ns (50.041%)  route 0.141ns (49.959%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.267ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.223ns
+    Source Clock Delay      (SCD):    0.927ns
+    Clock Pessimism Removal (CPR):    0.029ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.315     0.315    u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.026     0.341 r  u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        0.586     0.927    u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/aclk
+    SLICE_X5Y49          FDRE                                         r  u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/mhandshake_r_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X5Y49          FDRE (Prop_fdre_C_Q)         0.141     1.068 r  u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/mhandshake_r_reg/Q
+                         net (fo=12, routed)          0.141     1.208    u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/mhandshake_r
+    SLICE_X5Y51          FDRE                                         r  u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bresp_cnt_reg[4]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.341     0.341    u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.029     0.370 r  u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        0.853     1.223    u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/aclk
+    SLICE_X5Y51          FDRE                                         r  u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bresp_cnt_reg[4]/C
+                         clock pessimism             -0.029     1.194    
+    SLICE_X5Y51          FDRE (Hold_fdre_C_CE)       -0.039     1.155    u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bresp_cnt_reg[4]
+  -------------------------------------------------------------------
+                         required time                         -1.155    
+                         arrival time                           1.208    
+  -------------------------------------------------------------------
+                         slack                                  0.053    
+
+Slack (MET) :             0.053ns  (arrival time - required time)
+  Source:                 u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/mhandshake_r_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bresp_cnt_reg[5]/CE
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_fpga_0 rise@0.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        0.282ns  (logic 0.141ns (50.041%)  route 0.141ns (49.959%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.267ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.223ns
+    Source Clock Delay      (SCD):    0.927ns
+    Clock Pessimism Removal (CPR):    0.029ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.315     0.315    u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.026     0.341 r  u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        0.586     0.927    u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/aclk
+    SLICE_X5Y49          FDRE                                         r  u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/mhandshake_r_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X5Y49          FDRE (Prop_fdre_C_Q)         0.141     1.068 r  u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/mhandshake_r_reg/Q
+                         net (fo=12, routed)          0.141     1.208    u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/mhandshake_r
+    SLICE_X5Y51          FDRE                                         r  u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bresp_cnt_reg[5]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.341     0.341    u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.029     0.370 r  u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        0.853     1.223    u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/aclk
+    SLICE_X5Y51          FDRE                                         r  u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bresp_cnt_reg[5]/C
+                         clock pessimism             -0.029     1.194    
+    SLICE_X5Y51          FDRE (Hold_fdre_C_CE)       -0.039     1.155    u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bresp_cnt_reg[5]
+  -------------------------------------------------------------------
+                         required time                         -1.155    
+                         arrival time                           1.208    
+  -------------------------------------------------------------------
+                         slack                                  0.053    
+
+Slack (MET) :             0.057ns  (arrival time - required time)
+  Source:                 u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/SI_REG/b.b_pipe/m_payload_i_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/MAXIGP0BRESP[1]
+                            (rising edge-triggered cell PS7 clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_fpga_0 rise@0.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        0.314ns  (logic 0.128ns (40.730%)  route 0.186ns (59.270%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.311ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.263ns
+    Source Clock Delay      (SCD):    0.923ns
+    Clock Pessimism Removal (CPR):    0.029ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.315     0.315    u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.026     0.341 r  u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        0.582     0.923    u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/SI_REG/b.b_pipe/aclk
+    SLICE_X1Y51          FDRE                                         r  u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/SI_REG/b.b_pipe/m_payload_i_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X1Y51          FDRE (Prop_fdre_C_Q)         0.128     1.051 r  u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/SI_REG/b.b_pipe/m_payload_i_reg[1]/Q
+                         net (fo=1, routed)           0.186     1.237    u_bd/sem_bd_i/processing_system7_0/inst/M_AXI_GP0_BRESP[1]
+    PS7_X0Y0             PS7                                          r  u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/MAXIGP0BRESP[1]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.341     0.341    u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.029     0.370 r  u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        0.893     1.263    u_bd/sem_bd_i/processing_system7_0/inst/M_AXI_GP0_ACLK
+    PS7_X0Y0             PS7                                          r  u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/MAXIGP0ACLK
+                         clock pessimism             -0.029     1.234    
+    PS7_X0Y0             PS7 (Hold_ps7_MAXIGP0ACLK_MAXIGP0BRESP[1])
+                                                     -0.054     1.180    u_bd/sem_bd_i/processing_system7_0/inst/PS7_i
+  -------------------------------------------------------------------
+                         required time                         -1.180    
+                         arrival time                           1.237    
+  -------------------------------------------------------------------
+                         slack                                  0.057    
+
+Slack (MET) :             0.064ns  (arrival time - required time)
+  Source:                 u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.aw_channel_0/cmd_translator_0/wrap_cmd_0/axlen_cnt_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.aw_channel_0/cmd_translator_0/wrap_cmd_0/axlen_cnt_reg[4]/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_fpga_0 rise@0.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        0.425ns  (logic 0.186ns (43.741%)  route 0.239ns (56.259%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.270ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.205ns
+    Source Clock Delay      (SCD):    0.906ns
+    Clock Pessimism Removal (CPR):    0.029ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.315     0.315    u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.026     0.341 r  u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        0.565     0.906    u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.aw_channel_0/cmd_translator_0/wrap_cmd_0/aclk
+    SLICE_X7Y50          FDRE                                         r  u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.aw_channel_0/cmd_translator_0/wrap_cmd_0/axlen_cnt_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X7Y50          FDRE (Prop_fdre_C_Q)         0.141     1.047 r  u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.aw_channel_0/cmd_translator_0/wrap_cmd_0/axlen_cnt_reg[1]/Q
+                         net (fo=6, routed)           0.239     1.286    u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.aw_channel_0/cmd_translator_0/wrap_cmd_0/axlen_cnt_reg_n_0_[1]
+    SLICE_X7Y49          LUT6 (Prop_lut6_I2_O)        0.045     1.331 r  u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.aw_channel_0/cmd_translator_0/wrap_cmd_0/axlen_cnt[4]_i_1/O
+                         net (fo=1, routed)           0.000     1.331    u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.aw_channel_0/cmd_translator_0/wrap_cmd_0/axlen_cnt[4]_i_1_n_0
+    SLICE_X7Y49          FDRE                                         r  u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.aw_channel_0/cmd_translator_0/wrap_cmd_0/axlen_cnt_reg[4]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.341     0.341    u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.029     0.370 r  u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        0.835     1.205    u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.aw_channel_0/cmd_translator_0/wrap_cmd_0/aclk
+    SLICE_X7Y49          FDRE                                         r  u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.aw_channel_0/cmd_translator_0/wrap_cmd_0/axlen_cnt_reg[4]/C
+                         clock pessimism             -0.029     1.176    
+    SLICE_X7Y49          FDRE (Hold_fdre_C_D)         0.091     1.267    u_bd/sem_bd_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.aw_channel_0/cmd_translator_0/wrap_cmd_0/axlen_cnt_reg[4]
+  -------------------------------------------------------------------
+                         required time                         -1.267    
+                         arrival time                           1.331    
+  -------------------------------------------------------------------
+                         slack                                  0.064    
+
+Slack (MET) :             0.072ns  (arrival time - required time)
+  Source:                 sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+                            (rising edge-triggered cell RAMB36E1 clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_fpga_0 rise@0.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        0.410ns  (logic 0.186ns (45.323%)  route 0.224ns (54.677%))
+  Logic Levels:           1  (LUT5=1)
+  Clock Path Skew:        0.072ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.228ns
+    Source Clock Delay      (SCD):    0.894ns
+    Clock Pessimism Removal (CPR):    0.262ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    PBlock               Netlist Resource(s)
+  -------------------------------------------------------------------    ----------------------------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r                       
+    PS7_X0Y0             PS7                          0.000     0.000 r                       u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.315     0.315                         u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.026     0.341 r                       u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        0.553     0.894                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X29Y27         FDRE                                         r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+  -------------------------------------------------------------------    ----------------------------------------
+    SLICE_X29Y27         FDRE (Prop_fdre_C_Q)         0.141     1.035 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=1, routed)           0.087     1.122                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+    SLICE_X28Y27         LUT5 (Prop_lut5_I4_O)        0.045     1.167 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+                         net (fo=2, routed)           0.137     1.304                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+    RAMB36_X1Y5          RAMB36E1                                     r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------    ----------------------------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r                       
+    PS7_X0Y0             PS7                          0.000     0.000 r                       u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.341     0.341                         u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.029     0.370 r                       u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        0.858     1.228                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+    RAMB36_X1Y5          RAMB36E1                                     r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+                         clock pessimism             -0.262     0.966                           
+    RAMB36_X1Y5          RAMB36E1 (Hold_ramb36e1_CLKBWRCLK_DIBDI[30])
+                                                      0.266     1.232    SEM_CONTROLLER         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------
+                         required time                         -1.232                           
+                         arrival time                           1.304                           
+  -------------------------------------------------------------------
+                         slack                                  0.072                           
+
+Slack (MET) :             0.076ns  (arrival time - required time)
+  Source:                 sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+                            (rising edge-triggered cell RAMS32 clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_fpga_0 rise@0.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        0.419ns  (logic 0.141ns (33.665%)  route 0.278ns (66.335%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.033ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.195ns
+    Source Clock Delay      (SCD):    0.900ns
+    Clock Pessimism Removal (CPR):    0.262ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    PBlock               Netlist Resource(s)
+  -------------------------------------------------------------------    ----------------------------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r                       
+    PS7_X0Y0             PS7                          0.000     0.000 r                       u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.315     0.315                         u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.026     0.341 r                       u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        0.559     0.900                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+    SLICE_X17Y36         FDRE                                         r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+  -------------------------------------------------------------------    ----------------------------------------
+    SLICE_X17Y36         FDRE (Prop_fdre_C_Q)         0.141     1.041 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>
+                         net (fo=12, routed)          0.278     1.318                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+    SLICE_X20Y36         RAMS32                                       r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------    ----------------------------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r                       
+    PS7_X0Y0             PS7                          0.000     0.000 r                       u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.341     0.341                         u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.029     0.370 r                       u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        0.825     1.195                         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+    SLICE_X20Y36         RAMS32                                       r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+                         clock pessimism             -0.262     0.933                           
+    SLICE_X20Y36         RAMS32 (Hold_rams32_CLK_ADR0)
+                                                      0.310     1.243    SEM_CONTROLLER         sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------
+                         required time                         -1.243                           
+                         arrival time                           1.318                           
+  -------------------------------------------------------------------
+                         slack                                  0.076                           
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         clk_fpga_0
+Waveform(ns):       { 0.000 5.000 }
+Period(ns):         10.000
+Sources:            { u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0] }
+
+Check Type        Corner  Lib Pin             Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location      Pin
+Min Period        n/a     ICAPE2/CLK          n/a            10.000        10.000      0.000      ICAP_X0Y1     u_semh/u_icap/CLK
+Min Period        n/a     RAMB36E1/CLKARDCLK  n/a            3.361         10.000      6.639      RAMB36_X1Y5   sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+Min Period        n/a     RAMB36E1/CLKBWRCLK  n/a            3.361         10.000      6.639      RAMB36_X1Y5   sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+Min Period        n/a     RAMB36E1/CLKARDCLK  n/a            3.361         10.000      6.639      RAMB36_X1Y4   sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+Min Period        n/a     RAMB36E1/CLKBWRCLK  n/a            3.361         10.000      6.639      RAMB36_X1Y4   sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+Min Period        n/a     RAMB36E1/CLKARDCLK  n/a            2.944         10.000      7.056      RAMB36_X0Y7   u_semh/u_harness/ram_reg/CLKARDCLK
+Min Period        n/a     RAMB18E1/CLKARDCLK  n/a            2.944         10.000      7.056      RAMB18_X1Y12  sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+Min Period        n/a     RAMB18E1/CLKBWRCLK  n/a            2.944         10.000      7.056      RAMB18_X1Y12  sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+Min Period        n/a     RAMB36E1/CLKBWRCLK  n/a            2.576         10.000      7.424      RAMB36_X0Y7   u_semh/u_harness/ram_reg/CLKBWRCLK
+Min Period        n/a     RAMB18E1/CLKARDCLK  n/a            2.576         10.000      7.424      RAMB18_X1Y14  sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+Low Pulse Width   Slow    RAMS64E/CLK         n/a            1.250         5.000       3.750      SLICE_X16Y37  sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+Low Pulse Width   Fast    RAMS64E/CLK         n/a            1.250         5.000       3.750      SLICE_X16Y37  sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+Low Pulse Width   Slow    RAMS64E/CLK         n/a            1.250         5.000       3.750      SLICE_X16Y37  sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+Low Pulse Width   Fast    RAMS64E/CLK         n/a            1.250         5.000       3.750      SLICE_X16Y37  sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+Low Pulse Width   Slow    RAMS64E/CLK         n/a            1.250         5.000       3.750      SLICE_X16Y37  sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+Low Pulse Width   Fast    RAMS64E/CLK         n/a            1.250         5.000       3.750      SLICE_X16Y37  sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+Low Pulse Width   Slow    RAMS64E/CLK         n/a            1.250         5.000       3.750      SLICE_X16Y37  sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+Low Pulse Width   Fast    RAMS64E/CLK         n/a            1.250         5.000       3.750      SLICE_X16Y37  sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+Low Pulse Width   Slow    RAMS64E/CLK         n/a            1.250         5.000       3.750      SLICE_X16Y36  sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+Low Pulse Width   Fast    RAMS64E/CLK         n/a            1.250         5.000       3.750      SLICE_X16Y36  sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+High Pulse Width  Slow    RAMS64E/CLK         n/a            1.250         5.000       3.750      SLICE_X16Y37  sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+High Pulse Width  Fast    RAMS64E/CLK         n/a            1.250         5.000       3.750      SLICE_X16Y37  sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+High Pulse Width  Slow    RAMS64E/CLK         n/a            1.250         5.000       3.750      SLICE_X16Y37  sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+High Pulse Width  Fast    RAMS64E/CLK         n/a            1.250         5.000       3.750      SLICE_X16Y37  sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+High Pulse Width  Slow    RAMS64E/CLK         n/a            1.250         5.000       3.750      SLICE_X16Y37  sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+High Pulse Width  Fast    RAMS64E/CLK         n/a            1.250         5.000       3.750      SLICE_X16Y37  sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+High Pulse Width  Slow    RAMS64E/CLK         n/a            1.250         5.000       3.750      SLICE_X16Y37  sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+High Pulse Width  Fast    RAMS64E/CLK         n/a            1.250         5.000       3.750      SLICE_X16Y37  sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+High Pulse Width  Slow    RAMS64E/CLK         n/a            1.250         5.000       3.750      SLICE_X16Y36  sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+High Pulse Width  Fast    RAMS64E/CLK         n/a            1.250         5.000       3.750      SLICE_X16Y36  sem_top/sem_harness_top/sem_0/<hidden>/<hidden>/<hidden>
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  
+  To Clock:  clk_fpga_0
+
+Setup :            0  Failing Endpoints,  Worst Slack        0.750ns,  Total Violation        0.000ns
+Hold  :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.750ns  (required time - arrival time)
+  Source:                 u_semh/u_frame_ecc/ECCERROR
+                            (internal pin)
+  Destination:            sem_top/sem_harness_top/sem_0/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            9.000ns  (MaxDelay Path 9.000ns)
+  Data Path Delay:        7.843ns  (logic 0.152ns (1.938%)  route 7.691ns (98.062%))
+  Logic Levels:           1  (LUT3=1)
+  Timing Exception:       MaxDelay Path 9.000ns -datapath_only
+
+    Location             Delay type                Incr(ns)  Path(ns)    PBlock               Netlist Resource(s)
+  -------------------------------------------------------------------    ----------------------------------------
+    FRAME_ECC_X0Y0       FRAME_ECCE2                  0.000     0.000 r                       u_semh/u_frame_ecc/ECCERROR
+                         net (fo=2, routed)           6.675     6.675                         sem_top/sem_harness_top/sem_0/<hidden>
+    SLICE_X15Y40         LUT3 (Prop_lut3_I0_O)        0.152     6.827 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>
+                         net (fo=69, routed)          1.016     7.843                         sem_top/sem_harness_top/sem_0/<hidden>
+    SLICE_X17Y29         FDRE                                         r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>
+  -------------------------------------------------------------------    ----------------------------------------
+
+                         max delay                    9.000     9.000                         
+    SLICE_X17Y29         FDRE (Setup_fdre_C_CE)      -0.407     8.593    SEM_CONTROLLER         sem_top/sem_harness_top/sem_0/<hidden>
+  -------------------------------------------------------------------
+                         required time                          8.593                           
+                         arrival time                          -7.843                           
+  -------------------------------------------------------------------
+                         slack                                  0.750                           
+
+Slack (MET) :             0.750ns  (required time - arrival time)
+  Source:                 u_semh/u_frame_ecc/ECCERROR
+                            (internal pin)
+  Destination:            sem_top/sem_harness_top/sem_0/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            9.000ns  (MaxDelay Path 9.000ns)
+  Data Path Delay:        7.843ns  (logic 0.152ns (1.938%)  route 7.691ns (98.062%))
+  Logic Levels:           1  (LUT3=1)
+  Timing Exception:       MaxDelay Path 9.000ns -datapath_only
+
+    Location             Delay type                Incr(ns)  Path(ns)    PBlock               Netlist Resource(s)
+  -------------------------------------------------------------------    ----------------------------------------
+    FRAME_ECC_X0Y0       FRAME_ECCE2                  0.000     0.000 r                       u_semh/u_frame_ecc/ECCERROR
+                         net (fo=2, routed)           6.675     6.675                         sem_top/sem_harness_top/sem_0/<hidden>
+    SLICE_X15Y40         LUT3 (Prop_lut3_I0_O)        0.152     6.827 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>
+                         net (fo=69, routed)          1.016     7.843                         sem_top/sem_harness_top/sem_0/<hidden>
+    SLICE_X17Y29         FDRE                                         r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>
+  -------------------------------------------------------------------    ----------------------------------------
+
+                         max delay                    9.000     9.000                         
+    SLICE_X17Y29         FDRE (Setup_fdre_C_CE)      -0.407     8.593    SEM_CONTROLLER         sem_top/sem_harness_top/sem_0/<hidden>
+  -------------------------------------------------------------------
+                         required time                          8.593                           
+                         arrival time                          -7.843                           
+  -------------------------------------------------------------------
+                         slack                                  0.750                           
+
+Slack (MET) :             0.750ns  (required time - arrival time)
+  Source:                 u_semh/u_frame_ecc/ECCERROR
+                            (internal pin)
+  Destination:            sem_top/sem_harness_top/sem_0/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            9.000ns  (MaxDelay Path 9.000ns)
+  Data Path Delay:        7.843ns  (logic 0.152ns (1.938%)  route 7.691ns (98.062%))
+  Logic Levels:           1  (LUT3=1)
+  Timing Exception:       MaxDelay Path 9.000ns -datapath_only
+
+    Location             Delay type                Incr(ns)  Path(ns)    PBlock               Netlist Resource(s)
+  -------------------------------------------------------------------    ----------------------------------------
+    FRAME_ECC_X0Y0       FRAME_ECCE2                  0.000     0.000 r                       u_semh/u_frame_ecc/ECCERROR
+                         net (fo=2, routed)           6.675     6.675                         sem_top/sem_harness_top/sem_0/<hidden>
+    SLICE_X15Y40         LUT3 (Prop_lut3_I0_O)        0.152     6.827 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>
+                         net (fo=69, routed)          1.016     7.843                         sem_top/sem_harness_top/sem_0/<hidden>
+    SLICE_X17Y29         FDRE                                         r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>
+  -------------------------------------------------------------------    ----------------------------------------
+
+                         max delay                    9.000     9.000                         
+    SLICE_X17Y29         FDRE (Setup_fdre_C_CE)      -0.407     8.593    SEM_CONTROLLER         sem_top/sem_harness_top/sem_0/<hidden>
+  -------------------------------------------------------------------
+                         required time                          8.593                           
+                         arrival time                          -7.843                           
+  -------------------------------------------------------------------
+                         slack                                  0.750                           
+
+Slack (MET) :             0.750ns  (required time - arrival time)
+  Source:                 u_semh/u_frame_ecc/ECCERROR
+                            (internal pin)
+  Destination:            sem_top/sem_harness_top/sem_0/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            9.000ns  (MaxDelay Path 9.000ns)
+  Data Path Delay:        7.843ns  (logic 0.152ns (1.938%)  route 7.691ns (98.062%))
+  Logic Levels:           1  (LUT3=1)
+  Timing Exception:       MaxDelay Path 9.000ns -datapath_only
+
+    Location             Delay type                Incr(ns)  Path(ns)    PBlock               Netlist Resource(s)
+  -------------------------------------------------------------------    ----------------------------------------
+    FRAME_ECC_X0Y0       FRAME_ECCE2                  0.000     0.000 r                       u_semh/u_frame_ecc/ECCERROR
+                         net (fo=2, routed)           6.675     6.675                         sem_top/sem_harness_top/sem_0/<hidden>
+    SLICE_X15Y40         LUT3 (Prop_lut3_I0_O)        0.152     6.827 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>
+                         net (fo=69, routed)          1.016     7.843                         sem_top/sem_harness_top/sem_0/<hidden>
+    SLICE_X17Y29         FDRE                                         r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>
+  -------------------------------------------------------------------    ----------------------------------------
+
+                         max delay                    9.000     9.000                         
+    SLICE_X17Y29         FDRE (Setup_fdre_C_CE)      -0.407     8.593    SEM_CONTROLLER         sem_top/sem_harness_top/sem_0/<hidden>
+  -------------------------------------------------------------------
+                         required time                          8.593                           
+                         arrival time                          -7.843                           
+  -------------------------------------------------------------------
+                         slack                                  0.750                           
+
+Slack (MET) :             0.750ns  (required time - arrival time)
+  Source:                 u_semh/u_frame_ecc/ECCERROR
+                            (internal pin)
+  Destination:            sem_top/sem_harness_top/sem_0/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            9.000ns  (MaxDelay Path 9.000ns)
+  Data Path Delay:        7.843ns  (logic 0.152ns (1.938%)  route 7.691ns (98.062%))
+  Logic Levels:           1  (LUT3=1)
+  Timing Exception:       MaxDelay Path 9.000ns -datapath_only
+
+    Location             Delay type                Incr(ns)  Path(ns)    PBlock               Netlist Resource(s)
+  -------------------------------------------------------------------    ----------------------------------------
+    FRAME_ECC_X0Y0       FRAME_ECCE2                  0.000     0.000 r                       u_semh/u_frame_ecc/ECCERROR
+                         net (fo=2, routed)           6.675     6.675                         sem_top/sem_harness_top/sem_0/<hidden>
+    SLICE_X15Y40         LUT3 (Prop_lut3_I0_O)        0.152     6.827 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>
+                         net (fo=69, routed)          1.016     7.843                         sem_top/sem_harness_top/sem_0/<hidden>
+    SLICE_X17Y29         FDRE                                         r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>
+  -------------------------------------------------------------------    ----------------------------------------
+
+                         max delay                    9.000     9.000                         
+    SLICE_X17Y29         FDRE (Setup_fdre_C_CE)      -0.407     8.593    SEM_CONTROLLER         sem_top/sem_harness_top/sem_0/<hidden>
+  -------------------------------------------------------------------
+                         required time                          8.593                           
+                         arrival time                          -7.843                           
+  -------------------------------------------------------------------
+                         slack                                  0.750                           
+
+Slack (MET) :             0.776ns  (required time - arrival time)
+  Source:                 u_semh/u_frame_ecc/ECCERROR
+                            (internal pin)
+  Destination:            sem_top/sem_harness_top/sem_0/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            9.000ns  (MaxDelay Path 9.000ns)
+  Data Path Delay:        7.817ns  (logic 0.152ns (1.944%)  route 7.665ns (98.056%))
+  Logic Levels:           1  (LUT3=1)
+  Timing Exception:       MaxDelay Path 9.000ns -datapath_only
+
+    Location             Delay type                Incr(ns)  Path(ns)    PBlock               Netlist Resource(s)
+  -------------------------------------------------------------------    ----------------------------------------
+    FRAME_ECC_X0Y0       FRAME_ECCE2                  0.000     0.000 r                       u_semh/u_frame_ecc/ECCERROR
+                         net (fo=2, routed)           6.675     6.675                         sem_top/sem_harness_top/sem_0/<hidden>
+    SLICE_X15Y40         LUT3 (Prop_lut3_I0_O)        0.152     6.827 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>
+                         net (fo=69, routed)          0.990     7.817                         sem_top/sem_harness_top/sem_0/<hidden>
+    SLICE_X15Y30         FDRE                                         r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>
+  -------------------------------------------------------------------    ----------------------------------------
+
+                         max delay                    9.000     9.000                         
+    SLICE_X15Y30         FDRE (Setup_fdre_C_CE)      -0.407     8.593    SEM_CONTROLLER         sem_top/sem_harness_top/sem_0/<hidden>
+  -------------------------------------------------------------------
+                         required time                          8.593                           
+                         arrival time                          -7.817                           
+  -------------------------------------------------------------------
+                         slack                                  0.776                           
+
+Slack (MET) :             0.776ns  (required time - arrival time)
+  Source:                 u_semh/u_frame_ecc/ECCERROR
+                            (internal pin)
+  Destination:            sem_top/sem_harness_top/sem_0/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            9.000ns  (MaxDelay Path 9.000ns)
+  Data Path Delay:        7.817ns  (logic 0.152ns (1.944%)  route 7.665ns (98.056%))
+  Logic Levels:           1  (LUT3=1)
+  Timing Exception:       MaxDelay Path 9.000ns -datapath_only
+
+    Location             Delay type                Incr(ns)  Path(ns)    PBlock               Netlist Resource(s)
+  -------------------------------------------------------------------    ----------------------------------------
+    FRAME_ECC_X0Y0       FRAME_ECCE2                  0.000     0.000 r                       u_semh/u_frame_ecc/ECCERROR
+                         net (fo=2, routed)           6.675     6.675                         sem_top/sem_harness_top/sem_0/<hidden>
+    SLICE_X15Y40         LUT3 (Prop_lut3_I0_O)        0.152     6.827 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>
+                         net (fo=69, routed)          0.990     7.817                         sem_top/sem_harness_top/sem_0/<hidden>
+    SLICE_X15Y30         FDRE                                         r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>
+  -------------------------------------------------------------------    ----------------------------------------
+
+                         max delay                    9.000     9.000                         
+    SLICE_X15Y30         FDRE (Setup_fdre_C_CE)      -0.407     8.593    SEM_CONTROLLER         sem_top/sem_harness_top/sem_0/<hidden>
+  -------------------------------------------------------------------
+                         required time                          8.593                           
+                         arrival time                          -7.817                           
+  -------------------------------------------------------------------
+                         slack                                  0.776                           
+
+Slack (MET) :             0.776ns  (required time - arrival time)
+  Source:                 u_semh/u_frame_ecc/ECCERROR
+                            (internal pin)
+  Destination:            sem_top/sem_harness_top/sem_0/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            9.000ns  (MaxDelay Path 9.000ns)
+  Data Path Delay:        7.817ns  (logic 0.152ns (1.944%)  route 7.665ns (98.056%))
+  Logic Levels:           1  (LUT3=1)
+  Timing Exception:       MaxDelay Path 9.000ns -datapath_only
+
+    Location             Delay type                Incr(ns)  Path(ns)    PBlock               Netlist Resource(s)
+  -------------------------------------------------------------------    ----------------------------------------
+    FRAME_ECC_X0Y0       FRAME_ECCE2                  0.000     0.000 r                       u_semh/u_frame_ecc/ECCERROR
+                         net (fo=2, routed)           6.675     6.675                         sem_top/sem_harness_top/sem_0/<hidden>
+    SLICE_X15Y40         LUT3 (Prop_lut3_I0_O)        0.152     6.827 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>
+                         net (fo=69, routed)          0.990     7.817                         sem_top/sem_harness_top/sem_0/<hidden>
+    SLICE_X15Y30         FDRE                                         r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>
+  -------------------------------------------------------------------    ----------------------------------------
+
+                         max delay                    9.000     9.000                         
+    SLICE_X15Y30         FDRE (Setup_fdre_C_CE)      -0.407     8.593    SEM_CONTROLLER         sem_top/sem_harness_top/sem_0/<hidden>
+  -------------------------------------------------------------------
+                         required time                          8.593                           
+                         arrival time                          -7.817                           
+  -------------------------------------------------------------------
+                         slack                                  0.776                           
+
+Slack (MET) :             0.776ns  (required time - arrival time)
+  Source:                 u_semh/u_frame_ecc/ECCERROR
+                            (internal pin)
+  Destination:            sem_top/sem_harness_top/sem_0/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            9.000ns  (MaxDelay Path 9.000ns)
+  Data Path Delay:        7.817ns  (logic 0.152ns (1.944%)  route 7.665ns (98.056%))
+  Logic Levels:           1  (LUT3=1)
+  Timing Exception:       MaxDelay Path 9.000ns -datapath_only
+
+    Location             Delay type                Incr(ns)  Path(ns)    PBlock               Netlist Resource(s)
+  -------------------------------------------------------------------    ----------------------------------------
+    FRAME_ECC_X0Y0       FRAME_ECCE2                  0.000     0.000 r                       u_semh/u_frame_ecc/ECCERROR
+                         net (fo=2, routed)           6.675     6.675                         sem_top/sem_harness_top/sem_0/<hidden>
+    SLICE_X15Y40         LUT3 (Prop_lut3_I0_O)        0.152     6.827 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>
+                         net (fo=69, routed)          0.990     7.817                         sem_top/sem_harness_top/sem_0/<hidden>
+    SLICE_X15Y30         FDRE                                         r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>
+  -------------------------------------------------------------------    ----------------------------------------
+
+                         max delay                    9.000     9.000                         
+    SLICE_X15Y30         FDRE (Setup_fdre_C_CE)      -0.407     8.593    SEM_CONTROLLER         sem_top/sem_harness_top/sem_0/<hidden>
+  -------------------------------------------------------------------
+                         required time                          8.593                           
+                         arrival time                          -7.817                           
+  -------------------------------------------------------------------
+                         slack                                  0.776                           
+
+Slack (MET) :             0.776ns  (required time - arrival time)
+  Source:                 u_semh/u_frame_ecc/ECCERROR
+                            (internal pin)
+  Destination:            sem_top/sem_harness_top/sem_0/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            9.000ns  (MaxDelay Path 9.000ns)
+  Data Path Delay:        7.817ns  (logic 0.152ns (1.944%)  route 7.665ns (98.056%))
+  Logic Levels:           1  (LUT3=1)
+  Timing Exception:       MaxDelay Path 9.000ns -datapath_only
+
+    Location             Delay type                Incr(ns)  Path(ns)    PBlock               Netlist Resource(s)
+  -------------------------------------------------------------------    ----------------------------------------
+    FRAME_ECC_X0Y0       FRAME_ECCE2                  0.000     0.000 r                       u_semh/u_frame_ecc/ECCERROR
+                         net (fo=2, routed)           6.675     6.675                         sem_top/sem_harness_top/sem_0/<hidden>
+    SLICE_X15Y40         LUT3 (Prop_lut3_I0_O)        0.152     6.827 r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>
+                         net (fo=69, routed)          0.990     7.817                         sem_top/sem_harness_top/sem_0/<hidden>
+    SLICE_X15Y30         FDRE                                         r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>
+  -------------------------------------------------------------------    ----------------------------------------
+
+                         max delay                    9.000     9.000                         
+    SLICE_X15Y30         FDRE (Setup_fdre_C_CE)      -0.407     8.593    SEM_CONTROLLER         sem_top/sem_harness_top/sem_0/<hidden>
+  -------------------------------------------------------------------
+                         required time                          8.593                           
+                         arrival time                          -7.817                           
+  -------------------------------------------------------------------
+                         slack                                  0.776                           
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  
+  To Clock:  clk_fpga_0
+
+Max Delay             1 Endpoint
+Min Delay           219 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKRESETN[0]
+                            (internal pin)
+  Destination:            u_bd/sem_bd_i/rst_ps7_0_100M/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/syncstages_ff_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             (none)
+  Path Type:              Setup (Max at Slow Process Corner)
+  Data Path Delay:        2.110ns  (logic 0.124ns (5.876%)  route 1.986ns (94.124%))
+  Logic Levels:           1  (LUT1=1)
+  Clock Uncertainty:      0.152ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    PS7_X0Y0             PS7                          0.000     0.000 f  u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKRESETN[0]
+                         net (fo=1, routed)           1.986     1.986    u_bd/sem_bd_i/rst_ps7_0_100M/U0/EXT_LPF/ext_reset_in
+    SLICE_X14Y50         LUT1 (Prop_lut1_I0_O)        0.124     2.110 r  u_bd/sem_bd_i/rst_ps7_0_100M/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT_i_1/O
+                         net (fo=1, routed)           0.000     2.110    u_bd/sem_bd_i/rst_ps7_0_100M/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/src_in
+    SLICE_X14Y50         FDRE                                         r  u_bd/sem_bd_i/rst_ps7_0_100M/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/syncstages_ff_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.101     1.101    u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.091     1.192 r  u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        1.492     2.684    u_bd/sem_bd_i/rst_ps7_0_100M/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/dest_clk
+    SLICE_X14Y50         FDRE                                         r  u_bd/sem_bd_i/rst_ps7_0_100M/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/syncstages_ff_reg[0]/C
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKRESETN[0]
+                            (internal pin)
+  Destination:            u_bd/sem_bd_i/rst_ps7_0_100M/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/syncstages_ff_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             (none)
+  Path Type:              Hold (Min at Fast Process Corner)
+  Data Path Delay:        0.908ns  (logic 0.045ns (4.954%)  route 0.863ns (95.046%))
+  Logic Levels:           1  (LUT1=1)
+  Clock Uncertainty:      0.152ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    PS7_X0Y0             PS7                          0.000     0.000 f  u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKRESETN[0]
+                         net (fo=1, routed)           0.863     0.863    u_bd/sem_bd_i/rst_ps7_0_100M/U0/EXT_LPF/ext_reset_in
+    SLICE_X14Y50         LUT1 (Prop_lut1_I0_O)        0.045     0.908 r  u_bd/sem_bd_i/rst_ps7_0_100M/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT_i_1/O
+                         net (fo=1, routed)           0.000     0.908    u_bd/sem_bd_i/rst_ps7_0_100M/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/src_in
+    SLICE_X14Y50         FDRE                                         r  u_bd/sem_bd_i/rst_ps7_0_100M/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/syncstages_ff_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.341     0.341    u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.029     0.370 r  u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        0.831     1.201    u_bd/sem_bd_i/rst_ps7_0_100M/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/dest_clk
+    SLICE_X14Y50         FDRE                                         r  u_bd/sem_bd_i/rst_ps7_0_100M/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/syncstages_ff_reg[0]/C
+
+Slack:                    inf
+  Source:                 u_semh/u_frame_ecc/FAR[22]
+                            (internal pin)
+  Destination:            sem_top/sem_harness_top/sem_0/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             (none)
+  Path Type:              Hold (Min at Fast Process Corner)
+  Data Path Delay:        4.933ns  (logic 0.000ns (0.000%)  route 4.933ns (100.000%))
+  Logic Levels:           0  
+  Clock Uncertainty:      0.152ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    PBlock               Netlist Resource(s)
+  -------------------------------------------------------------------    ----------------------------------------
+    FRAME_ECC_X0Y0       FRAME_ECCE2                  0.000     0.000 r                       u_semh/u_frame_ecc/FAR[22]
+                         net (fo=2, routed)           4.933     4.933                         sem_top/sem_harness_top/sem_0/<hidden>
+    SLICE_X15Y29         FDRE                                         r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>
+  -------------------------------------------------------------------    ----------------------------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r                       
+    PS7_X0Y0             PS7                          0.000     0.000 r                       u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.341     0.341                         u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.029     0.370 r                       u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        0.820     1.190                         sem_top/sem_harness_top/sem_0/<hidden>
+    SLICE_X15Y29         FDRE                                         r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>
+
+Slack:                    inf
+  Source:                 u_semh/u_frame_ecc/FAR[14]
+                            (internal pin)
+  Destination:            sem_top/sem_harness_top/sem_0/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             (none)
+  Path Type:              Hold (Min at Fast Process Corner)
+  Data Path Delay:        4.936ns  (logic 0.000ns (0.000%)  route 4.936ns (100.000%))
+  Logic Levels:           0  
+  Clock Uncertainty:      0.152ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    PBlock               Netlist Resource(s)
+  -------------------------------------------------------------------    ----------------------------------------
+    FRAME_ECC_X0Y0       FRAME_ECCE2                  0.000     0.000 r                       u_semh/u_frame_ecc/FAR[14]
+                         net (fo=2, routed)           4.936     4.936                         sem_top/sem_harness_top/sem_0/<hidden>
+    SLICE_X15Y29         FDRE                                         r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>
+  -------------------------------------------------------------------    ----------------------------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r                       
+    PS7_X0Y0             PS7                          0.000     0.000 r                       u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.341     0.341                         u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.029     0.370 r                       u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        0.820     1.190                         sem_top/sem_harness_top/sem_0/<hidden>
+    SLICE_X15Y29         FDRE                                         r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>
+
+Slack:                    inf
+  Source:                 u_semh/u_frame_ecc/FAR[24]
+                            (internal pin)
+  Destination:            sem_top/sem_harness_top/sem_0/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             (none)
+  Path Type:              Hold (Min at Fast Process Corner)
+  Data Path Delay:        4.963ns  (logic 0.000ns (0.000%)  route 4.963ns (100.000%))
+  Logic Levels:           0  
+  Clock Uncertainty:      0.152ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    PBlock               Netlist Resource(s)
+  -------------------------------------------------------------------    ----------------------------------------
+    FRAME_ECC_X0Y0       FRAME_ECCE2                  0.000     0.000 r                       u_semh/u_frame_ecc/FAR[24]
+                         net (fo=2, routed)           4.963     4.963                         sem_top/sem_harness_top/sem_0/<hidden>
+    SLICE_X18Y30         FDRE                                         r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>
+  -------------------------------------------------------------------    ----------------------------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r                       
+    PS7_X0Y0             PS7                          0.000     0.000 r                       u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.341     0.341                         u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.029     0.370 r                       u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        0.821     1.191                         sem_top/sem_harness_top/sem_0/<hidden>
+    SLICE_X18Y30         FDRE                                         r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>
+
+Slack:                    inf
+  Source:                 u_semh/u_frame_ecc/SYNWORD[0]
+                            (internal pin)
+  Destination:            sem_top/sem_harness_top/sem_0/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             (none)
+  Path Type:              Hold (Min at Fast Process Corner)
+  Data Path Delay:        4.966ns  (logic 0.000ns (0.000%)  route 4.966ns (100.000%))
+  Logic Levels:           0  
+  Clock Uncertainty:      0.152ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    PBlock               Netlist Resource(s)
+  -------------------------------------------------------------------    ----------------------------------------
+    FRAME_ECC_X0Y0       FRAME_ECCE2                  0.000     0.000 r                       u_semh/u_frame_ecc/SYNWORD[0]
+                         net (fo=1, routed)           4.966     4.966                         sem_top/sem_harness_top/sem_0/<hidden>
+    SLICE_X14Y31         FDRE                                         r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>
+  -------------------------------------------------------------------    ----------------------------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r                       
+    PS7_X0Y0             PS7                          0.000     0.000 r                       u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.341     0.341                         u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.029     0.370 r                       u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        0.822     1.192                         sem_top/sem_harness_top/sem_0/<hidden>
+    SLICE_X14Y31         FDRE                                         r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>
+
+Slack:                    inf
+  Source:                 u_semh/u_frame_ecc/FAR[19]
+                            (internal pin)
+  Destination:            sem_top/sem_harness_top/sem_0/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             (none)
+  Path Type:              Hold (Min at Fast Process Corner)
+  Data Path Delay:        4.974ns  (logic 0.000ns (0.000%)  route 4.974ns (100.000%))
+  Logic Levels:           0  
+  Clock Uncertainty:      0.152ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    PBlock               Netlist Resource(s)
+  -------------------------------------------------------------------    ----------------------------------------
+    FRAME_ECC_X0Y0       FRAME_ECCE2                  0.000     0.000 r                       u_semh/u_frame_ecc/FAR[19]
+                         net (fo=2, routed)           4.974     4.974                         sem_top/sem_harness_top/sem_0/<hidden>
+    SLICE_X15Y31         FDRE                                         r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>
+  -------------------------------------------------------------------    ----------------------------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r                       
+    PS7_X0Y0             PS7                          0.000     0.000 r                       u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.341     0.341                         u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.029     0.370 r                       u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        0.822     1.192                         sem_top/sem_harness_top/sem_0/<hidden>
+    SLICE_X15Y31         FDRE                                         r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>
+
+Slack:                    inf
+  Source:                 u_semh/u_frame_ecc/SYNWORD[2]
+                            (internal pin)
+  Destination:            sem_top/sem_harness_top/sem_0/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             (none)
+  Path Type:              Hold (Min at Fast Process Corner)
+  Data Path Delay:        4.983ns  (logic 0.000ns (0.000%)  route 4.983ns (100.000%))
+  Logic Levels:           0  
+  Clock Uncertainty:      0.152ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    PBlock               Netlist Resource(s)
+  -------------------------------------------------------------------    ----------------------------------------
+    FRAME_ECC_X0Y0       FRAME_ECCE2                  0.000     0.000 r                       u_semh/u_frame_ecc/SYNWORD[2]
+                         net (fo=1, routed)           4.983     4.983                         sem_top/sem_harness_top/sem_0/<hidden>
+    SLICE_X17Y29         FDRE                                         r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>
+  -------------------------------------------------------------------    ----------------------------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r                       
+    PS7_X0Y0             PS7                          0.000     0.000 r                       u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.341     0.341                         u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.029     0.370 r                       u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        0.820     1.190                         sem_top/sem_harness_top/sem_0/<hidden>
+    SLICE_X17Y29         FDRE                                         r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>
+
+Slack:                    inf
+  Source:                 u_semh/u_frame_ecc/SYNWORD[1]
+                            (internal pin)
+  Destination:            sem_top/sem_harness_top/sem_0/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             (none)
+  Path Type:              Hold (Min at Fast Process Corner)
+  Data Path Delay:        4.987ns  (logic 0.000ns (0.000%)  route 4.987ns (100.000%))
+  Logic Levels:           0  
+  Clock Uncertainty:      0.152ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    PBlock               Netlist Resource(s)
+  -------------------------------------------------------------------    ----------------------------------------
+    FRAME_ECC_X0Y0       FRAME_ECCE2                  0.000     0.000 r                       u_semh/u_frame_ecc/SYNWORD[1]
+                         net (fo=1, routed)           4.987     4.987                         sem_top/sem_harness_top/sem_0/<hidden>
+    SLICE_X15Y30         FDRE                                         r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>
+  -------------------------------------------------------------------    ----------------------------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r                       
+    PS7_X0Y0             PS7                          0.000     0.000 r                       u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.341     0.341                         u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.029     0.370 r                       u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        0.821     1.191                         sem_top/sem_harness_top/sem_0/<hidden>
+    SLICE_X15Y30         FDRE                                         r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>
+
+Slack:                    inf
+  Source:                 u_semh/u_frame_ecc/FAR[14]
+                            (internal pin)
+  Destination:            sem_top/sem_harness_top/sem_0/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             (none)
+  Path Type:              Hold (Min at Fast Process Corner)
+  Data Path Delay:        4.992ns  (logic 0.000ns (0.000%)  route 4.992ns (100.000%))
+  Logic Levels:           0  
+  Clock Uncertainty:      0.152ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    PBlock               Netlist Resource(s)
+  -------------------------------------------------------------------    ----------------------------------------
+    FRAME_ECC_X0Y0       FRAME_ECCE2                  0.000     0.000 r                       u_semh/u_frame_ecc/FAR[14]
+                         net (fo=2, routed)           4.992     4.992                         sem_top/sem_harness_top/sem_0/<hidden>
+    SLICE_X15Y30         FDRE                                         r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>
+  -------------------------------------------------------------------    ----------------------------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r                       
+    PS7_X0Y0             PS7                          0.000     0.000 r                       u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.341     0.341                         u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.029     0.370 r                       u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        0.821     1.191                         sem_top/sem_harness_top/sem_0/<hidden>
+    SLICE_X15Y30         FDRE                                         r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>
+
+Slack:                    inf
+  Source:                 u_semh/u_frame_ecc/FAR[25]
+                            (internal pin)
+  Destination:            sem_top/sem_harness_top/sem_0/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             (none)
+  Path Type:              Hold (Min at Fast Process Corner)
+  Data Path Delay:        4.995ns  (logic 0.000ns (0.000%)  route 4.995ns (100.000%))
+  Logic Levels:           0  
+  Clock Uncertainty:      0.152ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    PBlock               Netlist Resource(s)
+  -------------------------------------------------------------------    ----------------------------------------
+    FRAME_ECC_X0Y0       FRAME_ECCE2                  0.000     0.000 r                       u_semh/u_frame_ecc/FAR[25]
+                         net (fo=2, routed)           4.995     4.995                         sem_top/sem_harness_top/sem_0/<hidden>
+    SLICE_X15Y30         FDRE                                         r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>
+  -------------------------------------------------------------------    ----------------------------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r                       
+    PS7_X0Y0             PS7                          0.000     0.000 r                       u_bd/sem_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.341     0.341                         u_bd/sem_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y15       BUFG (Prop_bufg_I_O)         0.029     0.370 r                       u_bd/sem_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1671, routed)        0.821     1.191                         sem_top/sem_harness_top/sem_0/<hidden>
+    SLICE_X15Y30         FDRE                                         r  SEM_CONTROLLER       sem_top/sem_harness_top/sem_0/<hidden>
+
+
+
+
+
