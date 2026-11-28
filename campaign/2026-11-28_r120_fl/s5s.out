@@ -1,0 +1,4 @@
+screen1 rc=0 00:31:22  00:31:22 up  2:03,  1 user,  load average: 0.52, 0.47, 0.60
+screen2 rc=0 00:36:40  00:36:40 up  2:09,  1 user,  load average: 0.71, 0.67, 0.66
+stall bits: 15
+S5S_DONE

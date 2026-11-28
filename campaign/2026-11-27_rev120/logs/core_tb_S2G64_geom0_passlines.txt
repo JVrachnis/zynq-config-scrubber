@@ -1,0 +1,796 @@
+PASS: golden-parity initialization complete (t=74285000000 fs)
+PASS: clean scan, no false positives
+AUDIT COMMIT idx=5 before=1 after=0 new=0
+PASS: single-bit (frame 5, word 10, bit 3) corrected (t=454305000000 fs)
+AUDIT COMMIT idx=9 before=2 after=0 new=0
+PASS: adjacent double-bit (frame 9, word 10, bits 4-5) via 2-D code corrected (t=524325000000 fs)
+AUDIT COMMIT idx=12 before=1 after=0 new=0
+AUDIT COMMIT idx=14 before=1 after=0 new=0
+PASS: two frames same subgroup (PAIR_A & PAIR_A+S) corrected (t=594365000000 fs)
+AUDIT COMMIT idx=29 before=1 after=0 new=0
+PASS: COLUMN-LAST frame (last minor of col0) single-bit corrected (t=664385000000 fs)
+AUDIT COMMIT idx=30 before=2 after=0 new=0
+PASS: cross-column frame (first frame of col1) adjacent double-bit corrected (t=764405000000 fs)
+PASS: golden-store upset detected on scan pass - re-init triggered (t=803785000000 fs)
+PASS: golden re-init complete, no spurious frame writes
+AUDIT COMMIT idx=37 before=1 after=0 new=0
+PASS: post-golden-re-init single-bit (frame 37, col 1) corrected (t=1008025000000 fs)
+PASS: TMR flip at rest masked by majority vote (no disturbance)
+AUDIT COMMIT idx=6 before=1 after=0 new=0
+PASS: single-bit (frame 6) corrected with TMR flip mid-episode corrected (t=1198085000000 fs)
+AUDIT COMMIT idx=12 before=1 after=0 new=0
+AUDIT COMMIT idx=14 before=1 after=0 new=0
+PASS: TMR flip #1 inside a two-entry episode: both frames corrected corrected (t=1266915000000 fs)
+AUDIT COMMIT idx=12 before=1 after=0 new=0
+AUDIT COMMIT idx=14 before=1 after=0 new=0
+PASS: TMR flip #2 inside a two-entry episode: both frames corrected corrected (t=1342185000000 fs)
+AUDIT COMMIT idx=12 before=1 after=0 new=0
+AUDIT COMMIT idx=14 before=1 after=0 new=0
+PASS: TMR flip #3 inside a two-entry episode: both frames corrected corrected (t=1421755000000 fs)
+AUDIT COMMIT idx=12 before=1 after=0 new=0
+AUDIT COMMIT idx=14 before=1 after=0 new=0
+PASS: TMR flip #4 inside a two-entry episode: both frames corrected corrected (t=1492325000000 fs)
+AUDIT COMMIT idx=12 before=1 after=0 new=0
+AUDIT COMMIT idx=14 before=1 after=0 new=0
+PASS: TMR flip #5 inside a two-entry episode: both frames corrected corrected (t=1560895000000 fs)
+PASS: TMR discriminating check (two-entry episode, five flip points)
+PASS: watchdog fired (timeout 268435456 cycles), core recovered with golden PRESERVED (down 160000000 fs)
+AUDIT COMMIT idx=8 before=1 after=0 new=0
+PASS: post-watchdog single-bit (frame 8) corrected (t=1931115000000 fs)
+AUDIT COMMIT idx=17 before=1 after=0 new=0
+PASS: repeat-check: first error (frame 17) corrected (t=2001135000000 fs)
+AUDIT COMMIT idx=17 before=1 after=0 new=0
+PASS: repeat-check: SECOND error same frame (frame 17) corrected (t=2301155000000 fs)
+AUDIT COMMIT idx=17 before=1 after=0 new=0
+PASS: repeat-check: THIRD error same frame (frame 17) corrected (t=2591175000000 fs)
+AUDIT COMMIT idx=5 before=1 after=0 new=0
+AUDIT COMMIT idx=22 before=1 after=0 new=0
+PASS: MID-EPISODE upset in another frame, other subgroup (both corrected) corrected (t=2732615000000 fs)
+AUDIT COMMIT idx=5 before=1 after=0 new=0
+AUDIT COMMIT idx=22 before=1 after=0 new=0
+PASS: MID-WRITE upset in another frame (both corrected) corrected (t=2874835000000 fs)
+AUDIT COMMIT idx=9 before=2 after=0 new=0
+PASS: MID-EPISODE second upset in the SAME frame corrected (t=3009195000000 fs)
+AUDIT COMMIT idx=9 before=2 after=1 new=0
+AUDIT COMMIT idx=9 before=1 after=0 new=0
+PASS: MID-WRITE second upset in the SAME frame corrected (t=3150005000000 fs)
+AUDIT COMMIT idx=13 before=1 after=0 new=0
+PASS: MID-EPISODE golden-store upset (recovered) corrected (t=3362875000000 fs)
+PASS: all mid-correction interleavings handled, each landing verified
+PASS: mark-and-skip stayed quiet
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=21 before=1 after=0 new=0
+AUDIT COMMIT idx=22 before=1 after=0 new=0
+AUDIT COMMIT idx=23 before=1 after=0 new=0
+AUDIT COMMIT idx=24 before=1 after=0 new=0
+AUDIT COMMIT idx=25 before=1 after=0 new=0
+AUDIT COMMIT idx=26 before=1 after=0 new=0
+AUDIT COMMIT idx=27 before=1 after=0 new=0
+AUDIT COMMIT idx=50 before=1 after=0 new=0
+AUDIT COMMIT idx=51 before=1 after=0 new=0
+AUDIT COMMIT idx=52 before=1 after=0 new=0
+AUDIT COMMIT idx=53 before=1 after=0 new=0
+AUDIT COMMIT idx=54 before=1 after=0 new=0
+AUDIT COMMIT idx=55 before=1 after=0 new=0
+AUDIT COMMIT idx=56 before=1 after=0 new=0
+AUDIT COMMIT idx=57 before=1 after=0 new=0
+PASS: hit-storm (b): SIXTEEN simultaneous single-bit frames corrected (t=3923195000000 fs)
+PASS: 16-frame burst at S=2: 16 write-backs, none made a frame worse
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+PASS: hit-storm (a) self-fault raised after 4475550000000 fs, 64 write-backs (limit 64)
+PASS: hit-storm self-fault is sticky and write-backs are inhibited
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+PASS: hit-storm: cause removed after acknowledge, upset corrected (t=10318805000000 fs)
+AUDIT COMMIT idx=4 before=1 after=0 new=0
+PASS: hit-storm (b): upset held for the storm time, then released, corrected (t=15234375000000 fs)
+PASS: hit-storm (b) quiet through burst, HOLD re-capture and beyond-capacity skip
+AUDIT COMMIT idx=30 before=2 after=0 new=0
+PASS: D1: adjacent double-bit, first frame of the last column corrected (t=16964595000000 fs)
+AUDIT COMMIT idx=60 before=1 after=0 new=0
+PASS: D1: single bit in the last column (idx 60) corrected (t=17054615000000 fs)
+AUDIT COMMIT idx=69 before=1 after=0 new=0
+PASS: last column, third frame from the end corrected (t=17154635000000 fs)
+AUDIT COMMIT idx=70 before=1 after=0 new=0
+PASS: ROW END: next-to-last frame of the range (FAR holds at its successor) corrected (t=17244655000000 fs)
+AUDIT COMMIT idx=71 before=1 after=0 new=0
+PASS: ROW END: LAST frame of the scan range (end_frame_addr itself) corrected (t=17334675000000 fs)
+AUDIT COMMIT idx=70 before=1 after=0 new=0
+PASS: ROW END: check bit, next-to-last frame corrected (t=17434695000000 fs)
+AUDIT COMMIT idx=71 before=1 after=0 new=0
+PASS: ROW END: check bit, last frame corrected (t=17524715000000 fs)
+AUDIT COMMIT idx=71 before=1 after=0 new=0
+PASS: ROW END: overall-parity bit, last frame corrected (t=17624735000000 fs)
+AUDIT COMMIT idx=71 before=2 after=0 new=0
+PASS: ROW END: adjacent double-bit in the last frame corrected (t=17714755000000 fs)
+AUDIT COMMIT idx=67 before=1 after=0 new=0
+AUDIT COMMIT idx=71 before=1 after=0 new=0
+PASS: ROW END: two same-subgroup frames, one of them the last frame corrected (t=17814795000000 fs)
+AUDIT COMMIT idx=70 before=1 after=0 new=0
+AUDIT COMMIT idx=71 before=1 after=0 new=0
+PASS: ROW END: S adjacent frames ending with the last frame of the range corrected (t=17914835000000 fs)
+AUDIT COMMIT idx=4 before=1 after=0 new=0
+AUDIT COMMIT idx=29 before=1 after=0 new=0
+PASS: COLUMN END: a frame and the LAST frame of the same column (col0) corrected (t=18034875000000 fs)
+PASS: row end: one write-back per frame, the last frames of the range are scrubbed (GEOM_G=0, end_frame_addr=4201385)
+AUDIT COMMIT idx=5 before=1 after=0 new=0
+AUDIT COMMIT idx=21 before=1 after=0 new=0
+PASS: same-subgroup upset between detecting and compare pass: no write-back made a frame worse (frames_dirty=0, skip='0')
+AUDIT COMMIT idx=8 before=1 after=0 new=0
+AUDIT COMMIT idx=9 before=1 after=0 new=0
+AUDIT COMMIT idx=24 before=1 after=0 new=0
+AUDIT COMMIT idx=25 before=1 after=0 new=0
+PASS: cern0 pattern, partial view after HOLD release: no write-back made a frame worse (frames_dirty=0, skip='0')
+PASS: no-progress loop ended by mark-and-skip after 0 write-back(s) that changed nothing (129250000000 fs after the re-init); no self-fault
+PASS: episode watchdog fired on a hang with the handler busy; golden preserved
+AUDIT COMMIT idx=11 before=1 after=0 new=0
+PASS: post-episode-watchdog single-bit (frame 11) corrected (t=23873325000000 fs)
+PASS: TEST_FREEZE holds the watchdog off (700 us frozen against 200 us left on the counter)
+AUDIT COMMIT idx=7 before=1 after=0 new=0
+PASS: upset whose episode was interrupted by TEST_FREEZE corrected (t=25424755000000 fs)
+PASS: episode interrupted 5 times by TEST_FREEZE: no skip, one write-back, none worse
+AUDIT COMMIT idx=27 before=1 after=0 new=0
+PASS: HOLD_CORRECTION raised inside 4 episode(s): no skip, corrected with 1 write-back(s), none worse
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+PASS: check bit 3 (syndrome 0x008 + overall parity), frame 15 corrected (t=26555325000000 fs)
+AUDIT COMMIT idx=16 before=1 after=0 new=0
+PASS: check bit 11 (syndrome 0x800 + overall parity), frame 16 corrected (t=26625345000000 fs)
+AUDIT COMMIT idx=45 before=1 after=0 new=0
+PASS: overall-parity bit 12 (syndrome 0, parity only), frame 45 corrected (t=26745365000000 fs)
+PASS: single check-bit upsets (bits 3, 11, 12 of word 50): one write-back each, none worse (ECC_REAL_G=true)
+PASS: (g) heartbeat: 13 sweeps counted in 1 ms, still for 500 us of stall, back after it
+PASS: (a) parity_calc_done stuck high: fired 200020000000 fs after the preload; scan back once it is released
+AUDIT COMMIT idx=9 before=2 after=0 new=0
+PASS: (b) double-bit planted during the injector session corrected (t=31069735000000 fs)
+PASS: (b) injector session inside the bound: no fire, golden intact (the double-bit planted during it is corrected)
+PASS: (b) injector request stuck high: fired at the absolute limit, 1000020000000 fs after the preload
+AUDIT COMMIT idx=10 before=1 after=0 new=0
+PASS: (b) single-bit with the stale injector request still high corrected (t=32515435000000 fs)
+PASS: (b2) the request left standing is revoked by the fire: scan back without the injector letting go; a fresh request gets the port again
+PASS: (c) injector grant stuck high: fired at the absolute limit, 1000020000000 fs after the preload; quiet once the scan runs again
+PASS: (e) 3 fires, then wd_unrecoverable: no further reset in 3 more expiries, golden never re-initialised, corrections inhibited, sticky
+AUDIT COMMIT idx=9 before=1 after=0 new=0
+PASS: (e) upset held back while unrecoverable, corrected after the acknowledge corrected (t=40421315000000 fs)
+PASS: (e) acknowledge clears the flag, the held upset is corrected, the watchdog is armed again
+PASS: (e2) one pass per reset and no sweep: escalated after 3 fires
+AUDIT COMMIT idx=8 before=1 after=0 new=0
+PASS: (f) single-bit after the recovered stalls corrected (t=50230755000000 fs)
+PASS: (f) 5 stalls in a row, each cleared by its reset: one fire each, count still 1 after one sweep, back to 0 after 15 sweeps, no escalation
+AUDIT COMMIT idx=6 before=1 after=0 new=0
+PASS: (h) correction with a stuck unrecoverable copy corrected (t=51135115000000 fs)
+AUDIT COMMIT idx=7 before=1 after=0 new=0
+PASS: (h) correction with a stuck unrecoverable copy corrected (t=53250275000000 fs)
+AUDIT COMMIT idx=8 before=1 after=0 new=0
+PASS: (h) correction with a stuck unrecoverable copy corrected (t=55365435000000 fs)
+PASS: (h) each replica in turn with a stuck-high fire request, stuck reset copies, stuck escalation copies and a stuck-low fire request: no spurious fire, no reset, no escalation, real stalls still fire
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+PASS: (a) 6 canary cycles: each planted bit detected by the scan, corrected by the scrubber (one write-back each, 0 worse), readback equal, device clean at every pass; last plant-to-clean latency 136 us
+PASS: (b1) canary_fail and SELF_FAULT 556030000000 fs after enable (bound 1800000000000 fs = 2 periods + timeout), verdict 5 (pre-check unreadable); nothing written
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+PASS: (b1) acknowledge (CTRL b14) clears and re-arms: flagged again while blind, passes once the port is back
+PASS: (b2) canary_fail 1105410000000 fs after enable, verdict 3 (bit absent, never seen flagged: the plant did not land)
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+PASS: (b3) canary_fail 724670000000 fs after enable; each planted bit restored by the canary itself (2 restores, confirmed by readback), the scrubber wrote nothing, guard counters unchanged
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+PASS: (c1) canary_fail 1254290000000 fs after enable (bound 1800000000000 fs), 2 misses, each bit taken out by the canary, device clean
+PASS: (c2/h) skip stuck on the canary's column: nothing planted, dead-man raised canary_fail 2403570000000 fs after enable (dead-man 2400000000000 fs)
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+PASS: (d1) raw reset in the window: bit taken out by the canary (planted survives the reset), parity learned again, 3 passes after it, no miss, no skip
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+PASS: (d2) watchdog soft reset in the window: golden kept (preserve_init), device clean, 3 passes after it
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+PASS: (d3) HOLD in the window: bit taken out by the canary at once, no plant and no miss while held, passes after
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+PASS: (d4) TEST_FREEZE in the window: bit taken out by the canary, no plant and no miss while frozen, passes after
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+PASS: (d5) disable in the window: device clean, nothing planted afterwards
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+PASS: (d6) golden re-init in the window: bit taken out, parity learned again without it, 3 passes after
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=2 after=0 new=0
+PASS: (e1) real upset in the canary's frame (another word) inside the window: both bits corrected exactly, cycle not counted (verdict 7: foreign syndrome)
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=2 after=0 new=0
+PASS: (e2) real upset in the canary's word (another bit): both corrected exactly, cycle not counted
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=24 before=1 after=0 new=0
+PASS: (e3) real upset in another frame of the canary's subgroup: both frames corrected exactly (verdict 1)
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=35 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+PASS: (e4) real upset in another column inside the window: corrected exactly (verdict 1)
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=24 before=1 after=0 new=0
+PASS: (e5) real upset (same subgroup) arriving during the canary's correction episode: corrected exactly (verdict 1)
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+PASS: (e6) target frame not clean at the pre-check: nothing planted (verdict 4, one miss), the real upset corrected exactly once corrections resume, passes after; 0 worse write-backs in (e)
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=33 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=33 before=1 after=0 new=0
+PASS: (f1) AXI injection inside the canary window: landed, both corrected (verdict 1)
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+PASS: (f2) AXI request held for 3 periods: the canary waited (no plant), resumed with a pass
+AUDIT COMMIT idx=33 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=33 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=33 before=0 after=1 new=1
+AUDIT COMMIT idx=33 before=1 after=0 new=0
+AUDIT COMMIT idx=33 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=33 before=1 after=0 new=0
+AUDIT COMMIT idx=33 before=0 after=1 new=1
+AUDIT COMMIT idx=33 before=1 after=0 new=0
+AUDIT COMMIT idx=33 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=33 before=1 after=0 new=0
+AUDIT COMMIT idx=33 before=0 after=1 new=1
+AUDIT COMMIT idx=33 before=1 after=0 new=0
+AUDIT COMMIT idx=33 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=33 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=33 before=0 after=1 new=1
+AUDIT COMMIT idx=33 before=1 after=0 new=0
+AUDIT COMMIT idx=33 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=33 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=33 before=0 after=1 new=1
+AUDIT COMMIT idx=33 before=1 after=0 new=0
+AUDIT COMMIT idx=33 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=33 before=1 after=0 new=0
+AUDIT COMMIT idx=33 before=0 after=1 new=1
+AUDIT COMMIT idx=33 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+PASS: (f3) 12 AXI injections timed onto the canary's claim: every one landed and was corrected, the canary backed off 6 time(s) and retried, no miss, no deadlock
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+PASS: (g) 100 canary cycles (hit-storm limit 64): veto / re-count / buffer-abort word unchanged, no skip, no self-fault, 0 watchdog fires, 100 plants = 100 scrubber write-backs, 0 worse, 0 no-op, 0 misses, canary raw-event count 300
+PASS: (h) no verdict for 2405840000000 fs (dead-man 2400000000000 fs): canary_fail, cause = dead-man; nothing written
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+PASS: (h) acknowledge re-arms; with a valid target the canary passes again
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=37 before=0 after=1 new=1
+AUDIT COMMIT idx=37 before=1 after=0 new=0
+AUDIT COMMIT idx=37 before=0 after=1 new=1
+AUDIT COMMIT idx=37 before=1 after=0 new=0
+AUDIT COMMIT idx=37 before=0 after=1 new=1
+AUDIT COMMIT idx=37 before=1 after=0 new=0
+AUDIT COMMIT idx=3 before=0 after=1 new=1
+AUDIT COMMIT idx=3 before=1 after=0 new=0
+AUDIT COMMIT idx=3 before=0 after=1 new=1
+AUDIT COMMIT idx=3 before=1 after=0 new=0
+AUDIT COMMIT idx=3 before=0 after=1 new=1
+AUDIT COMMIT idx=3 before=1 after=0 new=0
+PASS: (i) target changed twice while running (other column; word 0 bit 0): every plant at the programmed target (engine check), passes continue, no miss
+AUDIT COMMIT idx=5 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+PASS: (j) canary_fail and SELF_FAULT 1297240000000 fs after enable (bound 1800000000000 fs), verdict 12 (no quiet sweep); the canary's own 2 plants were all corrected by the scrubber - a restore-only canary passes here
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+AUDIT COMMIT idx=20 before=0 after=1 new=1
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+PASS: (j) acknowledged: flagged again while the frame stays reported
+AUDIT COMMIT idx=8 before=1 after=0 new=0
+PASS: section 15 (a) single-bit after the late start corrected (t=191137815000000 fs)
+PASS: section 15 (a) icap_ready low for > 4 scan timeouts after reset: 0 fires, no unrecoverable; started: init, sweep, single-bit corrected
+AUDIT COMMIT idx=8 before=1 after=0 new=0
+PASS: section 15 (b) single-bit after the recovered stall corrected (t=191583595000000 fs)
+PASS: section 15 (b) icap_ready low after arming: watchdog fired (stall caught, not disarmed), recovered
+PASS: section 16 (a) pass-done edge under an injector hold: abs fired at 1000020000000 fs after the preload (not restarted)
+PASS: section 16 (b) injector session inside the bound: no fire; request held behind a stall: inj fired 200030000000 fs after the preload
+PASS: section 16 (c) 3 fires each followed by one sweep and the same hang: count 1..3, wd_unrecoverable at the next expiry
+AUDIT COMMIT idx=8 before=1 after=0 new=0
+PASS: section 16 (c) single-bit after the acknowledge corrected (t=196651095000000 fs)
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+PASS: section 17 (a) one-per-sweep livelock, test limit: flag after 16 write-backs, 2268520000000 fs, ~0 (mod 16) sweeps
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+PASS: section 17 (a) livelock removed, acknowledged, corrected (t=199873995000000 fs)
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+PASS: section 17 (b) back-to-back storm, test limit: flag after 16 write-backs
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+PASS: section 17 (b) storm removed, acknowledged, corrected (t=201348775000000 fs)
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+PASS: section 17 (c) one-per-sweep livelock, production limit: flag after 64 write-backs, 9199140000000 fs
+PASS: section 17 (c) livelock removed, acknowledged, corrected (t=210847965000000 fs)
+AUDIT COMMIT idx=1 before=1 after=0 new=0
+PASS: section 17 (d) spaced correction corrected (t=211227985000000 fs)
+AUDIT COMMIT idx=2 before=1 after=0 new=0
+PASS: section 17 (d) spaced correction corrected (t=211518005000000 fs)
+AUDIT COMMIT idx=3 before=1 after=0 new=0
+PASS: section 17 (d) spaced correction corrected (t=211818025000000 fs)
+AUDIT COMMIT idx=4 before=1 after=0 new=0
+PASS: section 17 (d) spaced correction corrected (t=212118045000000 fs)
+AUDIT COMMIT idx=5 before=1 after=0 new=0
+PASS: section 17 (d) spaced correction corrected (t=212408065000000 fs)
+AUDIT COMMIT idx=6 before=1 after=0 new=0
+PASS: section 17 (d) spaced correction corrected (t=212708085000000 fs)
+AUDIT COMMIT idx=7 before=1 after=0 new=0
+PASS: section 17 (d) spaced correction corrected (t=212998105000000 fs)
+AUDIT COMMIT idx=8 before=1 after=0 new=0
+PASS: section 17 (d) spaced correction corrected (t=213298125000000 fs)
+AUDIT COMMIT idx=9 before=1 after=0 new=0
+PASS: section 17 (d) spaced correction corrected (t=213598145000000 fs)
+AUDIT COMMIT idx=10 before=1 after=0 new=0
+PASS: section 17 (d) spaced correction corrected (t=213888165000000 fs)
+AUDIT COMMIT idx=11 before=1 after=0 new=0
+PASS: section 17 (d) spaced correction corrected (t=214188185000000 fs)
+AUDIT COMMIT idx=12 before=1 after=0 new=0
+PASS: section 17 (d) spaced correction corrected (t=214488205000000 fs)
+AUDIT COMMIT idx=13 before=1 after=0 new=0
+PASS: section 17 (d) spaced correction corrected (t=214778225000000 fs)
+AUDIT COMMIT idx=14 before=1 after=0 new=0
+PASS: section 17 (d) spaced correction corrected (t=215078245000000 fs)
+AUDIT COMMIT idx=15 before=1 after=0 new=0
+PASS: section 17 (d) spaced correction corrected (t=215368265000000 fs)
+AUDIT COMMIT idx=16 before=1 after=0 new=0
+PASS: section 17 (d) spaced correction corrected (t=215668285000000 fs)
+AUDIT COMMIT idx=17 before=1 after=0 new=0
+PASS: section 17 (d) spaced correction corrected (t=215968305000000 fs)
+AUDIT COMMIT idx=18 before=1 after=0 new=0
+PASS: section 17 (d) spaced correction corrected (t=216258325000000 fs)
+AUDIT COMMIT idx=19 before=1 after=0 new=0
+PASS: section 17 (d) spaced correction corrected (t=216558345000000 fs)
+AUDIT COMMIT idx=20 before=1 after=0 new=0
+PASS: section 17 (d) spaced correction corrected (t=216848365000000 fs)
+PASS: section 17 (d) test limit selected, 20 spaced corrections (clean sweeps between): no flag
+AUDIT: 454 write-backs; 0 made a frame worse (0 of them in 0 XFAIL check(s)); 0 changed nothing; XPASS: 0
+==== CORE CLOSED-LOOP TB: ALL CHECKS PASSED ====

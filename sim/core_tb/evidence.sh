@@ -46,6 +46,13 @@ no_d1() {      # D1 back: the three start_calc / phase hunks out
   sub "$PC" '(start_calc<=.1.;.*?)calc_word_rd_addr_i <= \(others => .0.\);' '\1'
   sub "$PC" '(parity_calc_done        <= .1.;\s+-- Rev. 1.17 \(audit D1\).*?)start_calc              <= .0.;' '\1'
 }
+r120_inj_cont() {    # Rev. 1.20 inj: continuous request/grant (cleared when the request drops)
+  sub "$IP" "if scan_wrap = '1' then\n            inj_cnt <= \(others => '0'\); inj_tc <= '0';\n          elsif wd_inj = '1' and inj_tc = '0' then" "if wd_inj = '0' or scan_wrap = '1' then\n            inj_cnt <= (others => '0'); inj_tc <= '0';\n          elsif inj_tc = '0' then"
+}
+r120_scan_clear() {  # Rev. 1.20 scan / ep: cleared by any injector request or grant
+  sub "$IP" "if prog = '1' then\n            ep_cnt" "if wd_inj = '1' or prog = '1' then\n            ep_cnt"
+  sub "$IP" "if wd_epis = '1' or prog = '1' then\n            scan_cnt" "if wd_inj = '1' or wd_epis = '1' or prog = '1' then\n            scan_cnt"
+}
 case "$V" in
   none)        # control: no defect put back (must PASS)
     ;;
@@ -65,15 +72,16 @@ case "$V" in
   d10)         # D10: an episode holds off the episode timer again (Rev. 1.18 code)
     sub "$IP" "elsif ep_tc = '0' then" "elsif wd_epis = '1' then ep_cnt <= (others => '0'); ep_n <= (others => '0'); ep_tc <= '0'; elsif ep_tc = '0' then" ;;
   wd_freeze)   # watchdog: test_freeze not a hold-off (as before Rev. 1.17)
-    sub "$IP" " or prog = '1' or enable = '0' or test_freeze = '1' then" " or prog = '1' or enable = '0' then" ;;
+    sub "$IP" " or enable = '0' or test_freeze = '1' or v_armed = '0' then" " or enable = '0' or v_armed = '0' then" ;;   # Rev. 1.20 pattern
   # ---- Rev. 1.18 watchdog hardening (sections 9..13; WD_NOTES.md) ----
   wd_pcd_level)      # (a) progress = the LEVEL of parity_calc_done again (Rev. 1.17)
     sub "$IP" 'prog  := parity_calc_done and not pcd_d;' 'prog  := parity_calc_done;' ;;
   wd_inj_unbounded)  # (b)(c) the injector holds off every timer again, without bound (Rev. 1.17)
-    sub "$IP" "abs_btc <= '0';\n          if abs_tc = '0' then" "abs_btc <= '0';\n          if wd_inj = '1' then abs_cnt <= (others => '0'); abs_n <= (others => '0'); abs_tc <= '0';\n          elsif abs_tc = '0' then" ;;
+    sub "$IP" "if scan_wrap = '1' then\n            abs_cnt" "if scan_wrap = '1' or wd_inj = '1' then\n            abs_cnt"   # Rev. 1.20 pattern
+    sub "$IP" "if scan_wrap = '1' then\n            inj_cnt" "if true then\n            inj_cnt" ;;
   wd_inj_nohold)     # (b) the injector is no hold-off at all (the 2026-09-01 defect)
-    sub "$IP" "if wd_inj = '1' or wd_epis = '1' then" "if wd_epis = '1' then"
-    sub "$IP" "if wd_inj = '1' then\n            ep_cnt" "if false then\n            ep_cnt" ;;
+    sub "$IP" "elsif wd_inj_g = '1' then\n            null;" "elsif false then\n            null;"   # Rev. 1.20b pattern
+    sub "$IP" "elsif wd_inj_g = '1' then\n            ep_btc <= ep_btc;" "elsif false then\n            ep_btc <= ep_btc;" ;;
   wd_no_revoke)      # (b2) a standing injector request is not revoked by a fire (soft reset does not reach it)
     sub "$IP" 'inject_request and not inj_revoke;' 'inject_request;' ;;
   wd_no_escalate)    # (e) no escalation: soft resets for ever (Rev. 1.17)
@@ -81,9 +89,9 @@ case "$V" in
   wd_no_inhibit)     # (e) wd_unrecoverable does not inhibit corrections
     sub "$IP" 'and \(not wd_inhibit\);' ';' ;;
   wd_pass_recovers)  # (e2) any completed pass counts as a recovery (instead of a completed sweep)
-    sub "$IP" "if scan_wrap = '1' then\n            consec_n" "if prog = '1' then\n            consec_n" ;;
+    sub "$IP" "if to_integer\(v_swc\) >= wd_recover_sweeps_c then\n            consec_n" "if prog = '1' then\n            consec_n" ;;   # Rev. 1.20 pattern
   wd_no_consec_clear) # (f) a completed sweep does not clear the consecutive-fire count
-    sub "$IP" "if scan_wrap = '1' then\n            consec_n" "if false then\n            consec_n" ;;
+    sub "$IP" "if to_integer\(v_swc\) >= wd_recover_sweeps_c then\n            consec_n" "if false then\n            consec_n" ;;   # Rev. 1.20 pattern
   wd_no_heartbeat)   # (g) the sweep counter / heartbeat does not count
     sub "$IP" "elsif scan_wrap = '1' then\n      pass_cnt <= pass_cnt \+ 1;" "elsif false then\n      pass_cnt <= pass_cnt + 1;" ;;
   wd_no_vote)        # (h) voters bypassed: every vote returns replica 0
@@ -94,6 +102,29 @@ case "$V" in
     sub "$IP" "if hold_correction = '1' or test_freeze = '1' then\n(\s+fail_cnt)" "if test_freeze = '1' then\n\\1" ;;
   tb_mid)      # bench (d): mid-correction stimulus (a) keyed on scrub_diag(4) again
     sub "$TB" 'wait_busy\("\(a\)"\);\s+wait_far\(30, "\(a\)"\);' "if scrub_diag(4) /= '1' then wait until scrub_diag(4) = '1' for 3 ms; end if;" ;;
+  # ---- Rev. 1.20 (sections 16, 17; campaign/2026-11-27_rev120/README.md) ----
+  r120_abs_prog)        # 16 (a) abs cleared by a pass-done edge again (Rev. 1.18/1.19)
+    sub "$IP" "if scan_wrap = '1' then\n            abs_cnt" "if scan_wrap = '1' or prog = '1' then\n            abs_cnt" ;;
+  r120_no_inj_bound)    # 16 (b) no inj timer: the injector hold-off bounded by abs only (Rev. 1.18/1.19)
+    sub "$IP" "if scan_wrap = '1' then\n            inj_cnt" "if true then\n            inj_cnt" ;;
+  r120_first_sweep)     # 16 (c) the first completed sweep forgives the fire count again (Rev. 1.18/1.19)
+    sub "$IP" "if to_integer\(v_swc\) >= wd_recover_sweeps_c then\n            consec_n" "if scan_wrap = '1' then\n            consec_n" ;;
+  r120_hs_notest)       # 17 (a) the test limit is ignored (Rev. 1.19: hit_storm_limit only)
+    sub "$IP" "storm_lim <= hit_storm_test_limit when" "storm_lim <= hit_storm_limit when" ;;
+  r120_hs_sweepwin)     # 17 (a) rejected rule: writes per sweep window (count cleared at EVERY sweep end)
+    sub "$IP" "elsif scan_wrap = '1' and pass_dirty = '0' then" "elsif scan_wrap = '1' then" ;;
+  # ---- Rev. 1.20b (section 18; campaign/2026-11-28_rev120b/README.md) ----
+  r120b_r120)           # 18 (a)+(b) the Rev. 1.20 timers back: inj continuous, scan and ep cleared by any request/grant
+    r120_inj_cont; r120_scan_clear ;;
+  r120b_inj_cont)       # 18 (b) inj continuous again: cleared whenever the request drops (Rev. 1.20)
+    r120_inj_cont ;;
+  r120b_scan_clear)     # 18 (a) scan and ep cleared by any injector request/grant again (Rev. 1.20)
+    r120_scan_clear ;;
+  r120b_pause_req)      # 18 (a) scan and ep paused by a pending REQUEST too (not only by the grant)
+    sub "$IP" "elsif wd_inj_g = '1' then\n            ep_btc" "elsif wd_inj = '1' then\n            ep_btc"
+    sub "$IP" "elsif wd_inj_g = '1' then\n            null;" "elsif wd_inj = '1' then\n            null;" ;;
+  r120b_inj_nosweep)    # 18 (c) inj not cleared by a completed sweep (accumulates until the soft reset)
+    sub "$IP" "if scan_wrap = '1' then\n            inj_cnt" "if false then\n            inj_cnt" ;;
   *) echo "unknown variant $V (try: $0 list)"; exit 2 ;;
 esac
 cd "$D/sim/core_tb"

@@ -2701,7 +2701,8 @@ needed (the bare-metal PS supervisor now runs on silicon, 22.8).
 
 ### 22.6 What is open, and what may now be claimed
 
-Open after the 27/11 follow-up (22.7) and board session 2 (22.8):
+Open after the 27/11 follow-up (22.7) and board session 2 (22.8) (items 1 and 2
+were closed afterwards by Rev. 1.20/1.20b, see 23.7):
 1. Watchdog bound and escalation for 0x40169C w78 b4: mechanism found; fix
    (`wd_abs_sweep_fix.patch`) in progress as Rev. 1.20, not built.
 2. Hit-storm threshold not demonstrated: a burst cannot reach 64 on G64. The flag
@@ -2910,3 +2911,165 @@ coverage model's SEM rule).
   writes, ~10x faster correction, self-protection - not size.
 * **Open.** SEM's own fatal fraction (the break-even input of 21.6), its
   detection latency with injection independent of SEM.
+
+## 23. 2026-11-27/28 — Rev. 1.20–1.20c: the open findings of 22.6 closed, and a golden-bank tool defect
+
+The record build stays Rev. 1.19d; its record run (22.3) is the main evidence. Sources (the only
+source of the numbers below): `fpgaMaster-r120/campaign/2026-11-27_rev120/README.md` (RTL + bench),
+`fpgaMaster-r120/campaign/2026-11-28_r120_fl/README.md` (silicon), `fpgaMaster-r120b/campaign/2026-11-28_rev120b/README.md`
+(RTL + bench), `fpgaMaster-r120b/campaign/2026-11-28_r120b_fl/README.md` (silicon), `fpgaMaster-bank/BANK.md`,
+`thesis-extras/area/AREA.md`. Criteria were written before every board step; no STOP condition was hit;
+every JTAG readback 0 differing bits.
+
+### 23.1 Rev. 1.20 — watchdog timers and a hit-storm test limit (RTL 7ca2450)
+
+* Watchdog (`wd_rep_g`, per replica): abs (8 x 2.68 s) cleared only by a completed sweep (`scan_wrap`),
+  no longer by any pass-done edge; new `inj` timer: 1 timeout of continuous injector request/grant
+  without a completed sweep = fire; fire count forgiven only after 15 completed sweeps (~50 ms) since the
+  last soft reset (`wd_swc_x`, 4 bit, voted). Bug in the proposed patch fixed (forgiveness evaluated
+  before the fire increment). Cost +99 FF.
+* Hit storm: the rule "writing episodes since the last clean sweep" was reviewed and **kept** (a burst is
+  legitimate load; a livelock never scans clean; "writes per sweep" would need a threshold of ~2; a count
+  cleared at every sweep misses the one-group livelock). Testability: `HIT_STORM_TEST_LIMIT_G` = 16,
+  selected by **CTRL bit 18** in test builds only (prod always 64; select pruned).
+* Bench: core_tb sections 16 (a)-(c) and 17 (a)-(d); each fails with its change removed (`evidence.sh`
+  r120_* variants). Regression: four core_tb configurations ALL CHECKS PASSED, 0 write-backs made a frame
+  worse; alg_regress 48/0/4 XFAIL; axi_tb 65331/0.
+* Builds: r120_prod 4,763 LUT / 4,232 FF, WNS +0.904 ns; r120_test 4,787 / 4,288, +0.163; r120_s4g64
+  5,531 / 4,545, +0.546.
+* Silicon (r120_test / r120_prod): list A 172/172 on both (wd 0 in every row); last column 35/35; canary
+  idle 600 s 602 passes, 0 misses, **0 fires**; stuck AXI request (`r118_hold` A) **one fire at <= 2.78 s**
+  (r119d ~21.5 s), request revoked, unrec 0; canary-off stalls escalate (3 types, unrec at 11.1-44.8 s).
+  **Canary ON, 0x40169C-type stall** (on this placement 0x401820 w82 b9; 0x40169C is different logic here):
+  first fire 21.3 s (r119d 38.3 s), escalation ~66 s (r119d never) - **FAIL against the 3.5 s / 20 s
+  criterion: partial fix.** Mechanism: the canary's request is never granted, times out every 20 ms
+  (`canary_op_timeout`), backs off and is raised again; each drop cleared `inj`, each request cleared the
+  scan timer.
+* Hit storm on silicon (CTRL b18 = 1): above 80 frames x3 -> **flag 3/3 within 3 ms** (host ub), sf_src hit
+  storm only, SELF_FAULT pin 1 and IRQ 61 pending, 26-29 corrected / 51-54 untouched (inhibit), 0 wrong in
+  488 planted frames, all clean after the ack; ctrl / sham / below arms correct; the same burst with b18 = 0
+  (limit 64): no flag. First silicon measurement of flag -> pin -> IRQ 61 -> ack.
+* Self-upset block (100 trials, canary on): 9 fatals (3 DEAD, 6 BLIND), **9/9 caught by a pin**; 0 false
+  alarms in 40 control/sham/ctrl trials; trial 91 a real self-upset loop flagged by the hit storm at the
+  production limit.
+
+### 23.2 CTRL b18 and SCRUB_DIAG - not a bug
+
+STATUS[22:17] read 0x00 in every arm with b18 set and 0x12 without. STATUS[22:17] = SCRUB_DIAG[6:1] = two
+3-bit counters (correction-done and start pulses) that wrap mod 8: 0 / 8 / 16 episodes read 0, ~50
+episodes read 2/2 (0x12). b18 only selects `storm_lim`; no read-mux overlap. `sim/axi_tb` section F
+checks every register, debug select and control output with b18 set (65438 checks, 0 failed;
+non-vacuous). The inhibit is judged on untouched frames while the scan moves.
+
+### 23.3 Rev. 1.20b — the canary blind spot closed (RTL 501772a)
+
+* `inj` **accumulates** request/grant time, cleared only by a completed sweep and the common clears (soft
+  reset, pause, freeze, disarm, unrec); scan and ep timers **paused** (not cleared) while the injector holds
+  the GRANT; a pending ungranted request has no effect. abs, voting, arming, forgiveness unchanged. 0 FF.
+* Bench section 18 with the real canary (refused, timing out, re-requesting): production-timeout mode and
+  a scaled mode (one timeout = 2^28/100): first fire 2.69 s, unrec 10.7 s silicon-equivalent; the Rev. 1.20
+  timers fail it; no false fire on a healthy scan with injector sessions.
+* Builds: r120b_prod 4,840 / 4,232, WNS +0.561 ns; r120b_test 4,870 / 4,288, +0.188; r120b_s4g64 5,638 /
+  4,545, +0.181.
+* Silicon (r120b_test / r120b_prod): list A 172/172 on both; canary idle 600 s 602 passes, 0 misses, 0 fires;
+  `r118_hold` A one fire at <= 2.79 s; protocol stall **0x40141E w64 b5** (arbiter stuck, par-calc request
+  pending, canary request pending and never granted):
+  | | first fire | unrec=1 first seen | n |
+  |---|---|---|---|
+  | canary ON | **2.51-2.55 s** | **10.57-10.58 s** | 3/3 WD_UNRECOVERABLE, SF pin 3/3 |
+  | canary OFF | 2.54-2.61 s | 12.06-12.13 s | 3/3 |
+  Three episode-held stalls, canary ON: 6/6 WD_UNRECOVERABLE (unrec at 43.1-44.7 s; the canary does not
+  request during an episode, so the episode timer fires at its own limit). sham/ctrl WD_QUIET throughout.
+  Self-upset block 100 trials: 2 fatals, 2/2 caught by a pin; 0 false alarms in 40.
+* **Verdict: the record run's watchdog blind spot is closed on silicon** (canary ON 2.5 s / 10.6 s, was
+  38.3 s / never on r119d and 21.3 s / ~66 s on r120). Caveat: the exact r119d/r120 form (par-calc channel
+  holding the grant) does not occur on the r120b placement; the request-pending form of the same class was
+  confirmed.
+
+### 23.4 Golden-parity bank count - a tool defect, latent on this device
+
+* Found by the area analysis: every routed netlist has 8 golden-parity banks per (subgroup, half) where the
+  RTL generates 12 (39 RAMB18 in S2 builds, 73 in S4, in all builds since r117 - already the 2026-09
+  night builds).
+* Cause (BANK.md): Vivado 2025.2 sizes the quotient of `conv_integer(col_wr_addr)/frames_per_mem` (6-bit
+  column / 5, values 0..12) as **3 bits**; the 4th select bit is always 0, banks 8-11 are never written and
+  are pruned as constant, with no "removed RAM" message; the read select is truncated the same way. Hardware:
+  bank = (col/5) mod 8, columns 40-55 share golden storage with columns 0-15. RTL and every RTL simulation
+  are correct; a synthesis/simulation mismatch. Gate-level proof (GHDL on the funcsim netlist): **96 failed
+  slot checks** pre-fix (every read of column c in 0..15 returns column c+40), 0 after the fix.
+* **Impact on the xc7z010: latent.** The golden init is one ascending sweep, so each shared slot ends up
+  holding column c+40's correct parity; bottom columns 0-15 hold no configuration content (0 essential /
+  0 unmasked / 0 nonzero bits; a write does not take), so no event arises there and their wrong reference
+  is never consulted. Silicon bank probe on r120b_test: **48/48** singles in columns 40-55 (3 per column,
+  both subgroups) corrected exactly; **8/8** pairs (phantom c + content c+40 in one event) exact, the phantom
+  bit never landing; JTAG 0 bits. Consistent with list A/B 172/172, last column, replay 295/300.
+* **Elsewhere: harmful and silent.** Any column >= 40 whose partner holds memory cells (another part or
+  `cols_per_row`), another `frames_per_mem`, a changed scan/init order or a partial golden re-init would
+  give a real column another column's parity; that value has Frame-ECC syndrome 0, so the D2 veto passes it
+  and the parity correction writes it in.
+* **Does not explain** 0x401405 (col 40) or 0x40169C (col 45): their golden parity is correct.
+* **Fix (Rev. 1.20c):** elaboration-time constant tables `col_bank_c` / `col_offset_c` (codes 60-63
+  clamped), ports/latency/generics unchanged, plus a post-synthesis bank-count guard. OOC cost: S2 32 -> 48
+  RAMB18 (design 39 -> 55 of 120), +388 LUT cells, +221 FF; S4 64 -> 96 (73 -> 105 of 120). Regression
+  identical (core_tb x4, alg_regress, axi_tb).
+* Lesson (as 20.3 for the watchdog): a structure that synthesis removes is invisible to an RTL bench; only a
+  netlist check finds it.
+
+### 23.5 Rev. 1.20c
+
+Rev. 1.20c = Rev. 1.20b + the bank fix + a slimmed golden read path + the post-synthesis bank guard
+(`campaign/2026-11-28_rev120c/README.md`; first light `campaign/2026-11-28_r120c_fl/README.md`). The record
+build stays Rev. 1.19d: a 20 h record run on Rev. 1.20c started on 28 November; its results will be added.
+<!-- AWAIT-R120C-RUN: Rev. 1.20c 20 h record run (started 2026-11-28); record build Rev. 1.19d until then -->
+
+* **Content.** Bank fix merged (constant tables, 12 banks per set). Read path: stage 4 resolves set and bank
+  and registers only the selected 36-bit word (was 12 x 33 FF); one byte-parity check in stage 5 instead of
+  one per bank (48/96); write parity computed once; latency 5, `perr`/`word_rd_perr` unchanged. Golden store
+  alone (OOC): S2 1,083 -> 605 LUT, 675 -> 269 FF; S4 3,196 -> 1,410 LUT, 801 -> 362 FF (below the defective
+  8-bank store). Lockstep equivalence vs the bank-fix-only store: 0 mismatching cycles over 400k cycles at S2
+  and S4 (mutants with perr or the select one stage early fail). `DONT_TOUCH` on `mem_wr_data`/`mem_wr_par`:
+  Vivado had duplicated the shared write-data register once per bank without a message. Guard
+  `vivado/gpm_guard.tcl` (TCL.POST of the OOC synthesis): self-test FAIL 32/64 on the pre-fix RTL, PASS
+  48/96 on the fixed one. Regression identical to 1.20b (core_tb x4, sections 16-18, alg_regress, axi_tb);
+  gate-level bank bench PASS at S2 and S4, 12 banks per set.
+* **Builds** (routed): prod 4,758 LUT / 4,049 FF / 55 RAMB18, WNS +0.284 ns; test 4,803 / 4,121, +0.357;
+  s4g64 5,742 / 4,384 / 105 of 120 RAMB18, +0.429. Against r120b: prod -82 LUT / -183 FF, test -67 / -167,
+  s4g64 +104 / -161, for +16 / +32 golden RAMB18. Guard PASS 48 = 48, 48 = 48, 96 = 96.
+* **First light (all 9 steps PASS).** List A 172/172 on test and prod (sham 16/16, ctrl 8/8, refused 4/4,
+  wd 0 in every row); last column 35/35; bank probe 48/48 exact with banks 8-11 in use on silicon for the
+  first time, 8/8 pairs exact, JTAG 0 bits; golden init completes, 0 golden perr at idle; canary idle 602
+  passes, 0 misses, 0 fires; stuck request one fire at 2.795 s; protocol stall 0x40141E w40 b4: first fire
+  2.52-2.56 s canary on and off, WD_UNRECOVERABLE with SELF_FAULT at 11.3-12.4 s (3/3 each); hit storm 3/3
+  flagged, 8-frame burst quiet, 0 wrong writes in 488 frames; three-arm block of 200 trials: 10/10 fatals
+  caught by pins, 0 false alarms in 80 non-essential trials; S4G64 list A 172/172, JTAG 0 bits (neg_masked
+  2/4: two masked-but-writable rows landed and were corrected exactly).
+* **Caveats.** The stall form differs by placement (on r120c_test: scan frozen, nothing requesting; neither
+  the r120 nor the r120b form occurs). A harmful-direction check is not possible on this chip: bottom columns
+  0-15 are phantom, so the old aliasing is not observable on silicon; the gate-level bench is the evidence.
+* **Vivado finding (minimal reproduction, `sim/gpm_bank_tb/repro/`, 72 lines).** Any non-literal divisor
+  (generic or constant, either conversion package, either target width) gets a 3-bit quotient: codes 40-59
+  -> (c/5) mod 8, 20 of 60 codes wrong; a literal `/5` is correct. No warning inside a hierarchy (only
+  `[Synth 8-3917]` when the quotient is a top-level port). To be reported to AMD (V7 vs V0: one line).
+
+### 23.6 Area (Rev. 1.20 prod, AREA.md)
+
+By function: core correction ~2,980 LUT (63 %), self-protection ~925 (19 %), observability ~60 LUT but ~337
+FF (8 % of FF), injector + guard ~420, AXI protocol converter ~354 LUT / 426 FF. Ranked candidates without
+loss of correction or single-upset self-protection: lean prod (harness-only counters behind an
+`OBS_LEVEL_G` generic), per-replica prescaled watchdog timers, golden read-pipeline reorder -> together
+~-7 % LUT, ~-17 % FF; removing the AXI converter is the largest further lever. Only the golden read-pipeline
+reorder is built (Rev. 1.20c, 23.5). Side finding: the
+canary dead-man's prescaler is shared by its three replicas (a single point; to be split).
+
+### 23.7 What changes in 22.6
+
+Closed: item 1 (watchdog bound and escalation; Rev. 1.20b on silicon, with the form caveat of 23.3) and
+item 2 (hit-storm threshold demonstrated with the test limit; the production limit 64 only in self-upset
+loops and in the bench). New, found and fixed: the golden-bank defect (23.4; Rev. 1.20c not yet on
+silicon). Still open: items 3-5 of 22.6.
+
+May now also be claimed: a canary-on scan stall of the blind-spot class bounded at 2.5 s and escalated at
+10.6 s on silicon (Rev. 1.20b, 3/3); the hit-storm flag -> SELF_FAULT -> IRQ 61 -> ack path on silicon
+(3/3 with the test limit, 0 wrong writes). Not to be claimed: that the production threshold of 64 was
+demonstrated by a controlled test; that the exact r119d stall form was re-tested on 1.20b; that the
+record-run builds had the full golden store (they had 8 of 12 banks per set; latent on this device).

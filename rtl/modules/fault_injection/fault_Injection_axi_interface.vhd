@@ -106,6 +106,9 @@ entity Fault_Injection_v1_0_S00_AXI is
   -- detector is held in reset while the bit is set).
   SELF_FAULT     : in  std_logic := '0';
   SELF_FAULT_ACK : out std_logic;
+  -- Rev. 1.20: CTRL bit 18 (slv_reg3(18)) = 1 selects the lower TEST hit-storm
+  -- limit (wrapper HIT_STORM_TEST_LIMIT_G; ignored by production builds).
+  HS_TEST_SEL    : out std_logic;
   -- Rev. 1.17 correction-guard status, read at 0x14 (CAPFLAGS):
   --   bit 4      veto sticky (syndrome-consistency veto refused a subgroup)
   --   bits 8:5   veto count, mod 16
@@ -725,6 +728,7 @@ begin
     TEST_FREEZE<=slv_reg3(7);  -- 1 = full freeze: scrubber releases the ICAP entirely
     FREEZE_CLK <=slv_reg3(11); -- 1 = stop the scrubber core clock (state frozen exactly)
     SELF_FAULT_ACK <= slv_reg3(14); -- Rev. 1.16: 1 = clear the hit-storm self-fault
+    HS_TEST_SEL    <= slv_reg3(18); -- Rev. 1.20: 1 = test hit-storm limit (test builds only)
     -- Sticky FRAME_ECC capture replaces the (commented-out) STD_FIFO path.
     -- slv_reg5/6/7 are NOT written by the AXI write/reset process, so these
     -- continuous assignments are the single driver for those registers.

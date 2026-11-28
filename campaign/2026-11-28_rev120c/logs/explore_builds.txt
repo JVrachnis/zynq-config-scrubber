@@ -1,0 +1,17 @@
+# exploratory full builds (r120c_builds.sh, RTL 05bad68 + the variant; not archived, moved to /tmp/claude-1000/r120c_explore_builds)
+# v2 = nested mux, no DONT_TOUCH; flat = flat {set,bank} index, no DONT_TOUCH
+x120c_flat_prod_05bad68+dirty: LUT  5052  FF  5738  RAMB18    55  WNS 0.441 guard: GPM_GUARD: PASS golden parity RAMB18 = 48 (RAMB36 = 0), expe
+x120c_flat_s4g64_05bad68+dirty: LUT  5773  FF  4493  RAMB18   105  WNS 0.362 guard: GPM_GUARD: PASS golden parity RAMB18 = 96 (RAMB36 = 0), expe
+x120c_v2_prod_05bad68+dirty: LUT  4774  FF  4123  RAMB18    55  WNS 0.492 guard: GPM_GUARD: PASS golden parity RAMB18 = 48 (RAMB36 = 0), expe
+x120c_v2_s4g64_05bad68+dirty: LUT  6576  FF  4569  RAMB18   105  WNS 0.110 guard: GPM_GUARD: PASS golden parity RAMB18 = 96 (RAMB36 = 0), expe
+# OOC synth of golden_parity_mem alone (LUT cells / MUXF / FF; RAMB18 48 / 96)
+bank fix only (92b1c85): S2 1083 / - / 675   S4 3196 / - / 801  (BANK.md iso_synth: 1087/670, 3196/801)
+v2 ISOV S2 RAMB18=48 LUTcells=612 MUXF=288 FF=340
+v2 ISOV S4 RAMB18=96 LUTcells=2251 MUXF=0 FF=543
+v3 ISOV S2 RAMB18=48 LUTcells=899 MUXF=108 FF=1959
+v3 ISOV S4 RAMB18=96 LUTcells=1422 MUXF=144 FF=470
+v4 ISOV S2 RAMB18=48 LUTcells=710 MUXF=108 FF=266
+v4 ISOV S4 RAMB18=96 LUTcells=1410 MUXF=144 FF=362
+v5 ISOV S2 RAMB18=48 LUTcells=605 MUXF=288 FF=269
+v5 ISOV S4 RAMB18=96 LUTcells=2231 MUXF=0 FF=363
+# v2 = nested, v3 = flat, v4 = flat + DONT_TOUCH(mem_wr_data/par), v5 = nested + DONT_TOUCH -> final: nested for <=4 sets, flat for >4, DONT_TOUCH

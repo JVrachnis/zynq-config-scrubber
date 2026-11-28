@@ -1,0 +1,39 @@
+== variant none -gSECTION_G=18 : exit 0
+AUDIT: 6 write-backs; 0 made a frame worse (0 of them in 0 XFAIL check(s)); 0 changed nothing; XPASS: 0
+==== section 18 passed (partial run, SECTION_G) ====
+
+== variant r120b_r120 -gSECTION_G=18 : exit 1
+./core_tb:error: assertion failed
+./core_tb:error: simulation failed
+FAIL: section 18 (a): expiry 1: no fire within 900 us of the preload (scan 200 us / ep 400 us left, abs 1 ms): the refused, re-raised canary request still clears the scan timer - first fire only at abs (silicon S5_04: 21.3 s)
+
+== variant r120b_inj_cont -gSECTION_G=18 : exit 1
+./core_tb:error: assertion failed
+./core_tb:error: simulation failed
+FAIL: section 18 (b): injector granted, request dropped every 50000000000 fs: no fire 1000000000000 fs after the inj preload (200 us left, 20 drops) - each drop restarts the injector bound
+
+== variant r120b_scan_clear -gSECTION_G=18 : exit 1
+./core_tb:error: assertion failed
+./core_tb:error: simulation failed
+FAIL: section 18 (a): expiry 1: no fire within 900 us of the preload (scan 200 us / ep 400 us left, abs 1 ms): the refused, re-raised canary request still clears the scan timer - first fire only at abs (silicon S5_04: 21.3 s)
+
+== variant r120b_pause_req -gSECTION_G=18 : exit 1
+./core_tb:error: assertion failed
+./core_tb:error: simulation failed
+FAIL: section 18 (a): expiry 1: no fire within 900 us of the preload (scan 200 us / ep 400 us left, abs 1 ms): the refused, re-raised canary request still clears the scan timer - first fire only at abs (silicon S5_04: 21.3 s)
+
+== variant r120b_inj_nosweep -gSECTION_G=18 : exit 1
+./core_tb:error: assertion failed
+./core_tb:error: simulation failed
+FAIL: section 18 (c): the watchdog fired on a healthy scan (canary on, 87688 injector cycles in 6 sessions, completed sweeps between them)
+
+== variant r120_no_inj_bound -gSECTION_G=16 : exit 1
+./core_tb:error: assertion failed
+./core_tb:error: simulation failed
+FAIL: section 16 (b): an injector request held for ever behind a stall did not fire the inj bound (no fire 1000000000000 fs after the preload, 200 us were left) - only abs (21.5 s) bounds the hold-off
+
+Sat 28 Nov 04:56:35 EET 2026
+== variant r120b_r120 -gSECTION_G=18 -gWD_TIMEOUT_G=2684355 : exit 1
+./core_tb:error: assertion failed
+./core_tb:error: simulation failed
+FAIL: section 18 (a) [scaled]: fire 1 did not come within 2 timeouts (53687100000000 fs) of the previous expiry

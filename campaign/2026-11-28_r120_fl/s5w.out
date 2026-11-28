@@ -1,0 +1,16 @@
+W start 00:37:26  00:37:26 up  2:09,  1 user,  load average: 0.54, 0.63, 0.64
+S5_04 rc=0 00:43:08  00:43:08 up  2:15,  1 user,  load average: 0.25, 0.40, 0.53
+S5_05 rc=0 00:48:50  00:48:50 up  2:21,  1 user,  load average: 0.55, 0.44, 0.50
+S5_06 rc=0 01:04:58  01:04:58 up  2:37,  1 user,  load average: 0.69, 0.61, 0.70
+S5_07a rc=0
+vs bitstream under .msk: 0 differing bits in 0 frames
+EXPECT OK: diff is exactly the 0 expected word(s)
+rb_compare rc=0
+S5_07 rc=0 01:05:26
+S4_04 rc=0 01:15:38
+S4_05a rc=0
+vs bitstream under .msk: 0 differing bits in 0 frames
+EXPECT OK: diff is exactly the 0 expected word(s)
+rb_compare rc=0
+S4_05 rc=0 01:16:00
+W_DONE 01:16:00

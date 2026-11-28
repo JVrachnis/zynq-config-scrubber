@@ -1,0 +1,10 @@
+final RTL 16bbf22 OOC: ISOV S2 RAMB18=48 LUTcells=605 MUXF=288 FF=269
+final RTL 16bbf22 OOC: ISOV S4 RAMB18=96 LUTcells=1410 MUXF=144 FF=362
+final RTL 16bbf22 OOC: ISOV DONE
+gate-level S2 (netlist of 16bbf22, nested mux):
+PAIR test done, failed slots: 0
+GPM BANK TB: ALL CHECKS PASSED (2 subgroups x 2 halves x 56 columns, banks per set = 12)
+gate-level S4 (netlist of 16bbf22, flat mux):
+PAIR test done, failed slots: 0
+GPM BANK TB: ALL CHECKS PASSED (4 subgroups x 2 halves x 56 columns, banks per set = 12)
+failed slot checks: 0

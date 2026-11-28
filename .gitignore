@@ -27,3 +27,8 @@ sim/injector_tb/unisim/
 rtl/modules/injection_PS/Debug/
 
 __pycache__/
+
+# Rev. 1.20c: gate-level bank bench scratch
+sim/gpm_bank_tb/work_nl/
+sim/gpm_bank_tb/unisim_lib/
+sim/gpm_bank_tb/work_eq/

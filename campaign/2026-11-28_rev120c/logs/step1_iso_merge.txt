@@ -1,0 +1,4 @@
+GPMISO rtl: mems=48 quotient_nets=
+GPMISO S2 RAMB18=48 LUTcells=1083 FF=675 wrsel_bits=4
+PAIR test done, failed slots: 0
+GPM BANK TB: ALL CHECKS PASSED (2 subgroups x 2 halves x 56 columns, banks per set = 12)

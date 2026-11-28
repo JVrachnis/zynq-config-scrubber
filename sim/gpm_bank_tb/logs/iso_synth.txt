@@ -1,0 +1,9 @@
+pre: GPMISO rtl: mems=48 quotient_nets={col_mem_wr_sel0[0]} {col_mem_wr_sel0[1]} {col_mem_wr_sel0[2]}
+pre: GPMISO S2 RAMB18=32 LUTcells=696 FF=452 wrsel_bits=3
+fix: GPMISO rtl: mems=48 quotient_nets=
+fix: GPMISO S2 RAMB18=48 LUTcells=1083 FF=675 wrsel_bits=4
+ISO2 orig S2 RAMB18=32 LUTcells=699 FF=449 wrsel_bits=3 rdsel0_bits=0
+ISO2 orig S4 RAMB18=64 LUTcells=2110 FF=552 wrsel_bits=3 rdsel0_bits=0
+ISO2 fix S2 RAMB18=48 LUTcells=1087 FF=670 wrsel_bits=4 rdsel0_bits=0
+ISO2 fix S4 RAMB18=96 LUTcells=3196 FF=801 wrsel_bits=4 rdsel0_bits=0
+ISO2 DONE

@@ -11,9 +11,13 @@ Design, RTL, 2026 completion, characterization, hardening and documentation:
 J. Vrachnis. Supervision: Prof. M. Psarakis; technical supervision:
 Dr. V. Vlagkoulis (SYSYFOS project, University of Piraeus, 2019–2021).
 
-## Status (2026-11-27, Rev. 1.19d)
+## Status (2026-11-28; record build Rev. 1.19d, Rev. 1.20c on silicon)
 
-`main` holds the current design, Rev. 1.19d (the 1.17–1.19 work is merged). The latest
+`main` holds the current design, Rev. 1.20c (merged 28 November; the 1.17–1.20c work is merged).
+The record build is still Rev. 1.19d: a 20 h record run on Rev. 1.20c started on 28 November and its
+results will be added when it completes.
+<!-- AWAIT-R120C-RUN: Rev. 1.20c 20 h record run (started 2026-11-28); record build Rev. 1.19d until then -->
+The latest
 summary of results is `docs/progress_report_2026-11-27.pdf` (source `.tex` beside it);
 the full record-run results are in `campaign/2026-11-26_r119d_run/RESULTS.md`.
 
@@ -21,6 +25,9 @@ What changed since the September builds:
 
 | Rev. | Change |
 |---|---|
+| 1.20c | Golden-parity bank fix (constant bank tables + post-synthesis bank-count guard); being built (branch work, not on `main`) |
+| 1.20b | Watchdog: injector timer accumulates, scan/episode timers pause under the injector grant (closes the canary blind spot); branch `fix/r120b` |
+| 1.20 | Watchdog: absolute timer cleared only by a completed sweep, 2.68 s injector bound, fire count forgiven after 15 sweeps; hit-storm test limit 16 via CTRL bit 18 (test builds); branch `fix/r120` |
 | 1.19d | Fabric canary (plants a known bit ~1/s; 2 consecutive misses raise `SELF_FAULT`); watchdog armed only after the host first enables the scrubber |
 | 1.18e | `HEARTBEAT` and `SELF_FAULT` routed to the PS (EMIO GPIO bits 0–1, IRQ 61) |
 | 1.18 | Watchdog hardened: edge-based progress, bounded injector hold-off, 21.5 s absolute limit, escalation to a sticky `wd_unrecoverable` flag, triplicated state |
@@ -46,9 +53,9 @@ Follow-up on 27 November (`campaign/2026-11-27_followup/README.md`):
 - The two record-run JTAG adjudications that exited rc=2 (a harness exit-status bug) are clean offline;
   the final idle check's `IDLE_NOT_QUIET` was the Rev. 1.18 sweep counter under an old mask.
 - Watchdog blind spot (`0x40169C` w78 b4) explained: with the canary on, the watchdog fires late
-  (38 s) and never escalates; the PS pins still catch the hang. Fix in progress (Rev. 1.20).
+  (38 s) and never escalates; the PS pins still catch the hang. Closed in Rev. 1.20b (below).
 - Hit-storm flag: a deliberate burst cannot reach its threshold (one episode per 64-frame group),
-  so the threshold is not demonstrated; a revised counting rule is in progress (Rev. 1.20).
+  the rule was kept and a test limit added in Rev. 1.20, with which the flag was demonstrated (below).
 - Prod build re-placed: WNS +0.267 ns (was +0.055 ns).
 
 Board session 2 on 27 November (`campaign/2026-11-27_board2/README.md`):
@@ -65,8 +72,44 @@ Board session 2 on 27 November (`campaign/2026-11-27_board2/README.md`):
   events with >=2 bits/frame 22/25 vs 14/25 (enhanced repair) and 0/26 (repair); enhanced repair
   corrects the two declared capacity cases the scrubber fails (36/36 vs 30/36); correction 56 us vs
   ~604 us per frame; SEM is ~6x smaller (539 vs 3,327 LUT).
-- Open: the Rev. 1.20 fixes above; a larger PS-supervised block; boot from SD (the PL image is
-  loaded into DDR over JTAG).
+- Open: a larger PS-supervised block; boot from SD (the PL image is loaded into DDR over JTAG).
+
+Rev. 1.20–1.20c, 27–28 November (FINDINGS §23; campaigns in the `fpgaMaster-r120` and `fpgaMaster-r120b`
+worktrees, `2026-11-28_r120_fl/` and `2026-11-28_r120b_fl/`; Rev. 1.20c in `campaign/2026-11-28_rev120c/`
+and `campaign/2026-11-28_r120c_fl/`):
+
+- List A 172/172 on the test and prod builds of both Rev. 1.20 and 1.20b; 0 watchdog fires in 600 s of
+  canary idle and in list A; every JTAG readback clean.
+- Watchdog blind spot closed on silicon by Rev. 1.20b: a canary-on stall of that class fires at
+  2.51–2.55 s and escalates at 10.6 s (3/3; r119d 38.3 s / never; r120 21.3 s / ~66 s); canary off
+  2.5–2.6 s / ~12 s; a stuck port request fires once at ~2.8 s (was 21.5 s). Caveat: the exact r119d
+  form does not occur on the r120b placement; the request-pending form of the same class was used.
+- Hit storm (Rev. 1.20, CTRL bit 18 test limit 16): 3/3 bursts flagged within 3 ms, SELF_FAULT and
+  IRQ 61, 0 wrong writes in 488 planted frames; the production limit stays 64.
+- Golden-parity banks: Vivado 2025.2 sizes `conv_integer(col)/5` as 3 bits and silently prunes banks
+  8–11 in every build since r117 (columns 40–55 share golden slots with 0–15). Latent on the xc7z010
+  (bottom columns 0–15 hold no configuration content; 40–55 are written last; silicon probe 48/48
+  exact), silent miscorrection on other devices or configurations. Fixed in Rev. 1.20c
+  (`fpgaMaster-bank/BANK.md`). Cause: a Vivado defect - any non-literal divisor (generic or constant)
+  gets a 3-bit quotient, codes 40–59 become (c/5) mod 8, with no warning inside a hierarchy; 72-line
+  reproduction in `sim/gpm_bank_tb/repro/`.
+- Rev. 1.20c = 1.20b + bank fix + slimmed golden read path (selection resolved in one stage, one parity
+  check instead of 48/96; golden store alone S2 1,083 -> 605 LUT / 675 -> 269 FF, S4 3,196 -> 1,410 /
+  801 -> 362; lockstep equivalence 0 mismatches over 400k cycles) + `DONT_TOUCH` on the shared
+  write-data register Vivado was duplicating + post-synthesis bank guard `vivado/gpm_guard.tcl` (with
+  self-test). Regression identical to 1.20b. Builds: prod 4,758 LUT / 4,049 FF / 55 RAMB18 / WNS
+  +0.284 ns; test 4,803 / 4,121 / +0.357; s4g64 5,742 / 4,384 / 105 of 120 RAMB18 / +0.429; guard PASS
+  48/48/96.
+- Rev. 1.20c first light: all 9 steps PASS. List A 172/172 on test and prod (and s4g64, JTAG 0 bits);
+  last column 35/35; bank probe 48/48 exact with banks 8–11 in use on silicon for the first time;
+  canary idle 602 passes, 0 misses, 0 fires; stuck request one fire at 2.795 s; stall first fire
+  2.52–2.56 s canary on and off, unrecoverable with SELF_FAULT at 11.3–12.4 s (3/3 each); hit storm
+  3/3 flagged, 8-frame burst quiet, 0 wrong writes in 488 frames; three-arm block of 200 trials, 10/10
+  fatals caught by pins, 0 false alarms in 80 non-essential trials. Caveats: the stall form differs by
+  placement; the old aliasing is not observable on this chip (gate-level bench is the evidence).
+- Area (Rev. 1.20 prod): core correction ~63 % of LUTs, self-protection ~19 %; a lean-prod variant
+  would save ~7 % LUT and ~17 % FF without loss of correction or self-protection (only the golden
+  read-path reorder is built, in Rev. 1.20c).
 
 The documents in `docs/` (thesis, Greek version, technical reference manual, paper, defence deck,
 progress report) include these results.

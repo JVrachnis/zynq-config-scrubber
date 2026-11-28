@@ -1,0 +1,15 @@
+gen test rc=0
+gen prod rc=0
+selfupset rc=0
+canary_pick rc=0
+total 168
+drwxr-xr-x. 1 jvra jvra    346 Nov 27 23:43 .
+drwxr-xr-x. 1 jvra jvra    138 Nov 27 23:43 ..
+-rw-r--r--. 1 jvra jvra  12496 Nov 27 23:43 campaign_vectors_r120_prod.tcl
+-rw-r--r--. 1 jvra jvra  12502 Nov 27 23:43 campaign_vectors_r120_test.tcl
+-rw-r--r--. 1 jvra jvra   1556 Nov 27 23:43 canary_pick.log
+-rw-r--r--. 1 jvra jvra   1981 Nov 27 23:43 gen_vectors_prod.log
+-rw-r--r--. 1 jvra jvra   1981 Nov 27 23:43 gen_vectors_test.log
+-rw-r--r--. 1 jvra jvra   1260 Nov 27 23:43 selfupset_ebd.log
+-rw-r--r--. 1 jvra jvra 114792 Nov 27 23:43 selfupset_targets_r120_test.out
+-rw-r--r--. 1 jvra jvra    292 Nov 27 23:43 SHA256SUMS

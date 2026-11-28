@@ -1,0 +1,13 @@
+S2 start 23:53:14  23:53:14 up  1:25,  1 user,  load average: 0.82, 1.04, 1.04
+S2_01 rc=0 00:00:57  00:00:57 up  1:33,  1 user,  load average: 0.52, 0.67, 0.85
+vs bitstream under .msk: 0 differing bits in 0 frames
+EXPECT OK: diff is exactly the 0 expected word(s)
+rb_compare rc=0
+S2_02 rc=0 00:01:15
+S2_03 rc=0 00:08:57  00:08:57 up  1:41,  1 user,  load average: 0.76, 0.72, 0.78
+rb_event_cycle rc=0
+vs bitstream under .msk: 0 differing bits in 0 frames
+EXPECT OK: diff is exactly the 0 expected word(s)
+rb_compare rc=0
+S3_01 rc=0 00:14:29  00:14:29 up  1:46,  1 user,  load average: 0.39, 0.57, 0.69
+S2_DONE 00:14:29

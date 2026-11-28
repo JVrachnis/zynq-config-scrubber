@@ -25,6 +25,11 @@
 --   own CAPFLAGS bit: 3 and 14); new pin HEARTBEAT (toggles once per completed
 --   scan sweep) for a PS-side supervisor; CAPFLAGS 18:15 = sweep count mod 16.
 --   sim_wd_fault tied to zero.
+-- Rev. 1.20 (campaign/2026-11-27_rev120): watchdog blind-spot fix inside
+--   scrubber_ip (abs cleared by a completed sweep only, injector hold-off
+--   bounded to one timeout, fire count forgiven after 15 sweeps); new generic
+--   HIT_STORM_TEST_LIMIT_G (default 16) selected by CTRL bit 18 in TEST builds
+--   only. No new pins. sim_wd_inj_near left at its default ('0').
 -- Additional Comments:
 --
 ----------------------------------------------------------------------------------
@@ -57,6 +62,10 @@ entity scrubber_wrapper is
 		-- clean scan pass before SELF_FAULT (see scrubber_ip.hit_storm_p).
 		-- 0 disables the check.
 		HIT_STORM_LIMIT_G	: integer	:= hit_storm_limit_c;
+		-- Rev. 1.20: lower hit-storm limit selected at run time by CTRL bit 18,
+		-- TEST builds only (TEST_MODE_G false ties the select to '0': production
+		-- always counts to HIT_STORM_LIMIT_G). 0 = no test limit.
+		HIT_STORM_TEST_LIMIT_G	: integer	:= 16;
 		-- Rev. 1.19 canary (CANARY_NOTES.md): a known configuration bit is
 		-- flipped once per CANARY_PERIOD_G cycles and must be detected and
 		-- corrected; CANARY_MAX_MISS_G consecutive misses, or no verdict for
@@ -196,6 +205,8 @@ signal     scan_pause                    :  std_logic;
 signal     hold_corr                     :  std_logic;   -- 2026-09 test freeze (slv_reg3(6))
 signal     hold_corr_g                   :  std_logic;   -- gated by TEST_MODE_G
 signal     test_freeze_g                 :  std_logic;
+signal     hs_test_sel                   :  std_logic;   -- Rev. 1.20: CTRL bit 18
+signal     hs_test_sel_g                 :  std_logic;   -- gated by TEST_MODE_G
 signal     detect_pulse                  :  std_logic;   -- 2026-09 instrumentation
 signal     correct_pulse                 :  std_logic;
 signal     diag_pulses                   :  std_logic_vector(4 downto 0);
@@ -277,6 +288,7 @@ end generate;
 -- canary's own injector reads; a production build keeps only the latter.
 hold_corr_g   <= hold_corr   when TEST_MODE_G else canary_quiet;
 test_freeze_g <= test_freeze when TEST_MODE_G else '0';
+hs_test_sel_g <= hs_test_sel when TEST_MODE_G else '0';   -- Rev. 1.20
 
 ICAPE2_inst : ICAPE2
 generic map (
@@ -300,6 +312,7 @@ RDWRB => icap_rd_wrn -- 1-bit input: Read/Write Select input
 scrubber: entity work.scrubber_ip
   generic map ( golden_parity_check => GOLDEN_PARITY_G,
                 hit_storm_limit     => HIT_STORM_LIMIT_G,
+                hit_storm_test_limit => HIT_STORM_TEST_LIMIT_G,   -- Rev. 1.20
                 -- Rev. 1.17d: the init sweep length as a constant (the same
                 -- two literals as the address ports below; scrubber_ip checks
                 -- the agreement in simulation). 3250 frames on this device.
@@ -314,6 +327,7 @@ scrubber: entity work.scrubber_ip
     core_live                     => core_live,
     self_fault                    => self_fault_i,
     self_fault_ack                => self_fault_ack,
+    hs_test_sel                   => hs_test_sel_g,       -- Rev. 1.20
     wd_unrecoverable              => wd_unrec_i,
     pass_count                    => pass_count_i,
     wd_dbg                        => open,
@@ -428,6 +442,7 @@ port map(
   CORE_LIVE      => core_live,
   SELF_FAULT     => self_fault_i,
   SELF_FAULT_ACK => self_fault_ack,
+  HS_TEST_SEL    => hs_test_sel,     -- Rev. 1.20
   CORR_GUARD_DBG => corr_guard_dbg,
   WD_STATUS      => wd_status,
   CANARY_ATTR    => canary_attr,

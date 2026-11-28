@@ -13,6 +13,7 @@
         "TEST_MODE_G": [ { "value": "true", "resolve_type": "user", "format": "bool", "usage": "all" } ],
         "GOLDEN_PARITY_G": [ { "value": "true", "resolve_type": "user", "format": "bool", "usage": "all" } ],
         "HIT_STORM_LIMIT_G": [ { "value": "64", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "HIT_STORM_TEST_LIMIT_G": [ { "value": "16", "resolve_type": "user", "format": "long", "usage": "all" } ],
         "CANARY_PERIOD_G": [ { "value": "100000000", "resolve_type": "user", "format": "long", "usage": "all" } ],
         "CANARY_TIMEOUT_G": [ { "value": "10000000", "resolve_type": "user", "format": "long", "usage": "all" } ],
         "CANARY_MAX_MISS_G": [ { "value": "2", "resolve_type": "user", "format": "long", "usage": "all" } ],
@@ -29,6 +30,7 @@
         "TEST_MODE_G": [ { "value": "true", "resolve_type": "generated", "format": "bool", "usage": "all" } ],
         "GOLDEN_PARITY_G": [ { "value": "true", "resolve_type": "generated", "format": "bool", "usage": "all" } ],
         "HIT_STORM_LIMIT_G": [ { "value": "64", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "HIT_STORM_TEST_LIMIT_G": [ { "value": "16", "resolve_type": "generated", "format": "long", "usage": "all" } ],
         "CANARY_PERIOD_G": [ { "value": "100000000", "resolve_type": "generated", "format": "long", "usage": "all" } ],
         "CANARY_TIMEOUT_G": [ { "value": "10000000", "resolve_type": "generated", "format": "long", "usage": "all" } ],
         "CANARY_MAX_MISS_G": [ { "value": "2", "resolve_type": "generated", "format": "long", "usage": "all" } ],
@@ -195,5 +197,5 @@
       }
     }
   },
-  "checksum": "d600d5fa"
+  "checksum": "e509e862"
 }

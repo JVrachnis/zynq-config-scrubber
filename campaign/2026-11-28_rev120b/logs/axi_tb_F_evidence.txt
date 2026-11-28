@@ -1,0 +1,4 @@
+canary_axi_tb FAILED
+FAIL: F SCRUB_DIAG (STATUS[23:16]) with CTRL b18: 00 / 00, expected 5A as with b18 = 0
+FAIL: read F CTRL b18 set reg4 @0x10: r118=005A0039 canary=00000039 absent=00000039
+SUMMARY canary_axi_tb: 65438 checks, 4 failed

@@ -217,3 +217,26 @@ Prod build (S2G64, `TEST_MODE_G` off) and test build, default limit 64.
    trials (not covered), and log CAPFLAGS[2:0] + SCRUB_DIAG there — that is the
    evidence needed for the single-bit write-less criterion of §5.1.
 6. A/B: same as 2 with `HIT_STORM_LIMIT_G => 0`: `sf` never rises.
+
+## 9. Rev. 1.20 - counting rule reviewed, test limit added (campaign/2026-11-27_rev120)
+
+Trigger: silicon follow-up 2026-11-27 step 2 - a staged 80-frame burst (x3, planted under HOLD, released) did
+not raise the flag on r119d_test. One writing episode corrects every flagged frame of its 64-frame group, the
+scan has ~51 groups, and the burst is followed by a clean sweep: at most ~51 (there: <= 32) episodes, limit 64.
+
+Decision: the rule stays - **writing correction episodes since the last clean sweep**.
+* It is the design intent (section 1: "keeps writing and never scans clean"). A burst is legitimate load and
+  must not trip a sticky, correction-inhibiting alarm; the step-2 result is the rule working.
+* A livelock never scans clean, so the count accumulates across sweeps: bench 17 (a)/(c) - a livelock at ONE
+  writing episode per sweep (re-scan after the write clean, the next sweep dirty) flags at exactly the limit
+  (16 / 64 write-backs). Silicon has flagged real self-upset loops at 128 ms - 2.24 s.
+* Rejected: "writes per sweep window". A single-group livelock writes ~1x per sweep, so the threshold would
+  have to be ~2 and every burst of > 2 upsets would raise the alarm. evidence.sh `r120_hs_sweepwin` (count
+  cleared at every sweep end) misses the one-per-sweep livelock in 17 (a).
+* Counting write-backs instead of episodes: same number for a livelock (one frame per episode), more false
+  alarms for bursts. Not done.
+Testability: generic `hit_storm_test_limit` (wrapper `HIT_STORM_TEST_LIMIT_G`, default 16), selected at run time
+by `hs_test_sel` = CTRL bit 18, gated by TEST_MODE_G in the wrapper (production always counts to 64; the select
+folds away). With the bit set, a staged burst over >= 16 distinct groups (columns) raises the flag; a burst over
+<= 8 columns must not. Bench 17 (a)/(b) honour the test limit, 17 (d) shows no flag for > 16 spaced corrections
+with clean sweeps between them; `r120_hs_notest` (limit ignored) FAILS 17 (a).

@@ -638,7 +638,7 @@ Block, 70 trials & 50 essential / 10 sham / 10 control:  46 healed; \good{4/4 fa
 \end{columns}
 \vfill
 {\scriptsize Small $n$: 6/6, Clopper--Pearson 95\,\% \textbf{54--100\,\%}. $\approx$0.3\,s of each recovery is the CRC check
-(host JTAG re-program: 4.3--4.7\,s). Larger PS-supervised block on Rev.~1.20.\par}
+(host JTAG re-program: 4.3--4.7\,s). A larger PS-supervised block is still to be run.\par}
 \end{frame}
 
 \begin{frame}{The canary is the cause --- and the watchdog's blind spot}
@@ -667,13 +667,46 @@ storm only with the canary running: the alarm is correct, the interaction is \ba
   \item 5 recovered at $\approx$21.3\,s (absolute limit); 50 fired without recovery --- the
         class escalation reports; controls and shams quiet (26/26)
   \item \bad{Blind spot} \code{0x40169C} w78 b4: canary hold-off $+$ pass-done edge at grant
-        $\Rightarrow$ fires at 38\,s, \bad{never escalates}; pins catch it. Fix: Rev.~1.20
-  \item Hit storm: a burst \bad{cannot reach} 64 (one episode per 64-frame group); 0/264 wrong writes
+        $\Rightarrow$ fires at 38\,s, \bad{never escalates}; pins catch it. \good{Closed in 1.20b} (next slide)
+  \item Hit storm: a burst \bad{cannot reach} 64 (one episode per 64-frame group); 0/264 wrong writes;
+        \good{demonstrated} with a test limit (next slide)
 \end{itemize}
 \end{columns}
 \vfill
 {\scriptsize Prior art: Grossi et al.\ 2022 proposed a planted-flip scrubber test --- simulation only, Intel/Altera.
 Here: on silicon, under self-upset, JTAG-adjudicated.\par}
+\end{frame}
+
+\begin{frame}{After the record run: Rev.~1.20--1.20c close the open findings}
+{\scriptsize Record build stays \textbf{Rev.~1.19d} (20\,h record run on 1.20c started 28 Nov.).
+Criteria fixed before each board step; list~A \good{172/172} on 1.20, 1.20b and 1.20c; 0 fires in
+600\,s canary idle; JTAG 0 bits.\par}
+% AWAIT-R120C-RUN: Rev. 1.20c 20 h record run (started 2026-11-28); record build Rev. 1.19d until then
+\vspace{0.2em}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{3.4cm}p{2.3cm}p{3.3cm}p{3.6cm}@{}}
+\toprule
+Canary-blind stall & 1.19d & 1.20 & 1.20b / \textbf{1.20c} \\ \midrule
+First fire, canary on & 38.3\,s & 21.3\,s & \good{2.51--2.55} / \good{2.52--2.56\,s} \\
+Escalation, canary on & \bad{never} & $\approx$66\,s (partial) & \good{10.6} / \good{12.2\,s} (3/3) \\
+Canary off & 2.5\,s / 36\,s & 2.6\,s / 36\,s & 2.6\,s / $\approx$12\,s (both) \\
+Stuck port request & 21.5\,s & 2.78\,s & 2.79 / 2.795\,s \\
+\bottomrule
+\end{tabular}}
+\begin{itemize}\scriptsize
+  \item \textbf{1.20}: absolute timer only by a completed sweep, 2.68\,s injector bound, fire count forgiven
+        after 15 sweeps. \bad{Partial}: the canary's refused request re-raises every 20\,ms and each drop
+        cleared the bound. \textbf{1.20b}: injector time \emph{accumulates}; scan/episode timers \emph{pause}
+        under the grant. 0 extra FF.
+  \item \textbf{Hit storm}: rule kept; test limit 16 via CTRL b18 (test builds) $\Rightarrow$
+        \good{3/3 flagged within 3\,ms}, SELF\_FAULT + IRQ 61, 0 wrong writes in 488 frames.
+  \item \textbf{Tool defect found}: Vivado gives \code{col/DIV} (any non-literal divisor) a 3-bit
+        quotient and \bad{silently prunes 4 of 12} golden banks per set $\Rightarrow$ columns 40--55 share
+        slots with 0--15; 72-line repro. \good{Latent here}, \bad{silent miscorrection elsewhere}.
+  \item \textbf{1.20c} = 1.20b + constant bank tables + slimmed golden read path + bank guard:
+        prod 4{,}758 LUT / 4{,}049 FF (\good{fewer than 1.20b}, +16 RAMB18). First light \good{9/9 PASS}:
+        bank probe \good{48/48} on banks 8--11, 200-trial block 10/10 fatals by pin, 0 false alarms.
+\end{itemize}
 \end{frame}
 
 \begin{frame}{The 23 Nov.\ audit: what was fixed, what still does not hold}
@@ -683,7 +716,7 @@ Here: on silicon, under self-upset, JTAG-adjudicated.\par}
 \toprule
 Earlier claim & Status on Rev.~1.19d \\ \midrule
 Watchdog ``silicon'' & \good{Now true}: rebuilt in 1.18 (edge progress, 21.5\,s, escalation, TMR), fires on silicon;
-  \bad{one stalling bit: late fire, no escalation} \\
+  one stalling bit: late fire, no escalation on 1.19d --- \good{closed on silicon in 1.20b} \\
 Mis-correction path & 1.17 parity exits, end-of-range and syndrome veto on silicon; 0 wrong bits in capacity and
   replay; specific 1-in-42 case not re-provoked. \bad{Zero-syndrome frames} remain a property of the code \\
 Replay 299/300 & Re-run with landing checks: \good{295 of 300 corrected}, 3 predicted failures, 2 excluded; $S=4$ still withdrawn \\
@@ -810,12 +843,13 @@ SEM-like enhanced repair (model) & 18{,}357 & 99.19 (99.05--99.31) & 0 & 0 & 635
         over enhanced repair, 2 capacity cases lost to it, $\sim$6$\times$ the logic. Scope: 28\,nm 7-series.
   \item The verification campaign is itself a contribution: latent RTL defects found by ILA and audit, and a
         self-repair mechanism (the old watchdog) that had to be put \emph{inside} the fault-injection campaign.
-  \item Honest limits: fault injection, not beam; one board; watchdog bound and escalation defeated by one
-        stalling bit; hit-storm threshold not demonstrated; on-chip recovery on small $n$; SEM measured for correction, time and size only.
+  \item Honest limits: fault injection, not beam; one board; on-chip recovery on small $n$; SEM measured for
+        correction, time and size only. Closed after the record run: watchdog blind spot (1.20b), hit-storm
+        threshold (test limit); latent golden-bank synthesis defect found and fixed (1.20c, first light 9/9).
 \end{itemize}
 \vfill
-\scriptsize\textbf{Next:} Rev.~1.20 (sweep-based watchdog timer and fire count, bounded hold-off; hit-storm
-rule, low-threshold build) with a larger PS-supervised block; fatal fraction of SEM's own bits.
+\scriptsize\textbf{Next:} Rev.~1.20c 20\,h record run (running); report the Vivado defect to AMD; a larger PS-supervised block; lean-prod build
+($\approx-7$\,\% LUT, $-17$\,\% FF); fatal fraction of SEM's own bits.
 \end{frame}
 
 \begin{frame}[plain]

@@ -1,0 +1,5 @@
+# geom 0 runs: run_matrix.sh S 64 (their geom-1 legs were killed on purpose; geom 1 ran in parallel copies, GEOMS=1)
+2          64         PASS   geom 0  AUDIT: 454 write-backs; 0 made a frame worse (0 of them in 0 XFAIL che
+4          64         PASS   geom 0  AUDIT: 460 write-backs; 0 made a frame worse (0 of them in 0 XFAIL che
+2          64         PASS   geom 1  AUDIT: 459 write-backs; 0 made a frame worse (0 of them in 0 XFAIL che
+4          64         PASS   geom 1  AUDIT: 467 write-backs; 0 made a frame worse (0 of them in 0 XFAIL che

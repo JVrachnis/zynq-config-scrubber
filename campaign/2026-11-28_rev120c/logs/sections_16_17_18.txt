@@ -1,0 +1,148 @@
+== S2g0
+PASS: section 16 (a) pass-done edge under an injector hold: abs fired at 1000020000000 fs after the preload (not restarted)
+PASS: section 16 (b) injector session inside the bound: no fire; request held behind a stall: inj fired 200030000000 fs after the preload
+PASS: section 16 (c) 3 fires each followed by one sweep and the same hang: count 1..3, wd_unrecoverable at the next expiry
+PASS: section 16 (c) single-bit after the acknowledge corrected (t=196651095000000 fs)
+PASS: section 17 (a) one-per-sweep livelock, test limit: flag after 16 write-backs, 2268520000000 fs, ~0 (mod 16) sweeps
+PASS: section 17 (a) livelock removed, acknowledged, corrected (t=199873995000000 fs)
+PASS: section 17 (b) back-to-back storm, test limit: flag after 16 write-backs
+PASS: section 17 (b) storm removed, acknowledged, corrected (t=201348775000000 fs)
+PASS: section 17 (c) one-per-sweep livelock, production limit: flag after 64 write-backs, 9199140000000 fs
+PASS: section 17 (c) livelock removed, acknowledged, corrected (t=210847965000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=211227985000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=211518005000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=211818025000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=212118045000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=212408065000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=212708085000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=212998105000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=213298125000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=213598145000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=213888165000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=214188185000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=214488205000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=214778225000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=215078245000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=215368265000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=215668285000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=215968305000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=216258325000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=216558345000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=216848365000000 fs)
+PASS: section 17 (d) test limit selected, 20 spaced corrections (clean sweeps between): no flag
+PASS: section 18 (a) S5_04 stall (par-calc holds the grant, canary request refused, 3 drops/re-raises): 3 fires, each within 900 us of a preload made while the request wa
+PASS: section 18 (b) injector granted, request dropped every 50000000000 fs (4 drops): accumulated inj fired 239950000000 fs after the start
+PASS: section 18 (c) healthy scan, canary on: 6 injector sessions, 92702 injector request/grant cycles in total (bound left after the preload: 20000 / scaled: 268435456),
+AUDIT: 460 write-backs; 0 made a frame worse (0 of them in 0 XFAIL check(s)); 0 changed nothing; XPA
+ALL CHECKS PASSED ====
+== S2g1
+PASS: section 16 (a) pass-done edge under an injector hold: abs fired at 1000020000000 fs after the preload (not restarted)
+PASS: section 16 (b) injector session inside the bound: no fire; request held behind a stall: inj fired 200030000000 fs after the preload
+PASS: section 16 (c) 3 fires each followed by one sweep and the same hang: count 1..3, wd_unrecoverable at the next expiry
+PASS: section 16 (c) single-bit after the acknowledge corrected (t=204457205000000 fs)
+PASS: section 17 (a) one-per-sweep livelock, test limit: flag after 16 write-backs, 2876120000000 fs, ~0 (mod 16) sweeps
+PASS: section 17 (a) livelock removed, acknowledged, corrected (t=208331845000000 fs)
+PASS: section 17 (b) back-to-back storm, test limit: flag after 16 write-backs
+PASS: section 17 (b) storm removed, acknowledged, corrected (t=210278055000000 fs)
+PASS: section 17 (c) one-per-sweep livelock, production limit: flag after 64 write-backs, 11563280000000 fs
+PASS: section 17 (c) livelock removed, acknowledged, corrected (t=222141385000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=222591405000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=222951425000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=223301445000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=223661465000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=224021485000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=224371505000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=224731525000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=225091545000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=225441565000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=225801585000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=226161605000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=226521625000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=226871645000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=227231665000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=227591685000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=227941705000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=228301725000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=228661745000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=229011765000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=229371785000000 fs)
+PASS: section 17 (d) test limit selected, 20 spaced corrections (clean sweeps between): no flag
+PASS: section 18 (a) S5_04 stall (par-calc holds the grant, canary request refused, 3 drops/re-raises): 3 fires, each within 900 us of a preload made while the request wa
+PASS: section 18 (b) injector granted, request dropped every 50000000000 fs (4 drops): accumulated inj fired 239950000000 fs after the start
+PASS: section 18 (c) healthy scan, canary on: 6 injector sessions, 94131 injector request/grant cycles in total (bound left after the preload: 20000 / scaled: 268435456),
+AUDIT: 465 write-backs; 0 made a frame worse (0 of them in 0 XFAIL check(s)); 0 changed nothing; XPA
+ALL CHECKS PASSED ====
+== S4g0
+PASS: section 16 (a) pass-done edge under an injector hold: abs fired at 1000020000000 fs after the preload (not restarted)
+PASS: section 16 (b) injector session inside the bound: no fire; request held behind a stall: inj fired 200030000000 fs after the preload
+PASS: section 16 (c) 3 fires each followed by one sweep and the same hang: count 1..3, wd_unrecoverable at the next expiry
+PASS: section 16 (c) single-bit after the acknowledge corrected (t=196765355000000 fs)
+PASS: section 17 (a) one-per-sweep livelock, test limit: flag after 16 write-backs, 2268840000000 fs, ~0 (mod 16) sweeps
+PASS: section 17 (a) livelock removed, acknowledged, corrected (t=199988575000000 fs)
+PASS: section 17 (b) back-to-back storm, test limit: flag after 16 write-backs
+PASS: section 17 (b) storm removed, acknowledged, corrected (t=201463695000000 fs)
+PASS: section 17 (c) one-per-sweep livelock, production limit: flag after 64 write-backs, 9200440000000 fs
+PASS: section 17 (c) livelock removed, acknowledged, corrected (t=210964185000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=211344205000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=211634225000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=211934245000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=212234265000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=212524285000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=212824305000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=213114325000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=213414345000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=213714365000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=214004385000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=214304405000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=214604425000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=214894445000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=215194465000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=215484485000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=215784505000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=216084525000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=216374545000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=216674565000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=216974585000000 fs)
+PASS: section 17 (d) test limit selected, 20 spaced corrections (clean sweeps between): no flag
+PASS: section 18 (a) S5_04 stall (par-calc holds the grant, canary request refused, 3 drops/re-raises): 3 fires, each within 900 us of a preload made while the request wa
+PASS: section 18 (b) injector granted, request dropped every 50000000000 fs (4 drops): accumulated inj fired 239950000000 fs after the start
+PASS: section 18 (c) healthy scan, canary on: 6 injector sessions, 92702 injector request/grant cycles in total (bound left after the preload: 20000 / scaled: 268435456),
+AUDIT: 466 write-backs; 0 made a frame worse (0 of them in 0 XFAIL check(s)); 0 changed nothing; XPA
+ALL CHECKS PASSED ====
+== S4g1
+PASS: section 16 (a) pass-done edge under an injector hold: abs fired at 1000020000000 fs after the preload (not restarted)
+PASS: section 16 (b) injector session inside the bound: no fire; request held behind a stall: inj fired 200030000000 fs after the preload
+PASS: section 16 (c) 3 fires each followed by one sweep and the same hang: count 1..3, wd_unrecoverable at the next expiry
+PASS: section 16 (c) single-bit after the acknowledge corrected (t=204568435000000 fs)
+PASS: section 17 (a) one-per-sweep livelock, test limit: flag after 16 write-backs, 2876440000000 fs, ~0 (mod 16) sweeps
+PASS: section 17 (a) livelock removed, acknowledged, corrected (t=208443395000000 fs)
+PASS: section 17 (b) back-to-back storm, test limit: flag after 16 write-backs
+PASS: section 17 (b) storm removed, acknowledged, corrected (t=210389945000000 fs)
+PASS: section 17 (c) one-per-sweep livelock, production limit: flag after 64 write-backs, 11564580000000 fs
+PASS: section 17 (c) livelock removed, acknowledged, corrected (t=222254575000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=222704595000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=223064615000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=223414635000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=223774655000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=224134675000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=224484695000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=224844715000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=225204735000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=225564755000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=225914775000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=226274795000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=226634815000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=226984835000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=227344855000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=227704875000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=228054895000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=228414915000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=228774935000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=229124955000000 fs)
+PASS: section 17 (d) spaced correction corrected (t=229484975000000 fs)
+PASS: section 17 (d) test limit selected, 20 spaced corrections (clean sweeps between): no flag
+PASS: section 18 (a) S5_04 stall (par-calc holds the grant, canary request refused, 3 drops/re-raises): 3 fires, each within 900 us of a preload made while the request wa
+PASS: section 18 (b) injector granted, request dropped every 50000000000 fs (4 drops): accumulated inj fired 239950000000 fs after the start
+PASS: section 18 (c) healthy scan, canary on: 6 injector sessions, 94135 injector request/grant cycles in total (bound left after the preload: 20000 / scaled: 268435456),
+AUDIT: 473 write-backs; 0 made a frame worse (0 of them in 0 XFAIL check(s)); 0 changed nothing; XPA
+ALL CHECKS PASSED ====

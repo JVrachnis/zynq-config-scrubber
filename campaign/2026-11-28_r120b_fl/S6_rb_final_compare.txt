@@ -1,0 +1,5 @@
+readback /home/jvra/Unipi/fpgaMaster-r120b/campaign/2026-11-28_r120b_fl/S6_rb_final.bin: 520453 words (5153.00 frames); bit sha256 ec98618bb7002089
+alignment candidates (score %, pad words): [(100.0, 101), (41.54, 0), (38.83, 99)]
+vs bitstream under .msk: 0 differing bits in 0 frames
+EXPECT OK: diff is exactly the 0 expected word(s)
+rb_compare rc=0

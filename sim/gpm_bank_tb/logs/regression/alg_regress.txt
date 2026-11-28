@@ -1,0 +1,57 @@
+alg_regress: RTL = working tree at 71e70b5, scratch = /tmp/bankprobe/reg/alg
+alg_regress: D1 one-line fix on the scratch copy: not-needed
+PASS d1 (d) exhaustive decode, 3232 single-bit positions incl. word 50, all 8192 syndromes :: located=3232 / 3232 aliases=0 index>100=0 (with odd=1: 0) 
+PASS d2 (d) streaming syndrome calculator + veto decision, 3232 single-bit and 600 multi-bit patterns :: SYNCALC vectors=3832 consistent_refused=0 inconsistent_accepted=0
+PASS a2 (a) same staging, 8,9 carry data bits :: commits=4 good=4 worse=0 noop=0 dirty=0 rate=0 skip=0 viol=0 vetoes=0 recounts=1 fbuf=0
+PASS a1 (a) CERN_0 partial view: 26,27 seen, 8,9 (check bits 2,1) unseen :: commits=4 good=4 worse=0 noop=0 dirty=0 rate=0 skip=0 viol=0 vetoes=0 recounts=1 fbuf=0
+PASS a3 (a) same staging, 8,9 carry check bits 10,11 :: commits=4 good=4 worse=0 noop=0 dirty=0 rate=0 skip=0 viol=0 vetoes=0 recounts=1 fbuf=0
+PASS a4 (a) CERN_0 pattern at S=4 (four subgroups) :: commits=4 good=4 worse=0 noop=0 dirty=0 rate=0 skip=0 viol=0 vetoes=0 recounts=1 fbuf=0
+PASS b1 (b) single-bit upset between detecting and compare pass :: commits=2 good=2 worse=0 noop=0 dirty=0 rate=0 skip=0 viol=0 vetoes=0 recounts=1 fbuf=0
+PASS b2 (b) double-bit upset between detecting and compare pass :: commits=2 good=2 worse=0 noop=0 dirty=0 rate=0 skip=0 viol=0 vetoes=0 recounts=1 fbuf=0
+PASS b3 (b) two-frame event landing while the scan is inside the column :: commits=2 good=2 worse=0 noop=0 dirty=0 rate=0 skip=0 viol=0 vetoes=0 recounts=1 fbuf=0
+PASS e-A (e) A: single-bit frames in two columns :: commits=2 good=2 worse=0 noop=0 dirty=0 rate=0 skip=0 viol=0 vetoes=0 recounts=0 fbuf=0
+PASS e-B (e) B: two singles, one column, two subgroups :: commits=2 good=2 worse=0 noop=0 dirty=0 rate=0 skip=0 viol=0 vetoes=0 recounts=0 fbuf=0
+PASS e-C2 (e) C: two singles, same subgroup :: commits=2 good=2 worse=0 noop=0 dirty=0 rate=0 skip=0 viol=0 vetoes=0 recounts=0 fbuf=0
+PASS c1 (c) beyond-capacity pair, skip expiry mid-column (6 ms of retries) :: commits=0 good=0 worse=0 noop=0 dirty=2 rate=0 skip=1 viol=0 vetoes=0 recounts=18 fbuf=0
+PASS e-C4 (e) C: four singles, same subgroup :: commits=4 good=4 worse=0 noop=0 dirty=0 rate=0 skip=0 viol=0 vetoes=0 recounts=0 fbuf=0
+PASS e-D (e) D: one adjacent double :: commits=1 good=1 worse=0 noop=0 dirty=0 rate=0 skip=0 viol=0 vetoes=0 recounts=0 fbuf=0
+PASS e-F (e) F: two doubles, two subgroups :: commits=2 good=2 worse=0 noop=0 dirty=0 rate=0 skip=0 viol=0 vetoes=0 recounts=0 fbuf=0
+PASS e-E1 (e) E': double + single, same subgroup :: commits=2 good=2 worse=0 noop=0 dirty=0 rate=0 skip=0 viol=0 vetoes=0 recounts=0 fbuf=0
+PASS e-H (e) H: doubles in two columns :: commits=2 good=2 worse=0 noop=0 dirty=0 rate=0 skip=0 viol=0 vetoes=0 recounts=0 fbuf=0
+PASS e-E (e) E: two doubles, same subgroup = beyond capacity, declared :: commits=0 good=0 worse=0 noop=0 dirty=2 rate=0 skip=1 viol=0 vetoes=0 recounts=0 fbuf=0
+PASS e-G (e) G: four doubles, two per subgroup = beyond capacity, declared :: commits=0 good=0 worse=0 noop=0 dirty=4 rate=0 skip=1 viol=0 vetoes=0 recounts=0 fbuf=0
+PASS e-odd3 (e) three bits in one frame (adjacent, spread, unlocated), alone in its subgroup :: commits=3 good=3 worse=0 noop=0 dirty=0 rate=0 skip=0 viol=0 vetoes=0 recounts=0 fbuf=0
+PASS e-chk (e) lone check-bit upsets: word 50 bits 0, 5, 10, 11, 12 :: commits=5 good=5 worse=0 noop=0 dirty=0 rate=0 skip=0 viol=0 vetoes=0 recounts=0 fbuf=0
+PASS e-chk2 (e) double + check-bit single, same subgroup :: commits=2 good=2 worse=0 noop=0 dirty=0 rate=0 skip=0 viol=0 vetoes=0 recounts=0 fbuf=0
+PASS e-adj4 (e) four adjacent frames, one bit each (two per subgroup at S=2) :: commits=4 good=4 worse=0 noop=0 dirty=0 rate=0 skip=0 viol=0 vetoes=0 recounts=0 fbuf=0
+PASS e-chk3 (e) doubles on word 50 bits 13:12 and 12:11, six spread bits in one frame: whole-frame writes, none vetoed :: commits=3 good=3 worse=0 noop=0 dirty=0 rate=0 skip=0 viol=0 vetoes=0 recounts=0 fbuf=0
+PASS e-C2s4 (e) C at S=4, G=64 :: commits=2 good=2 worse=0 noop=0 dirty=0 rate=0 skip=0 viol=0 vetoes=0 recounts=0 fbuf=0
+PASS e-E1s4 (e) E' at S=4, G=64 :: commits=2 good=2 worse=0 noop=0 dirty=0 rate=0 skip=0 viol=0 vetoes=0 recounts=0 fbuf=0
+PASS e-Es4 (e) E at S=4, G=64 :: commits=0 good=0 worse=0 noop=0 dirty=2 rate=0 skip=1 viol=0 vetoes=0 recounts=0 fbuf=0
+PASS e-adj4s4 (e) four adjacent frames at S=4, G=128 (one per subgroup) :: commits=4 good=4 worse=0 noop=0 dirty=0 rate=0 skip=0 viol=0 vetoes=0 recounts=0 fbuf=0
+PASS f1 (f) same data bit in two frames of one subgroup :: commits=2 good=2 worse=0 noop=0 dirty=0 rate=0 skip=0 viol=0 vetoes=0 recounts=0 fbuf=0
+PASS f3 (f) same check bit 10 in two frames (0x1400 twice) :: commits=2 good=2 worse=0 noop=0 dirty=0 rate=0 skip=0 viol=0 vetoes=0 recounts=0 fbuf=0
+PASS f2 (f) same check bit 2 in two frames of one subgroup (syndrome 0x1004 twice) :: commits=2 good=2 worse=0 noop=0 dirty=0 rate=0 skip=0 viol=0 vetoes=0 recounts=0 fbuf=0
+PASS f5 (f) same data bit in three frames of one subgroup :: commits=3 good=3 worse=0 noop=0 dirty=0 rate=0 skip=0 viol=0 vetoes=0 recounts=0 fbuf=0
+PASS f4 (f) overall-parity bit 12 in two frames (0x1000 twice) :: commits=2 good=2 worse=0 noop=0 dirty=0 rate=0 skip=0 viol=0 vetoes=0 recounts=0 fbuf=0
+PASS f6 (f) same data bit, partial view (one frame seen, one not) :: commits=2 good=2 worse=0 noop=0 dirty=0 rate=0 skip=0 viol=0 vetoes=0 recounts=1 fbuf=0
+SKIP h1 garbage parity (D1 left active, last column): no bad write allowed :: D1 is already fixed in this RTL, the case cannot be staged
+PASS f7 (f) CERN_0 aftermath: 8,26 = 0x1004 and 9,27 = 0x1002 :: commits=4 good=4 worse=0 noop=0 dirty=0 rate=0 skip=0 viol=0 vetoes=0 recounts=0 fbuf=0
+PASS h2 last column with D1 fixed: corrected, one write per frame :: commits=2 good=2 worse=0 noop=0 dirty=0 rate=0 skip=0 viol=0 vetoes=0 recounts=0 fbuf=0
+PASS i1 D5: masked frame changed (zero-syndrome pattern), then a single-bit upset in its subgroup :: commits=1 good=1 worse=0 noop=0 dirty=0 rate=0 skip=0 viol=0 vetoes=0 recounts=0 fbuf=0
+PASS i2 D5: masked frame changed (non-zero syndrome), then a double: vetoed, no write :: commits=0 good=0 worse=0 noop=0 dirty=1 rate=0 skip=1 viol=0 vetoes=3 recounts=0 fbuf=0
+XFAIL i3 residual hole: masked frame changed with a ZERO-syndrome pattern, then a double (whole-frame write) :: commits=1 good=0 worse=1 noop=0 dirty=1 rate=0 skip=0 viol=1 vetoes=0 recounts=0 fbuf=0
+PASS k1 invisible frame (zero-syndrome nibble, ordinary frame), then a single in its subgroup: one-bit write, nothing imported :: commits=1 good=1 worse=0 noop=0 dirty=1 rate=0 skip=0 viol=0 vetoes=0 recounts=0 fbuf=0
+PASS k3 invisible frame alone: not detected, not written (documented blind spot of the ECC) :: commits=0 good=0 worse=0 noop=0 dirty=1 rate=0 skip=0 viol=0 vetoes=0 recounts=0 fbuf=0
+XFAIL k2 KNOWN LIMITATION: invisible frame, then a double in its subgroup: whole-frame write imports the invisible bits :: commits=1 good=0 worse=1 noop=0 dirty=2 rate=0 skip=0 viol=1 vetoes=0 recounts=0 fbuf=0
+XFAIL k4 KNOWN LIMITATION: invisible frame, then a single at one of its bit positions: parity fallback imports :: commits=1 good=0 worse=1 noop=0 dirty=2 rate=0 skip=0 viol=1 vetoes=0 recounts=0 fbuf=0
+XFAIL k5 KNOWN LIMITATION: invisible frame, then an unlocated three-bit error in its subgroup: whole-frame write imports :: commits=1 good=0 worse=1 noop=0 dirty=2 rate=0 skip=0 viol=1 vetoes=0 recounts=0 fbuf=0
+PASS b1v veto alone: single-bit upset between detecting and compare pass :: commits=2 good=2 worse=0 noop=0 dirty=0 rate=0 skip=0 viol=0 vetoes=1 recounts=0 fbuf=0
+PASS b2v veto alone: double-bit upset between detecting and compare pass :: commits=2 good=2 worse=0 noop=0 dirty=0 rate=0 skip=0 viol=0 vetoes=1 recounts=0 fbuf=0
+PASS a1v veto alone (re-count disabled in the scratch copy): CERN_0 partial view :: commits=4 good=4 worse=0 noop=0 dirty=0 rate=0 skip=0 viol=0 vetoes=2 recounts=0 fbuf=0
+PASS j1v veto alone: core clock gated inside the compare pass :: commits=1 good=1 worse=0 noop=0 dirty=0 rate=0 skip=0 viol=0 vetoes=1 recounts=0 fbuf=0
+PASS j1 D4: core clock gated 3 us inside the compare pass :: commits=1 good=1 worse=0 noop=0 dirty=0 rate=0 skip=0 viol=0 vetoes=0 recounts=1 fbuf=0
+PASS c1v veto alone: skip expiry mid-column :: commits=0 good=0 worse=0 noop=0 dirty=2 rate=0 skip=1 viol=0 vetoes=18 recounts=0 fbuf=0
+PASS j2 D4: core clock gated in the write burst: clean after the thaw :: commits=30 good=2 worse=2 noop=26 dirty=0 rate=0 skip=0 viol=2 vetoes=0 recounts=0 fbuf=0 frozen_worse=2 thaw_worse=0
+per-write audit (g): 129 frame writes audited in the bench cases; 6 made a frame worse (i3:1, k2:1, k4:1, k5:1, j2:2); outside the documented exceptions (XFAIL case, writes while the core clock is gated): 0
+SUMMARY: 48 passed, 0 failed, 4 known limitation (XFAIL), 1 skipped  (RTL = working tree)

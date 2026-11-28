@@ -1,0 +1,17 @@
+name: r120_s4g64
+revision: 7ca2450+dirty   (repo /home/jvra/Unipi/fpgaMaster-r120, branch fix/r120)
+archived: 2026-11-27 12:02:40   bitstream mtime: 2026-11-27 12:01:32
+tool: vivado v2025.2 (64-bit)
+bit_payload_sha256: 6e9f966c8861a9db838a14bf4dbf778a0a9dc79e90e9771608281176471ba37c
+maps: ok (payload identical to r120_s4g64.bit)
+wns: 0.546
+files:
+  9a1f3a1a3121c76f579eb6fbd21dfa24d1893622a5022f30b73a42a7bf4ce727  r120_s4g64.bit
+  5a05472842bb6fae3c4d733b9da87f070499be2cbb7b2632b04d38249e5e179c  r120_s4g64.ebd.xz
+  b250951b005b2fdcf1251c05d4d2c84edc79ff36a5f8cf4e3ac826535fb63b11  r120_s4g64.ll.xz
+  62458d716ba0f06d9d8b86dfd11d082278b39ea074ca9bad5d6ccf3f008f2241  r120_s4g64_maps.log
+  31d8d70bced1613976675b3b13fd230124c4c54d5a40cd67a2abbb5e896693de  r120_s4g64.msk
+  578e01d3bb11c60f2cc8be48242132ec225568548bf9402e7fb6a0e945f0c99e  r120_s4g64_routed.dcp
+  d3446522368eee4373b293c7261d04ebc1cce3df2f4f1a4b9ea4093c834bbbee  rtl.diff
+  ddf5707959f88704eb34731bdb6a161f8b2e711b1c1ea4cc0d896ec4c1b7cef1  timing_summary.rpt
+  8dda28aa4b1ff2579154fbeb45d8b3b852ece7c87eac79ba9b9d406ea9904558  utilization.rpt

@@ -1,0 +1,31 @@
+/home/jvra/Unipi/fpgaMaster-r120b/campaign/2026-11-28_r120b_fl/lists/campaign_vectors_r120b_test.tcl: recorded 754484642d4aa9a3 computed 754484642d4aa9a3 -> OK
+S0 OK r120b_test bit=ec98618bb7002089 msk=e61b758c26c7f85a
+/home/jvra/Unipi/fpgaMaster-r120b/campaign/2026-11-28_r120b_fl/lists/campaign_vectors_r120b_prod.tcl: recorded 0cfcb504c8386b79 computed 0cfcb504c8386b79 -> OK
+S0 OK r120b_prod bit=f5d07fd294a3c49f msk=bcf895f0d4182f42
+S0 OK selfupset list
+S1 start 05:47:05  05:47:05 up  7:19,  1 user,  load average: 4.64, 5.89, 7.57
+S1_01 rc=0 05:49:00
+vs bitstream under .msk: 0 differing bits in 0 frames
+EXPECT OK: diff is exactly the 0 expected word(s)
+rb_compare rc=0
+S1_02 rc=0 05:49:24
+S1_03 rc=0 05:51:41
+S1_04 rc=0 05:52:16
+S1_05 rc=0 05:54:09
+S1_06 rc=0 05:54:22
+S1_DONE 05:54:22  05:54:22 up  7:26,  1 user,  load average: 3.27, 4.68, 6.47
+S2_01 rc=0 06:02:12  06:02:12 up  7:34,  1 user,  load average: 2.24, 2.91, 4.89
+vs bitstream under .msk: 0 differing bits in 0 frames
+EXPECT OK: diff is exactly the 0 expected word(s)
+rb_compare rc=0
+S2_02 rc=0 06:02:29
+S2_03 rc=0 06:10:18  06:10:18 up  7:42,  1 user,  load average: 1.36, 1.83, 3.55
+S2_DONE 06:10:18
+S3_01 rc=0 06:11:06
+S3_02 rc=0 06:21:18
+S3_03a rc=0
+vs bitstream under .msk: 0 differing bits in 0 frames
+EXPECT OK: diff is exactly the 0 expected word(s)
+rb_compare rc=0
+S3_03 rc=0 06:21:40
+S3_DONE 06:21:40

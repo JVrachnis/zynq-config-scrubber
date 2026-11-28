@@ -56,6 +56,13 @@ entity scrubber_ip is
      fault_injection              : boolean := fault_injection_c;
      -- Rev. 1.16 hit-storm self-check (see hit_storm_p). 0 disables it.
      hit_storm_limit              : integer := hit_storm_limit_c;
+     -- Rev. 1.20: a LOWER limit used instead of hit_storm_limit while the
+     -- input hs_test_sel is '1' (test builds only: the wrapper ties the select
+     -- to '0' in production). 0 = no test limit. Exists so that the flag path
+     -- (latency, pin, interrupt, inhibit, acknowledge) can be exercised on
+     -- silicon with a staged burst: one burst costs at most one writing
+     -- episode per group (~51 on the xc7z010), below the real limit by design.
+     hit_storm_test_limit         : integer := 0;
      masked_frames                : masked_frames_arr_t := masked_frames_c;
      top_col_minors               : col_minors_arr_t := top_col_minors_c;
      bot_col_minors               : col_minors_arr_t := bot_col_minors_c;
@@ -132,6 +139,9 @@ entity scrubber_ip is
      -- external supervisor.
      self_fault                   : out std_logic;
      self_fault_ack               : in  std_logic := '0';
+     -- Rev. 1.20: '1' = count against hit_storm_test_limit (if non-zero)
+     -- instead of hit_storm_limit. Wrapper: CTRL bit 18, test builds only.
+     hs_test_sel                  : in  std_logic := '0';
      -- Rev. 1.18 watchdog escalation. STICKY: the watchdog has fired
      -- wd_max_fires times in a row without one completed scan sweep in between
      -- and has stopped issuing soft resets (they do not repair a flipped
@@ -217,12 +227,22 @@ entity scrubber_ip is
      -- simulation-only: starve the parity calculator's arbiter request to
      -- provoke a hang the watchdog must catch
      sim_hang                     : in std_logic := '0';
+     -- simulation-only (Rev. 1.20b): the silicon 0x401820 / 0x40169C stall -
+     -- the parity calculator HOLDS the ICAP grant (request forced) and its
+     -- pass never advances (start_parity_calc withheld): frames flat, every
+     -- other channel refused. Defaults '0': the gates fold away.
+     sim_hang_grant               : in std_logic := '0';
      -- simulation-only (Rev. 1.17): a rising edge puts the watchdog counters
      -- sim_wd_margin_c (episode timer: twice that) short of their limits, so a bench can take the
      -- watchdog through its real compare/fire/recover path with the PRODUCTION
      -- timeout without simulating 2**28 cycles. Any hold-off still clears
      -- them. Inside translate_off: not in the netlist.
      sim_wd_near                  : in std_logic := '0';
+     -- simulation-only (Rev. 1.20): a rising edge puts the injector hold-off
+     -- timer (inj) sim_wd_margin_c short of its limit. Separate from
+     -- sim_wd_near so that a bench can reach that bound on its own (the abs
+     -- limit is then still 2**31 cycles away). Inside translate_off.
+     sim_wd_inj_near              : in std_logic := '0';
      -- simulation-only (Rev. 1.18) watchdog fault hooks; tied to zero in the
      -- wrapper. Bits 2..7 act on replica (1:0) only, as LEVELS (one cycle = a
      -- transient flip, held = a stuck fault):
@@ -351,12 +371,17 @@ end function;
 constant wd_w_c                   : integer := wd_bits(wd_timeout_cycles - 1);
 constant wd_ep_factor_c           : integer := 4;    -- Rev. 1.17 (audit D10): episode limit, in timeouts
 constant wd_hold_len_c            : integer := 16;   -- soft-reset pulse, cycles
+-- Rev. 1.20: completed sweeps after the end of a soft reset before the
+-- consecutive-fire count is forgiven (15 sweeps = ~50 ms of real scanning on
+-- the xc7z010; was: the first completed sweep). 4-bit saturating count.
+constant wd_recover_sweeps_c      : integer := 15;
 subtype wd_hold_t                 is unsigned(4 downto 0);
 subtype wd_nib_t                  is unsigned(3 downto 0);
 type wd_hold_arr_t                is array (0 to 2) of wd_hold_t;
 type wd_nib_arr_t                 is array (0 to 2) of wd_nib_t;
 signal wd_hold_x                  : wd_hold_arr_t := (others => (others => '0'));
 signal wd_consec_x                : wd_nib_arr_t  := (others => (others => '0'));
+signal wd_swc_x                   : wd_nib_arr_t  := (others => (others => '0'));  -- Rev. 1.20: sweeps since the last soft reset (sat.)
 signal wd_unrec_x                 : std_logic_vector(2 downto 0) := "000";
 signal wd_rst_x                   : std_logic_vector(2 downto 0) := "000";
 signal wd_fire_x                  : std_logic_vector(2 downto 0) := "000";
@@ -364,13 +389,14 @@ signal wd_fire_x                  : std_logic_vector(2 downto 0) := "000";
 -- (icap_ready = CTRL b0 seen high after the raw reset); cleared by the raw reset only.
 signal wd_armed_x                 : std_logic_vector(2 downto 0) := "000";
 attribute DONT_TOUCH              : string;
-attribute DONT_TOUCH of wd_hold_x, wd_consec_x, wd_unrec_x, wd_rst_x, wd_fire_x, wd_armed_x : signal is "true";
+attribute DONT_TOUCH of wd_hold_x, wd_consec_x, wd_swc_x, wd_unrec_x, wd_rst_x, wd_fire_x, wd_armed_x : signal is "true";
 signal wd_unrec                   : std_logic;      -- voted
 signal wd_rst_d                   : std_logic := '0';
 signal wd_unrec_d                 : std_logic := '0';
 signal wd_pcd_d                   : std_logic := '0';
 signal wd_pass_tgl                : std_logic := '0';
 signal wd_inj                     : std_logic;
+signal wd_inj_g                   : std_logic;   -- Rev. 1.20b: injector granted (holds the port)
 signal wd_epis                    : std_logic;
 signal wd_fires                   : integer range 0 to 255 := 0;
 signal pcd_raw                    : std_logic;
@@ -443,6 +469,7 @@ signal scan_wrap                  : std_logic := '0';   -- one cycle per complet
 signal pass_dirty                 : std_logic := '0';
 signal storm_cnt                  : integer range 0 to hit_storm_limit := 0;
 signal storm_fault                : std_logic := '0';
+signal storm_lim                  : integer range 0 to hit_storm_limit;   -- Rev. 1.20
 signal masked_hit                 : std_logic;
 signal static_hit                 : std_logic;   -- Rev. 1.19c (canary quiet-sweep monitor), from attr_c
 -- Rev. 1.19c (timing, r119_test first build WNS -0.213 on attr_r -> masked_hit -> handler): the canary's
@@ -1106,6 +1133,32 @@ fecc_eccerror_filt <= fecc_eccerror and (not masked_hit) and (not hold_correctio
 -- Deliberately tiny (one counter, two flags) and on the RAW reset: neither the
 -- watchdog soft reset nor the flag itself clears the alarm.
 -- ---------------------------------------------------------------------------
+-- Rev. 1.20 (2026-11-27 silicon follow-up, step 2: a 3 x 80-frame staged burst
+-- did not raise the flag). Counting rule REVIEWED and KEPT: the unit is a
+-- writing correction EPISODE, the window is "since the last clean sweep".
+--   * An episode corrects every flagged frame of its group at once, so a
+--     burst costs at most one writing episode per group (~51 groups on the
+--     xc7z010) and is followed by a clean sweep: no flag at 64, as intended.
+--   * A writing livelock never scans clean, so the count accumulates ACROSS
+--     sweeps: at one episode per sweep (the rate the silicon samples favour)
+--     64 episodes take ~0.2 s; back to back, milliseconds. Silicon: flagged in
+--     self-upset trials at 128 ms, 276 ms, 0.65-0.77 s, 2.24 s (FINDINGS 22).
+--   * Rejected alternative "writes per sweep window": a livelock confined to
+--     one group writes ~1x per sweep, so a per-sweep threshold would have to
+--     be ~2 to see it - and every burst of > 2 upsets would raise a sticky,
+--     correction-inhibiting false alarm. Counting single write-backs instead
+--     of episodes changes nothing for the livelock (one frame per episode).
+-- What was missing is testability: a deliberate trigger on silicon needs
+-- repeated writes without a clean sweep, which JTAG-paced planting (one plant
+-- per ~65 ms = ~20 clean sweeps) cannot produce. Hence hit_storm_test_limit /
+-- hs_test_sel: a test build can lower the limit at run time so that a staged
+-- burst (planted under HOLD_CORRECTION, released at once) exceeds it.
+-- Bench: core_tb section 17 (one-episode-per-sweep livelock at both limits,
+-- the test limit honoured, the per-sweep-window rule shown to miss it).
+storm_lim <= hit_storm_test_limit when hs_test_sel = '1' and hit_storm_test_limit > 0
+             else hit_storm_limit;
+assert hit_storm_test_limit >= 0 and hit_storm_test_limit <= hit_storm_limit
+  report "scrubber_ip: hit_storm_test_limit must be 0 (none) or 1..hit_storm_limit" severity failure;
 hit_storm_p : process(clk)
 begin
   if rising_edge(clk) then
@@ -1121,10 +1174,10 @@ begin
         pass_dirty <= detect_pulse_i;
       end if;
       if sh_busy = '0' and sh_busy_d = '1' and ep_had_write = '1' then
-        if storm_cnt = hit_storm_limit - 1 then
+        if storm_cnt >= storm_lim - 1 then   -- Rev. 1.20: >= (the select may lower the limit mid-count)
           -- synthesis translate_off
           if storm_fault = '0' then
-            report "IPDBG hit-storm: SELF-FAULT raised (" & integer'image(hit_storm_limit)
+            report "IPDBG hit-storm: SELF-FAULT raised (" & integer'image(storm_lim)
                  & " writing episodes without a clean pass) - corrections inhibited";
           end if;
           -- synthesis translate_on
@@ -1503,7 +1556,7 @@ test_dbg(3) <= handoff_timeout;
 test_dbg(4) <= tf_release;
 
 -- sim_hang defaults '0' in synthesis: the gate folds away
-icap_arb_request(par_calc_channel_c) <= pcalc_icap_req_i and not sim_hang
+icap_arb_request(par_calc_channel_c) <= ((pcalc_icap_req_i and not sim_hang) or sim_hang_grant)
                                         and not tf_release;
 -- the correction path is gated too, otherwise an episode in flight keeps the port
 icap_arb_request(algorithm_channel_c) <= alg_icap_req_i and not tf_release;
@@ -1541,6 +1594,40 @@ icap_idle <= not icap_busy;
 --   abs   wd_abs_factor x timeout (21.5 s). Held by NOTHING but the commanded
 --         pause. This is the bound on the injector hold-off and the absolute
 --         limit in one: no completed pass for that long = fire.
+-- Rev. 1.20 (silicon 2026-11-27, 0x40169C w78 b4 with the fabric canary on):
+-- the canary's request, pending behind a hung par-calc grant, held scan and
+-- ep; the arbiter handed the port over after ~16.8 s and the torn-down pass
+-- ended with a pass-done edge, which cleared abs: first fire 38.3 s, and the
+-- ~1.3 sweeps after each reset cleared the fire count, so it never escalated.
+-- Now:
+--   abs   cleared by a completed SWEEP (scan_wrap) only, no longer by a
+--         pass-done edge (scan and ep still are);
+--   inj   a fourth timer: one timeout (2.68 s) of CONTINUOUS injector
+--         request/grant with no completed sweep = fire. Bounds the injector
+--         hold-off itself (it was bounded by abs only, 21.5 s);
+--   the consecutive-fire count is forgiven after wd_recover_sweeps_c (15)
+--         completed sweeps since the end of the last soft reset (was: the
+--         first sweep), in triplicated voted state like the count itself.
+-- Rev. 1.20b (silicon 2026-11-28, r120_test, 0x401820 w82 b9 with the canary
+-- on: first fire only at abs 21.3 s, no escalation in 60 s). The canary's
+-- request, refused behind the hung par-calc grant, times out every 20 ms
+-- (canary_op_timeout), drops for ~10 us and is raised again. Every drop
+-- restarted the continuous inj timer, and every request cleared scan and ep.
+-- Now:
+--   inj   ACCUMULATES injector request/grant time; cleared only by a
+--         completed sweep (and the soft reset / pause / disarm), not when the
+--         request drops;
+--   scan, ep  are PAUSED (not cleared) while the injector holds the port
+--         (GRANT, wd_inj_g) and are not affected at all by a pending,
+--         ungranted request: a request alone cannot stop a healthy scan for
+--         more than one group hand-off, so the time is the scan's own stall.
+--         First fire for the S5_04 stall: 2.68 s from the stall (scan timer),
+--         independent of when the canary next asks (pausing on the request too
+--         would give stall-to-request (<= 1 s) + 2.68 s).
+-- No false fire: between two completed sweeps (3.4 ms) a healthy scan sees at
+-- most one JTAG inject (~70 ms) or one canary operation (< 1 ms after its
+-- grant): inj never comes near 2.68 s; scan and ep are cleared by the next
+-- pass-done edge after the injector lets go.
 -- Long limits are a base counter of one timeout plus a 4-bit count of
 -- timeouts, so no product has to fit an integer (8 x 2**28 does not). Every
 -- compare against a limit ends in a terminal-count REGISTER (timing).
@@ -1551,8 +1638,9 @@ icap_idle <= not icap_busy;
 -- calc = golden XOR current = 0 for that subgroup for ever after (silicon:
 -- ila_pass.csv; a build without the watchdog corrected 5/5 of the injections
 -- that failed 5/5). Three things stand between this code and that defect:
--- injector request/grant still hold off scan and ep; the bound on that
--- hold-off is 21.5 s against operations of tens of ms; and a soft reset no
+-- the injector's grant still pauses scan and ep (Rev. 1.20b: pauses, no
+-- longer clears); the bound on that hold-off is 2.68 s of accumulated
+-- injector time per sweep (inj) against operations of tens of ms; and a soft reset no
 -- longer re-initialises golden at all (preserve_init, below; bench section 1
 -- "golden PRESERVED", section 9 (b)).
 --
@@ -1627,6 +1715,13 @@ parity_calc_done <= pcd_raw or sim_wd_fault(8);
 wd_inj  <= '1' when icap_arb_request(fault_injection_channel_c) = '1'
                  or icap_arb_grant(fault_injection_channel_c)   = '1'
                  or sim_wd_fault(9) = '1' else '0';
+-- Rev. 1.20b: the injector actually HOLDING the port (grant), as opposed to
+-- merely asking for it. Only this pauses the scan and ep timers: a request
+-- that is never granted does not stop a healthy scan (the arbiter hands the
+-- port over at the next group boundary, microseconds), so time spent with a
+-- pending request and no progress is the scan's own stall and counts.
+wd_inj_g <= '1' when icap_arb_grant(fault_injection_channel_c) = '1'
+                  or sim_wd_fault(9) = '1' else '0';
 -- 2026-09-03: the algorithm hold-off is qualified with err_corr_busy
 -- (alg_dbg(4)). A request or grant held while the algorithm is IDLE is not a
 -- correction in progress - it is the hang the watchdog exists for.
@@ -1645,21 +1740,25 @@ wd_rep_g : for r in 0 to 2 generate
   signal abs_btc  : std_logic := '0';
   signal ep_tc    : std_logic := '0';
   signal abs_tc   : std_logic := '0';
+  signal inj_cnt  : unsigned(wd_w_c-1 downto 0) := (others => '0');   -- Rev. 1.20
+  signal inj_tc   : std_logic := '0';
   signal pcd_d    : std_logic := '0';
   -- this replica's own votes over the three copies
   signal v_hold   : wd_hold_t;
   signal v_consec : wd_nib_t;
+  signal v_swc    : wd_nib_t;    -- Rev. 1.20
   signal v_unrec  : std_logic;
   signal v_rst    : std_logic;
   signal v_fire   : std_logic;
   signal v_armed  : std_logic;   -- Rev. 1.19
   attribute DONT_TOUCH of scan_cnt, ep_cnt, abs_cnt, ep_n, abs_n, scan_tc, ep_btc, abs_btc,
-                          ep_tc, abs_tc, pcd_d, v_hold, v_consec, v_unrec, v_rst, v_fire,
-                          v_armed : signal is "true";
+                          ep_tc, abs_tc, inj_cnt, inj_tc, pcd_d, v_hold, v_consec, v_swc,
+                          v_unrec, v_rst, v_fire, v_armed : signal is "true";
 begin
   wd_on_g : if r = 0 or tmr_enable generate
     v_hold   <= wd_maj(wd_hold_x(0),   wd_hold_x(1),   wd_hold_x(2));
     v_consec <= wd_maj(wd_consec_x(0), wd_consec_x(1), wd_consec_x(2));
+    v_swc    <= wd_maj(wd_swc_x(0),    wd_swc_x(1),    wd_swc_x(2));
     v_unrec  <= wd_maj(wd_unrec_x(0),  wd_unrec_x(1),  wd_unrec_x(2));
     v_rst    <= wd_maj(wd_rst_x(0),    wd_rst_x(1),    wd_rst_x(2));
     v_fire   <= wd_maj(wd_fire_x(0),   wd_fire_x(1),   wd_fire_x(2));
@@ -1669,10 +1768,12 @@ begin
       variable prog     : std_logic;
       variable hold_n   : wd_hold_t;
       variable consec_n : wd_nib_t;
+      variable swc_n    : wd_nib_t;    -- Rev. 1.20
       variable unrec_n  : std_logic;
       -- synthesis translate_off
       constant sim_wd_margin_c : integer := 20000;
       variable near_d : std_logic := '0';
+      variable inj_near_d : std_logic := '0';
       -- synthesis translate_on
     begin
       if rising_edge(clk) then
@@ -1682,18 +1783,25 @@ begin
         -- (gated: a request is consumed by the reset or the escalation it
         -- caused, so an acknowledge arriving right behind wd_unrecoverable
         -- does not find it still standing - bench section 11 (e2))
-        wd_fire_x(r) <= (scan_tc or ep_tc or abs_tc) and not v_unrec and not v_rst;
+        wd_fire_x(r) <= (scan_tc or ep_tc or abs_tc or inj_tc) and not v_unrec and not v_rst;
         if reset = '1' or wd_timeout_cycles = 0 or v_rst = '1' or v_unrec = '1'
-           or prog = '1' or enable = '0' or test_freeze = '1' or v_armed = '0' then
+           or enable = '0' or test_freeze = '1' or v_armed = '0' then
           -- raw reset / watchdog off / soft reset in progress / given up /
-          -- PROGRESS / commanded pause / Rev. 1.19: not yet started by the host
+          -- commanded pause / Rev. 1.19: not yet started by the host
+          -- (Rev. 1.20: PROGRESS is no longer a common clear - see each timer)
           scan_cnt <= (others => '0'); scan_tc <= '0';
           ep_cnt   <= (others => '0'); ep_btc  <= '0'; ep_n  <= (others => '0'); ep_tc  <= '0';
           abs_cnt  <= (others => '0'); abs_btc <= '0'; abs_n <= (others => '0'); abs_tc <= '0';
+          inj_cnt  <= (others => '0'); inj_tc  <= '0';
         else
-          -- abs: nothing else holds it
+          -- abs: nothing holds it. Rev. 1.20: only a COMPLETED SWEEP clears it.
+          -- A pass-done edge is no proof for it: tearing down a hung pass at an
+          -- arbiter hand-off produces one (silicon 2026-11-27, 0x40169C w78 b4:
+          -- fire at hand-off + 21.47 s = 38.3 s instead of 21.5 s).
           abs_btc <= '0';
-          if abs_tc = '0' then
+          if scan_wrap = '1' then
+            abs_cnt <= (others => '0'); abs_n <= (others => '0'); abs_tc <= '0';
+          elsif abs_tc = '0' then
             if abs_btc = '1' then
               abs_cnt <= (others => '0');
               abs_n   <= abs_n + 1;
@@ -1707,10 +1815,16 @@ begin
               end if;
             end if;
           end if;
-          -- ep: the injector (bounded by abs) holds it, an episode does not
+          -- ep: progress clears it; an episode does not hold it. Rev. 1.20b:
+          -- the injector holding the port PAUSES it (was: cleared by any
+          -- request or grant - a request re-raised every 20 ms restarted it
+          -- for ever, silicon 2026-11-28 S5_04); a pending, ungranted request
+          -- neither clears nor pauses it.
           ep_btc <= '0';
-          if wd_inj = '1' then
+          if prog = '1' then
             ep_cnt <= (others => '0'); ep_n <= (others => '0'); ep_tc <= '0';
+          elsif wd_inj_g = '1' then
+            ep_btc <= ep_btc;                        -- paused (keep a pending base terminal count)
           elsif ep_tc = '0' then
             if ep_btc = '1' then
               ep_cnt <= (others => '0');
@@ -1725,13 +1839,42 @@ begin
               end if;
             end if;
           end if;
-          -- scan: injector (bounded by abs) and episode (bounded by ep) hold it
-          if wd_inj = '1' or wd_epis = '1' then
+          -- scan: progress clears it; an episode (bounded by ep) holds it.
+          -- Rev. 1.20b: the injector holding the port (bounded by inj) PAUSES
+          -- it instead of clearing it; a pending, ungranted request does
+          -- neither (silicon 2026-11-28 S5_04: the canary's request, refused
+          -- behind a hung par-calc grant and re-raised every 20 ms, cleared
+          -- this timer for ever - first fire only at abs, 21.3 s).
+          if wd_epis = '1' or prog = '1' then
             scan_cnt <= (others => '0'); scan_tc <= '0';
+          elsif wd_inj_g = '1' then
+            null;                                    -- paused
           elsif scan_tc = '0' then
             scan_cnt <= scan_cnt + 1;
             if to_integer(scan_cnt) = wd_timeout_cycles - 1 then
               scan_tc <= '1';
+            end if;
+          end if;
+          -- inj (Rev. 1.20): the injector hold-off itself is bounded. One
+          -- timeout (2.68 s) of injector request/grant with no completed sweep
+          -- = fire. Not cleared by a pass-done edge (the hand-off of a hung
+          -- pass). Silicon 2026-11-27: the fabric canary's request, pending
+          -- behind a hung par-calc grant, held scan and ep for 16.8 s and the
+          -- hung pass ended at the hand-off.
+          -- Rev. 1.20b: ACCUMULATED, not continuous: cleared only by a
+          -- completed sweep (and, above, by the soft reset / pause / disarm),
+          -- NOT when the request drops. Silicon 2026-11-28 S5_04: the canary's
+          -- refused request times out every 20 ms (canary_op_timeout), drops
+          -- for ~10 us and is raised again; the continuous timer restarted each
+          -- time and never fired. Legitimate sessions between two completed
+          -- sweeps (3.4 ms): one JTAG inject (~70 ms) or one canary operation
+          -- (< 1 ms after its grant, ~1/s) - far below 2.68 s.
+          if scan_wrap = '1' then
+            inj_cnt <= (others => '0'); inj_tc <= '0';
+          elsif wd_inj = '1' and inj_tc = '0' then
+            inj_cnt <= inj_cnt + 1;
+            if to_integer(inj_cnt) = wd_timeout_cycles - 1 then
+              inj_tc <= '1';
             end if;
           end if;
         end if;
@@ -1739,26 +1882,38 @@ begin
         if reset = '1' or wd_timeout_cycles = 0 then
           wd_hold_x(r)   <= (others => '0');
           wd_consec_x(r) <= (others => '0');
+          wd_swc_x(r)    <= (others => '0');         -- Rev. 1.20
           wd_unrec_x(r)  <= '0';
           wd_rst_x(r)    <= '0';
           wd_armed_x(r)  <= '0';                     -- Rev. 1.19: raw reset only
         else
           wd_armed_x(r)  <= v_armed or icap_ready;   -- Rev. 1.19: re-sampled vote, set by the first start
-          hold_n := v_hold; consec_n := v_consec; unrec_n := v_unrec;   -- re-sample the vote: a flipped copy heals
+          -- re-sample the vote: a flipped copy heals
+          hold_n := v_hold; consec_n := v_consec; unrec_n := v_unrec; swc_n := v_swc;
+          -- Rev. 1.20: a recovery is SUSTAINED scanning - wd_recover_sweeps_c
+          -- completed sweeps since the end of the last soft reset - not the
+          -- first sweep (silicon 2026-11-27, 0x40169C: ~1.3 sweeps after every
+          -- reset, then the same hang; the count went back to 0 after each fire
+          -- and wd_unrecoverable could never be raised). Evaluated BEFORE the
+          -- fire logic, so a fire after a long healthy run counts as the first.
+          if to_integer(v_swc) >= wd_recover_sweeps_c then
+            consec_n := (others => '0');
+          end if;
           if v_hold /= 0 then
             hold_n := v_hold - 1;                    -- soft reset in progress
+            swc_n  := (others => '0');               -- sweeps are counted from its end
           elsif v_fire = '1' and v_unrec = '0' then
-            if wd_max_fires /= 0 and to_integer(v_consec) >= wd_max_fires then
+            if wd_max_fires /= 0 and to_integer(consec_n) >= wd_max_fires then
               unrec_n := '1';                        -- resets do not help: stop, report
             else
               hold_n := to_unsigned(wd_hold_len_c, 5);
+              swc_n  := (others => '0');
               if wd_max_fires /= 0 then
-                consec_n := v_consec + 1;
+                consec_n := consec_n + 1;
               end if;
             end if;
-          end if;
-          if scan_wrap = '1' then
-            consec_n := (others => '0');             -- a complete sweep: that was a recovery
+          elsif scan_wrap = '1' and to_integer(v_swc) < wd_recover_sweeps_c then
+            swc_n := v_swc + 1;                      -- one more completed sweep (saturating)
           end if;
           if self_fault_ack = '1' then
             consec_n := (others => '0');             -- acknowledged: re-armed from zero
@@ -1766,30 +1921,44 @@ begin
           end if;
           wd_hold_x(r)   <= hold_n;
           wd_consec_x(r) <= consec_n;
+          wd_swc_x(r)    <= swc_n;
           wd_unrec_x(r)  <= unrec_n;
           if hold_n /= 0 then wd_rst_x(r) <= '1'; else wd_rst_x(r) <= '0'; end if;
         end if;
         -- synthesis translate_off
         -- simulation-only shortcut to the far end of the timers (sim_wd_near):
-        -- scan 20000 cycles short of its limit, ep twice, abs three times that,
-        -- so that each hang is still caught by the timer that catches it in
-        -- real time. Any hold-off clears them again on the next cycle.
+        -- scan 20000 cycles short of its limit, ep twice, abs five times that
+        -- (Rev. 1.20: was three times; abs is now cleared by a completed SWEEP
+        -- only, and the bench needs room for one sweep plus a correction after
+        -- an injector session that outlasts the scan and ep preloads), so that
+        -- each hang is still caught by the timer that catches it in real
+        -- time. Any hold-off clears them again on the next cycle. The inj
+        -- timer is NOT preloaded here (sim_wd_inj_near does that).
         if sim_wd_near = '1' and near_d = '0' and reset = '0' and v_hold = 0
-           and wd_timeout_cycles > 3 * sim_wd_margin_c then
+           and wd_timeout_cycles > 5 * sim_wd_margin_c then
           scan_cnt <= to_unsigned(wd_timeout_cycles - sim_wd_margin_c, wd_w_c);     scan_tc <= '0';
           ep_cnt   <= to_unsigned(wd_timeout_cycles - 2 * sim_wd_margin_c, wd_w_c); ep_btc  <= '0';
           ep_n     <= to_unsigned(wd_ep_factor_c - 1, 4);                           ep_tc   <= '0';
-          abs_cnt  <= to_unsigned(wd_timeout_cycles - 3 * sim_wd_margin_c, wd_w_c); abs_btc <= '0';
+          abs_cnt  <= to_unsigned(wd_timeout_cycles - 5 * sim_wd_margin_c, wd_w_c); abs_btc <= '0';
           abs_n    <= to_unsigned(wd_abs_factor - 1, 4);                            abs_tc  <= '0';
           if r = 0 then
             report "IPDBG sim_wd_near: watchdog timers preloaded " & integer'image(sim_wd_margin_c)
                  & " (scan) / " & integer'image(2 * sim_wd_margin_c) & " (episode) / "
-                 & integer'image(3 * sim_wd_margin_c) & " (absolute) cycles short of 1 / "
+                 & integer'image(5 * sim_wd_margin_c) & " (absolute) cycles short of 1 / "
                  & integer'image(wd_ep_factor_c) & " / " & integer'image(wd_abs_factor)
                  & " x " & integer'image(wd_timeout_cycles);
           end if;
         end if;
         near_d := sim_wd_near;
+        if sim_wd_inj_near = '1' and inj_near_d = '0' and reset = '0' and v_hold = 0
+           and wd_timeout_cycles > 5 * sim_wd_margin_c then
+          inj_cnt <= to_unsigned(wd_timeout_cycles - sim_wd_margin_c, wd_w_c); inj_tc <= '0';
+          if r = 0 then
+            report "IPDBG sim_wd_inj_near: injector hold-off timer preloaded " & integer'image(sim_wd_margin_c)
+                 & " cycles short of " & integer'image(wd_timeout_cycles);
+          end if;
+        end if;
+        inj_near_d := sim_wd_inj_near;
         -- fault hooks (sim_wd_fault): this replica only
         if to_integer(unsigned(sim_wd_fault(1 downto 0))) = r then
           if sim_wd_fault(2) = '1' then wd_fire_x(r)   <= '1'; end if;
@@ -1807,6 +1976,7 @@ begin
   wd_off_g : if r /= 0 and not tmr_enable generate
     wd_hold_x(r)   <= wd_hold_x(0);
     wd_consec_x(r) <= wd_consec_x(0);
+    wd_swc_x(r)    <= wd_swc_x(0);
     wd_unrec_x(r)  <= wd_unrec_x(0);
     wd_rst_x(r)    <= wd_rst_x(0);
     wd_fire_x(r)   <= wd_fire_x(0);
@@ -1978,7 +2148,8 @@ end process scan_driver_proc;
 
 -- Mux feeding the parity_calculator: the syndrome_handler wins whenever it is
 -- busy (correcting); otherwise the scan driver drives continuous scans.
-start_parity_calc <= sh_start_parity_calc when sh_busy = '1' else scan_start;
+start_parity_calc <= '0' when sim_hang_grant = '1' else   -- Rev. 1.20b sim hook (folds away)
+                     sh_start_parity_calc when sh_busy = '1' else scan_start;
 group_frame_addr  <= sh_group_frame_addr  when sh_busy = '1' else scan_group_addr;
 
 -- Rev. 1.17 (audit D7) / Rev. 1.17b: where the scan range really ends.

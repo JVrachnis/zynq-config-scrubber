@@ -1,0 +1,63 @@
+S6B start 13:17:36  13:17:36 up 14:49,  1 user,  load average: 1.11, 1.05, 1.19
+S6_03 rc=0 13:26:39  13:26:39 up 14:59,  1 user,  load average: 2.25, 1.45, 1.26
+S6_04 rc=0 13:35:42  13:35:42 up 15:08,  1 user,  load average: 1.35, 1.14, 1.15
+S6_05a rc=0
+vs bitstream under .msk: 0 differing bits in 0 frames
+EXPECT OK: diff is exactly the 0 expected word(s)
+rb_compare rc=0
+S6_05 rc=0 13:36:04
+S6B_DONE 13:36:04
+S7 start 13:36:04  13:36:04 up 15:08,  1 user,  load average: 1.48, 1.18, 1.17
+vs bitstream under .msk: 0 differing bits in 0 frames
+EXPECT OK: diff is exactly the 0 expected word(s)
+rb_compare rc=0
+H0 rc=0 13:36:28
+H1 rc=0 13:43:26  13:43:26 up 15:15,  1 user,  load average: 1.48, 1.59, 1.40
+vs bitstream under .msk: 0 differing bits in 0 frames
+EXPECT OK: diff is exactly the 0 expected word(s)
+rb_compare rc=0
+H2 rc=0 13:43:43
+S8_sup_b001 rc=0 (BLOCK start=0 end=5 stop=BLIND) 13:44:54 load 1.37
+  S8_rb_b001: vs bitstream under .msk: 0 differing bits in 0 frames rc=0
+S8_sup_b002 rc=0 (BLOCK start=5 end=15 stop=DEAD) 13:47:40 load 1.66
+  S8_rb_b002: vs bitstream under .msk: 0 differing bits in 0 frames rc=0
+S8_sup_b003 rc=0 (BLOCK start=15 end=47 stop=DEAD) 13:54:59 load 0.94
+  S8_rb_b003: vs bitstream under .msk: 0 differing bits in 0 frames rc=0
+S8_sup_b004 rc=0 (BLOCK start=47 end=62 stop=BLIND) 13:58:40 load 0.98
+  S8_rb_b004: vs bitstream under .msk: 0 differing bits in 0 frames rc=0
+S8_sup_b005 rc=0 (BLOCK start=62 end=85 stop=DEAD) 14:04:05 load 1.64
+  S8_rb_b005: vs bitstream under .msk: 0 differing bits in 0 frames rc=0
+S8_sup_b006 rc=0 (BLOCK start=85 end=101 stop=DEAD) 14:08:03 load 1.22
+  S8_rb_b006: vs bitstream under .msk: 0 differing bits in 0 frames rc=0
+S8_sup_b007 rc=0 (BLOCK start=101 end=121 stop=DEAD) 14:12:51 load 1.26
+  S8_rb_b007: vs bitstream under .msk: 0 differing bits in 0 frames rc=0
+S8_sup_b008 rc=0 (BLOCK start=121 end=135 stop=BLIND) 14:16:19 load 1.35
+  S8_rb_b008: vs bitstream under .msk: 0 differing bits in 0 frames rc=0
+S8_sup_b009 rc=0 (BLOCK start=135 end=195 stop=BLIND) 14:29:26 load 1.29
+  S8_rb_b009: vs bitstream under .msk: 0 differing bits in 0 frames rc=0
+S8_sup_b010 rc=0 (BLOCK start=195 end=199 stop=DEAD) 14:30:52 load 0.95
+  S8_rb_b010: vs bitstream under .msk: 0 differing bits in 0 frames rc=0
+S8_sup_b011 rc=0 (BLOCK start=199 end=200 stop=none) 14:31:34 load 1.10
+S6 complete: 200 of 200 trials; fatal/pin-alarm blocks 10; JTAG not clean 0
+vs bitstream under .msk: 0 differing bits in 0 frames
+EXPECT OK: diff is exactly the 0 expected word(s)
+rb_compare rc=0
+S6 final rb rc=0
+S8_DONE 14:31:56
+s8 rc=0
+S9_01 rc=0 14:33:53
+vs bitstream under .msk: 0 differing bits in 0 frames
+EXPECT OK: diff is exactly the 0 expected word(s)
+rb_compare rc=0
+S9_02 rc=0 14:34:16
+S9_03 rc=0 14:36:33
+S9_04 rc=0 14:44:22  14:44:22 up 16:16,  1 user,  load average: 1.81, 1.43, 1.41
+vs bitstream under .msk: 0 differing bits in 0 frames
+EXPECT OK: diff is exactly the 0 expected word(s)
+rb_compare rc=0
+S9_05 rc=0 14:44:40
+vs bitstream under .msk: 0 differing bits in 0 frames
+EXPECT OK: diff is exactly the 0 expected word(s)
+rb_compare rc=0
+END rc=0 14:45:03
+S7CHAIN_DONE 14:45:03

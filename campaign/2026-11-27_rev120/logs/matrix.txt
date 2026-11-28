@@ -1,0 +1,4 @@
+2          64         PASS   geom 0  AUDIT: 454 write-backs; 0 made a frame worse (0 of them in 0 XFAIL che
+2          64         PASS   geom 1  AUDIT: 459 write-backs; 0 made a frame worse (0 of them in 0 XFAIL che
+4          64         PASS   geom 0  AUDIT: 460 write-backs; 0 made a frame worse (0 of them in 0 XFAIL che
+4          64         PASS   geom 1  AUDIT: 467 write-backs; 0 made a frame worse (0 of them in 0 XFAIL che

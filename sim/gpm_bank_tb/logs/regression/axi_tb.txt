@@ -1,0 +1,2 @@
+canary_axi_tb.vhd:341:5:@24057705ns:(report note): SUMMARY canary_axi_tb: 65331 checks, 0 failed
+canary_axi_tb.vhd:343:5:@24057705ns:(report note): canary_axi_tb ALL CHECKS PASSED

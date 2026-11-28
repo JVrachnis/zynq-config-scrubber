@@ -1,0 +1,1 @@
+# wd_targets: 3019 candidate bits near flip-flops matching 'scrubber/(scan_state|parity_calc/.*current_state|icap_ctrl/.*current_state|icap_arb/|scan_accepted|scan_start)' in /home/jvra/Unipi/fpgaMaster-r120b/builds/r120b_test_6f4c7b6+dirty/r120b_test.bit

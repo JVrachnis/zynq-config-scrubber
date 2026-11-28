@@ -425,3 +425,55 @@ bits that show `holds=episode`). Expected classes, per stalling bit, 5/5 each:
   session" assertion now comes before the "scan parked" one (with the hold-off removed the fire
   revokes the request, and the stimulus check used to speak first). The full runs above were made
   with that order.
+
+## 12. Rev. 1.20 - the 0x40169C blind spot (campaign/2026-11-27_followup step 4, campaign/2026-11-27_rev120)
+
+Silicon (r119d_test, canary ON): scan hung with the par-calc channel holding the port; the fabric canary's
+injector request (t = 0.2-0.4 s) held scan and ep; at ~16.8 s the arbiter handed the port over and the torn-down
+pass ended with a parity_calc_done edge = PROGRESS, which cleared abs -> first fire at 38.3 s. After every
+reset ~1.3 sweeps, then the same hang; the sweep cleared the consecutive-fire count -> no escalation ever.
+
+Review of the proposed patch (wd_abs_sweep_fix.patch), as applied with changes:
+1. abs cleared by `scan_wrap` only - taken as proposed (scan and ep keep `prog`).
+2. forgiveness after `wd_recover_sweeps_c` = 15 sweeps in triplicated voted state (`wd_swc_x`) - taken, with a
+   fix: in the patch the "swc >= 15 -> consec := 0" assignment came AFTER the fire increment in the same cycle,
+   so the first fire after a long healthy run left the count at 0 (escalation one fire late). Here the
+   forgiveness is evaluated first and the fire compares/increments the forgiven value.
+3. injector hold-off bound (the patch's optional item) - implemented as a fourth per-replica timer `inj`: one
+   timeout (2.68 s) of continuous request/grant with no completed sweep = fire. Cleared by the request/grant
+   going low or by a sweep, NOT by a pass-done edge. Not the 100 ms grant age suggested: JTAG `inject` holds the
+   request ~70 ms (more under load) and a fire revokes the request, so 100 ms would make campaign injections
+   fail under host load. A stuck-high wd_inj input with a healthy scan does not fire (sweeps clear inj).
+   Expected on 0x40169C with the canary on: fire ~2.7-3.1 s after the stall (was 38.3 s), wd_unrecoverable at
+   the 4th expiry (~11-13 s) instead of never.
+4. bench: the sim_wd_near abs preload moved 3 -> 5 margins (600 us -> 1 ms): abs now needs a completed sweep,
+   and section 10 (b) holds the injector 450 us before releasing; 150 us was not enough for a bench sweep plus
+   the correction of the double-bit planted during the session.
+Changed behaviour to expect on silicon: `r118_hold.tcl` A (stuck request) now fires at ~2.7 s, not ~21.5 s;
+stalls that the reset clears but that recur within 15 sweeps (~50 ms) now escalate after 3 fires.
+Bench: core_tb section 16 (a) hand-off edge, (b) inj bound, (c) one sweep per reset -> escalation; sections
+12 (f) / 13 (h) wait 15 sweeps for the forgiveness. evidence.sh r120_abs_prog / r120_no_inj_bound /
+r120_first_sweep each FAIL section 16 (results in campaign/2026-11-27_rev120/README.md).
+
+## 13. Rev. 1.20b - canary request refused behind a held grant (campaign/2026-11-28_r120_fl step 5 (b), campaign/2026-11-28_rev120b)
+Silicon (r120_test, 0x401820 w82 b9, canary ON, S5_04): par-calc holds the ICAP grant, pass frozen; the canary's
+request is never granted, times out every 20 ms (canary_op_timeout), drops ~10 us (BACKOFF_C) and comes back.
+Rev. 1.20 `inj` was cleared when the request dropped (continuous only), scan and ep were CLEARED by any request:
+first fire only at abs (21.3 s), no escalation in 60 s. Canary OFF was fine (2.6 s, unrec ~36 s).
+Change (scrubber_ip `wd_rep_g`, per replica, TMR / boot arming untouched):
+1. `inj` ACCUMULATES request/grant time; cleared only by a completed sweep (scan_wrap) and the common clears
+   (soft reset, pause, freeze, disarm, unrec) - not when the request drops.
+2. scan and ep are PAUSED (not cleared) while the injector holds the GRANT (`wd_inj_g`); a pending, ungranted
+   request neither clears nor pauses them. Deviation from the suggestion "pause while wd_inj = 1": pausing on
+   the request too gives first fire = (stall -> next canary request, up to 1 s) + 2.68 s = up to 3.7 s, above
+   the 3.5 s board criterion; a request alone cannot stop a healthy scan for longer than one group hand-off, so
+   that time is the scan's own stall. With grant-only pausing the S5_04 stall fires at 2.68 s from the stall.
+   ep keeps its pending base terminal count while paused (otherwise a pause in the cycle after btc would let
+   ep_cnt run through its width).
+No false fire: inj sees at most one JTAG inject (~70 ms) or one canary op (< 1 ms after grant) between two
+completed sweeps (3.4 ms); scan/ep resume with the microseconds they had and are cleared by the next
+pass-done edge. Bench: core_tb section 18 (a) S5_04 with the real scrubber_canary + new sim-only
+`sim_hang_grant`, (b) granted injector with a dropping request, (c) healthy scan + canary + sessions with
+more injector time than the bound; scaled mode `-gWD_TIMEOUT_G=2684355` (2**28/100: bench canary op timeout
+200 us = silicon 20 ms). evidence.sh r120b_r120 / r120b_inj_cont / r120b_scan_clear / r120b_pause_req /
+r120b_inj_nosweep each FAIL section 18.

@@ -41,6 +41,7 @@ architecture tb of canary_axi_tb is
   type time_a is array (0 to N-1) of time;
   signal wt : time_a := (others => 0 ns);              -- time of the last write operation's start
   signal hold_o, sp, tf, fc, sfa : sl_a;
+  signal hs_sel : sl_a := (others => '0');            -- Rev. 1.20b: HS_TEST_SEL (CTRL b18) of dn / dz
   signal can_fail : std_logic;
   signal core_live : std_logic_vector(31 downto 0) := (10 => '1', others => '0');  -- parity initialised
   constant P_C : natural := 100000;   -- 1 ms period (= one production tick)
@@ -96,7 +97,7 @@ begin
       SYNDROME => (others => '0'), SYNDROMEVALID => '0', SYNWORD => (others => '0'),
       SCRUB_DIAG => x"5A", PCALC_DBG => x"A5", RST_DBG => "10101", CORE_LIVE => core_live,
       SELF_FAULT => '0', SELF_FAULT_ACK => sfa(1), CORR_GUARD_DBG => "0110011001", WD_STATUS => (others => '0'),
-      SCAN_PAUSE => sp(1), HOLD_CORR => hold_o(1), TEST_FREEZE => tf(1), FREEZE_CLK => fc(1),
+      HS_TEST_SEL => hs_sel(1), SCAN_PAUSE => sp(1), HOLD_CORR => hold_o(1), TEST_FREEZE => tf(1), FREEZE_CLK => fc(1),
       ICAP_FREE => '1', ICAP_IDLE => '1', DETECT_PULSE => '0', CORRECT_PULSE => '0', DIAG_PULSES => (others => '0'),
       CANARY_FAIL => can_fail, CANARY_QUIET => open, CANARY_RELEARN => open,
       S_AXI_ACLK => clk, S_AXI_ARESETN => rstn, S_AXI_AWADDR => awaddr, S_AXI_AWPROT => "000",
@@ -117,7 +118,7 @@ begin
       SYNDROME => (others => '0'), SYNDROMEVALID => '0', SYNWORD => (others => '0'),
       SCRUB_DIAG => x"5A", PCALC_DBG => x"A5", RST_DBG => "10101", CORE_LIVE => core_live,
       SELF_FAULT => '0', SELF_FAULT_ACK => sfa(2), CORR_GUARD_DBG => "0110011001", WD_STATUS => (others => '0'),
-      SCAN_PAUSE => sp(2), HOLD_CORR => hold_o(2), TEST_FREEZE => tf(2), FREEZE_CLK => fc(2),
+      HS_TEST_SEL => hs_sel(2), SCAN_PAUSE => sp(2), HOLD_CORR => hold_o(2), TEST_FREEZE => tf(2), FREEZE_CLK => fc(2),
       ICAP_FREE => '1', ICAP_IDLE => '1', DETECT_PULSE => '0', CORRECT_PULSE => '0', DIAG_PULSES => (others => '0'),
       CANARY_FAIL => open, CANARY_QUIET => open, CANARY_RELEARN => open,
       S_AXI_ACLK => clk, S_AXI_ARESETN => rstn, S_AXI_AWADDR => awaddr, S_AXI_AWPROT => "000",
@@ -338,6 +339,41 @@ begin
     page(3, x"00008000");
     report "E: canary pre-emptions by the AXI path (page 3 [31:28]) = " & integer'image(to_integer(unsigned(pg(31 downto 28))));
     ctrl(x"00000000");
+
+    -- ---- F (Rev. 1.20b): CTRL bit 18 (HS_TEST_SEL) collides with nothing --
+    -- Silicon 2026-11-28 (r120_fl step 6): SCRUB_DIAG STATUS[22:17] read 0x00
+    -- with b18 set and 0x12 without. b18 must only drive HS_TEST_SEL: every
+    -- register (STATUS with SCRUB_DIAG in [23:16] included), every debug
+    -- select and every control output must read as in Rev. 1.18, which has
+    -- no b18 function at all.
+    for v in 0 to 1 loop
+      if v = 0 then pg := x"00000001"; else pg := x"00008001"; end if;   -- canary off / on
+      ctrl(pg);
+      tick(4);
+      chk(hs_sel(1) = '0' and hs_sel(2) = '0', "F HS_TEST_SEL high with CTRL b18 = 0");
+      rd(16, "F STATUS, b18 = 0", false);
+      w0(0) := to_integer(unsigned(lr(1)(23 downto 16)));
+      ctrl(pg or x"00040000");
+      tick(4);
+      chk(hs_sel(1) = '1' and hs_sel(2) = '1', "F HS_TEST_SEL not driven by CTRL b18");
+      outs("F b18");
+      regs("F CTRL b18 set");
+      rd(16, "F STATUS, b18 = 1", false);
+      chk(lr(1)(23 downto 16) = x"5A" and lr(2)(23 downto 16) = x"5A"
+          and to_integer(unsigned(lr(1)(23 downto 16))) = w0(0),
+          "F SCRUB_DIAG (STATUS[23:16]) with CTRL b18: " & to_hstring(lr(1)(23 downto 16)) & " / "
+          & to_hstring(lr(2)(23 downto 16)) & ", expected 5A as with b18 = 0");
+      for k in 0 to 7 loop
+        ctrl(pg or x"00040000" or std_logic_vector(to_unsigned(k * 256, 32)));
+        rd(28, "F debug sel " & integer'image(k) & " + b18");
+      end loop;
+      ctrl(pg or x"00041000"); rd(28, "F debug b12 (CORE_LIVE) + b18");
+      ctrl(pg);
+      tick(4);
+      chk(hs_sel(1) = '0' and hs_sel(2) = '0', "F HS_TEST_SEL stuck after CTRL b18 cleared");
+    end loop;
+    ctrl(x"00000000");
+    report "F done: " & integer'image(nchk) & " checks, " & integer'image(errs) & " failed";
     report "SUMMARY canary_axi_tb: " & integer'image(nchk) & " checks, " & integer'image(errs) & " failed";
     assert errs = 0 report "canary_axi_tb FAILED" severity failure;
     report "canary_axi_tb ALL CHECKS PASSED";

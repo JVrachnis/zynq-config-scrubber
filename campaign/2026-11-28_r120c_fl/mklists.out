@@ -1,0 +1,24 @@
+gen test rc=0
+gen prod rc=0
+gen s4g64 rc=0
+selfupset rc=0
+canary_pick rc=0
+wd_targets rc=0
+bank_pick rc=0
+total 220
+drwxr-xr-x. 1 jvra jvra    644 Nov 28 12:13 .
+drwxr-xr-x. 1 jvra jvra    176 Nov 28 12:13 ..
+-rw-r--r--. 1 jvra jvra      0 Nov 28 12:13 bank_pick.err
+-rw-r--r--. 1 jvra jvra   6599 Nov 28 12:13 bank_pick_r120c_test.out
+-rw-r--r--. 1 jvra jvra  12481 Nov 28 12:13 campaign_vectors_r120c_prod.tcl
+-rw-r--r--. 1 jvra jvra  12524 Nov 28 12:13 campaign_vectors_r120c_s4g64.tcl
+-rw-r--r--. 1 jvra jvra  12490 Nov 28 12:13 campaign_vectors_r120c_test.tcl
+-rw-r--r--. 1 jvra jvra   1570 Nov 28 12:13 canary_pick.log
+-rw-r--r--. 1 jvra jvra   1986 Nov 28 12:13 gen_vectors_prod.log
+-rw-r--r--. 1 jvra jvra   1989 Nov 28 12:13 gen_vectors_s4g64.log
+-rw-r--r--. 1 jvra jvra   1986 Nov 28 12:13 gen_vectors_test.log
+-rw-r--r--. 1 jvra jvra   1274 Nov 28 12:13 selfupset_ebd.log
+-rw-r--r--. 1 jvra jvra 115022 Nov 28 12:13 selfupset_targets_r120c_test.out
+-rw-r--r--. 1 jvra jvra    580 Nov 28 12:13 SHA256SUMS
+-rw-r--r--. 1 jvra jvra    256 Nov 28 12:13 wd_candidates_r120c_test.err
+-rw-r--r--. 1 jvra jvra  17127 Nov 28 12:13 wd_candidates_r120c_test.txt

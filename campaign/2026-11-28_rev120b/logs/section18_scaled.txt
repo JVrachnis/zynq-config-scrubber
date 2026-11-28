@@ -1,0 +1,12 @@
+---- section 18 (a): par-calc holds the grant, the canary's request refused and re-raised (S5_04) (restart at t=648625000000 fs)
+section 18 (a) [scaled]: expiry 1 at 26875040000000 fs after the stall (26875040000000 fs after the previous; silicon-equivalent x100: 2687504000000000 fs)
+section 18 (a) [scaled]: expiry 2 at 53718770000000 fs after the stall (26843730000000 fs after the previous; silicon-equivalent x100: 5371877000000000 fs)
+section 18 (a) [scaled]: expiry 3 at 80562500000000 fs after the stall (26843730000000 fs after the previous; silicon-equivalent x100: 8056250000000000 fs)
+section 18 (a) [scaled]: expiry 4 at 107406220000000 fs after the stall (26843720000000 fs after the previous; silicon-equivalent x100: 10740622000000000 fs)
+PASS: section 18 (a) [scaled] S5_04 stall: first fire within 35056000000000 fs (3.5 s), wd_unrecoverable 107406220000000 fs after the stall (silicon-equivalent 10740622000000000 fs; criterion 20 s), 504 canary request drops/re-raises
+---- section 18 (b): injector granted, its request dropping every op timeout - inj accumulates (restart at t=136620845000000 fs)
+PASS: section 18 (b) injector granted, request dropped every 200000000000 fs (141 drops): accumulated inj fired 28230770000000 fs after the start
+---- section 18 (c): healthy scan, canary on, injector sessions between sweeps - no fire (restart at t=165271595000000 fs)
+PASS: section 18 (c) healthy scan, canary on: 24 injector sessions, 3487036 injector request/grant cycles in total (bound left after the preload: 20000 / scaled: 2684355), sweeps between them: no fire
+AUDIT: 52 write-backs; 0 made a frame worse (0 of them in 0 XFAIL check(s)); 0 changed nothing; XPASS: 0
+==== section 18 passed (partial run, SECTION_G) ====

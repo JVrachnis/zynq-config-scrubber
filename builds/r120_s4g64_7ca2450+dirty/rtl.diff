@@ -1,0 +1,44 @@
+diff --git a/rtl/v1.8/scrubber_ip_pkg.vhd b/rtl/v1.8/scrubber_ip_pkg.vhd
+index 7e4641b..5e528e5 100644
+--- a/rtl/v1.8/scrubber_ip_pkg.vhd
++++ b/rtl/v1.8/scrubber_ip_pkg.vhd
+@@ -51,7 +51,7 @@ constant masked_frames_c               : masked_frames_arr_t := (
+   0 => "00" & x"001C02",
+   1 => "00" & x"01EB9A"
+ );
+-constant subgroups_per_group_c         : integer := 2;
++constant subgroups_per_group_c         : integer := 4;
+ constant syndromes_mem_entries_c       : integer := 2*max_frames_per_group_c;  -- 2026-09-03: was a fixed 128; G=128 then hung the handler from the first entry (matrix S4G128). The bench always used 2*G.
+ constant scanned_groups_without_err_c  : integer := 128;
+ constant fault_injection_c             : boolean := true;
+diff --git a/vivado/scrubber2025/scrubber2025.srcs/sources_1/bd/scrubber_injection/ip/scrubber_injection_scrubber_wrapper_0_0/scrubber_injection_scrubber_wrapper_0_0.xci b/vivado/scrubber2025/scrubber2025.srcs/sources_1/bd/scrubber_injection/ip/scrubber_injection_scrubber_wrapper_0_0/scrubber_injection_scrubber_wrapper_0_0.xci
+index 8ce3c17..8f92603 100644
+--- a/vivado/scrubber2025/scrubber2025.srcs/sources_1/bd/scrubber_injection/ip/scrubber_injection_scrubber_wrapper_0_0/scrubber_injection_scrubber_wrapper_0_0.xci
++++ b/vivado/scrubber2025/scrubber2025.srcs/sources_1/bd/scrubber_injection/ip/scrubber_injection_scrubber_wrapper_0_0/scrubber_injection_scrubber_wrapper_0_0.xci
+@@ -13,6 +13,7 @@
+         "TEST_MODE_G": [ { "value": "true", "resolve_type": "user", "format": "bool", "usage": "all" } ],
+         "GOLDEN_PARITY_G": [ { "value": "true", "resolve_type": "user", "format": "bool", "usage": "all" } ],
+         "HIT_STORM_LIMIT_G": [ { "value": "64", "resolve_type": "user", "format": "long", "usage": "all" } ],
++        "HIT_STORM_TEST_LIMIT_G": [ { "value": "16", "resolve_type": "user", "format": "long", "usage": "all" } ],
+         "CANARY_PERIOD_G": [ { "value": "100000000", "resolve_type": "user", "format": "long", "usage": "all" } ],
+         "CANARY_TIMEOUT_G": [ { "value": "10000000", "resolve_type": "user", "format": "long", "usage": "all" } ],
+         "CANARY_MAX_MISS_G": [ { "value": "2", "resolve_type": "user", "format": "long", "usage": "all" } ],
+@@ -29,6 +30,7 @@
+         "TEST_MODE_G": [ { "value": "true", "resolve_type": "generated", "format": "bool", "usage": "all" } ],
+         "GOLDEN_PARITY_G": [ { "value": "true", "resolve_type": "generated", "format": "bool", "usage": "all" } ],
+         "HIT_STORM_LIMIT_G": [ { "value": "64", "resolve_type": "generated", "format": "long", "usage": "all" } ],
++        "HIT_STORM_TEST_LIMIT_G": [ { "value": "16", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+         "CANARY_PERIOD_G": [ { "value": "100000000", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+         "CANARY_TIMEOUT_G": [ { "value": "10000000", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+         "CANARY_MAX_MISS_G": [ { "value": "2", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+@@ -195,5 +197,5 @@
+       }
+     }
+   },
+-  "checksum": "d600d5fa"
++  "checksum": "e509e862"
+ }
+\ No newline at end of file
+diff --git a/vivado/scrubber2025/scrubber2025.srcs/utils_1/imports/synth_1/scrubber_wrapper.dcp b/vivado/scrubber2025/scrubber2025.srcs/utils_1/imports/synth_1/scrubber_wrapper.dcp
+index 39fa5df..84c5fc1 100755
+Binary files a/vivado/scrubber2025/scrubber2025.srcs/utils_1/imports/synth_1/scrubber_wrapper.dcp and b/vivado/scrubber2025/scrubber2025.srcs/utils_1/imports/synth_1/scrubber_wrapper.dcp differ

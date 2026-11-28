@@ -1,0 +1,24 @@
+== variant r120_abs_prog -gSECTION_G=16 : exit 1
+./core_tb:error: assertion failed
+./core_tb:error: simulation failed
+FAIL: section 16 (a): a pass-done edge at the injector hand-off restarted the absolute limit (no fire 2300010000000 fs after the preload; 1 ms were left on abs) - the 0x40169C blind spot
+== variant r120_no_inj_bound -gSECTION_G=16 : exit 1
+./core_tb:error: assertion failed
+./core_tb:error: simulation failed
+FAIL: section 16 (b): an injector request held for ever behind a stall did not fire the inj bound (no fire 1000000000000 fs after the preload, 200 us were left) - only abs (21.5 s) bounds the hold-off
+== variant r120_first_sweep -gSECTION_G=16 : exit 1
+./core_tb:error: assertion failed
+./core_tb:error: simulation failed
+FAIL: section 16 (c): after fire 1 and ONE completed sweep the consecutive count is 0 (expected 1): one sweep after a reset was taken for a recovery - the 0x40169C pattern never escalates
+== variant r120_hs_notest -gSECTION_G=17 : exit 1
+./core_tb:error: assertion failed
+./core_tb:error: simulation failed
+FAIL: section 17 (a): flagged after 64 write-backs with the test limit selected, expected 16 (test limit not honoured)
+== variant r120_hs_sweepwin -gSECTION_G=17 : exit 1
+./core_tb:error: assertion failed
+./core_tb:error: simulation failed
+FAIL: section 17 (a): one-per-sweep livelock NOT flagged with the test limit selected (138 write-backs in 20000000000000 fs)
+== variant none -gSECTION_G=16 : exit 0
+AUDIT: 1 write-backs; 0 made a frame worse (0 of them in 0 XFAIL check(s)); 0 changed nothing; XPASS: 0
+==== section 16 passed (partial run, SECTION_G) ====
+CHAIN DONE 12:28:37

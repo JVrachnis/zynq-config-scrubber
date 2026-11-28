@@ -1,0 +1,38 @@
+DIVREPRO V0 rtl nets: {q110[0]} {q110[1]} {q110[2]} {q110[3]}
+DIVREPRO V0 synth: 4 FFs: {q11_reg[0]} {q11_reg[1]} {q11_reg[2]} {q11_reg[3]}
+DIVREPRO V1 rtl nets: {q150[0]} {q150[1]} {q150[2]} {q150[3]}
+DIVREPRO V1 synth: 4 FFs: {q15_reg[0]} {q15_reg[1]} {q15_reg[2]} {q15_reg[3]}
+DIVREPRO V2 rtl nets: {q110[0]} {q110[1]} {q110[2]} {q110[3]}
+DIVREPRO V2 synth: 4 FFs: {q11_reg[0]} {q11_reg[1]} {q11_reg[2]} {q11_reg[3]}
+DIVREPRO V3 rtl nets: 
+DIVREPRO V3 synth: 4 FFs: {q11_reg[0]} {q11_reg[1]} {q11_reg[2]} {q11_reg[3]}
+DIVREPRO V4 rtl nets: {q110[0]} {q110[1]} {q110[2]} {q110[3]} {r40[0]} {r40[1]} {r40[2]}
+DIVREPRO V4 synth: 7 FFs: {q11_reg[0]} {q11_reg[1]} {q11_reg[2]} {q11_reg[3]} {r4_reg[0]} {r4_reg[1]} {r4_reg[2]}
+DIVREPRO V5 rtl nets: {q110[0]} {q110[1]} {q110[2]} {r40[0]} {r40[1]} {r40[2]}
+DIVREPRO V5 synth: 6 FFs: {q11_reg[0]} {q11_reg[1]} {q11_reg[2]} {r4_reg[0]} {r4_reg[1]} {r4_reg[2]}
+DIVREPRO V6 rtl nets: {q110[0]} {q110[1]} {q110[2]} {q110[3]} {r150[0]} {r150[1]} {r150[2]}
+DIVREPRO V6 synth: 7 FFs: {q11_reg[0]} {q11_reg[1]} {q11_reg[2]} {q11_reg[3]} {r15_reg[0]} {r15_reg[1]} {r15_reg[2]}
+DIVREPRO V7 rtl nets: {q110[0]} {q110[1]} {q110[2]}
+DIVREPRO V7 synth: 3 FFs: {q11_reg[0]} {q11_reg[1]} {q11_reg[2]}
+DIVREPRO V8 rtl nets: {q110[0]} {q110[1]} {q110[2]} {q110[3]} {r40[0]} {r40[1]} {r40[2]}
+DIVREPRO V8 synth: 7 FFs: {q11_reg[0]} {q11_reg[1]} {q11_reg[2]} {q11_reg[3]} {r4_reg[0]} {r4_reg[1]} {r4_reg[2]}
+DIVREPRO V9 rtl nets: {q150[0]} {q150[1]} {q150[2]}
+DIVREPRO V9 synth: 3 FFs: {q15_reg[0]} {q15_reg[1]} {q15_reg[2]}
+DIVREPRO V10 rtl nets: {q110[0]} {q110[1]} {q110[2]}
+DIVREPRO V10 synth: 3 FFs: {q11_reg[0]} {q11_reg[1]} {q11_reg[2]}
+DIVREPRO V11 rtl nets: {q110[0]} {q110[1]} {q110[2]}
+DIVREPRO V11 synth: 3 FFs: {q11_reg[0]} {q11_reg[1]} {q11_reg[2]}
+DIVREPRO DONE
+# exhaustive gate-level check (codes 0..59, expected c/5)
+V0: DIVCHECK wrong codes: 0 of 60, first wrong code -1 (q there = 11 at the last code)
+V1: DIVCHECK wrong codes: 0 of 60, first wrong code -1 (q there = 11 at the last code)
+V2: DIVCHECK wrong codes: 0 of 60, first wrong code -1 (q there = 11 at the last code)
+V3: DIVCHECK wrong codes: 0 of 60, first wrong code -1 (q there = 11 at the last code)
+V4: DIVCHECK wrong codes: 0 of 60, first wrong code -1 (q there = 11 at the last code)
+V5: DIVCHECK wrong codes: 20 of 60, first wrong code 40 (q there = 3 at the last code)
+V6: DIVCHECK wrong codes: 0 of 60, first wrong code -1 (q there = 11 at the last code)
+V7: DIVCHECK wrong codes: 20 of 60, first wrong code 40 (q there = 3 at the last code)
+V8: DIVCHECK wrong codes: 0 of 60, first wrong code -1 (q there = 11 at the last code)
+V9: DIVCHECK wrong codes: 20 of 60, first wrong code 40 (q there = 3 at the last code)
+V10: DIVCHECK wrong codes: 20 of 60, first wrong code 40 (q there = 3 at the last code)
+V11: DIVCHECK wrong codes: 20 of 60, first wrong code 40 (q there = 3 at the last code)

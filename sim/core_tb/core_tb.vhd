@@ -67,7 +67,10 @@ entity core_tb is
   -- canary checks. 0 = the canary as built.
            CAN_DEFEAT_G : integer := 0;
   -- 0 = every canary check of section 14; n = only check n (1 = a .. 9 = i)
-           CAN_SUB_G : integer := 0);
+           CAN_SUB_G : integer := 0;
+  -- Rev. 1.20: the TEST hit-storm limit handed to the DUT (hit_storm_test_limit,
+  -- selected by hs_test_sel; section 17). Same default as the wrapper.
+           HS_TEST_G : integer := 16);
 end core_tb;
 
 architecture tb of core_tb is
@@ -156,6 +159,14 @@ architecture tb of core_tb is
   signal sf_ack     : std_logic := '0';
   signal hold_corr  : std_logic := '0';
   signal storm_on   : std_logic := '0';
+  -- Rev. 1.20 (sections 16, 17)
+  signal storm2     : std_logic := '0';   -- livelock at ONE episode per sweep (upset back at the next sweep end)
+  signal hs_sel     : std_logic := '0';   -- hs_test_sel (CTRL b18)
+  signal wd_inj_near : std_logic := '0';  -- sim_wd_inj_near
+  -- Rev. 1.20b (section 18)
+  signal tb_hang_g   : std_logic := '0';  -- sim_hang_grant: par-calc HOLDS the port, pass frozen
+  signal inj_drops   : integer := 0;      -- falling edges of the injector request
+  signal inj_cycles  : integer := 0;      -- cycles with injector request or grant
   -- Rev. 1.17 bench hardening
   signal worse_commits, noop_commits : integer := 0;   -- per-write audit
   signal audit_soft : std_logic := '0';                -- XFAIL sections: count, do not fail
@@ -265,7 +276,8 @@ begin
       subgroups_per_group => S_TB,
       max_frames_per_group => G_TB,
       syndromes_mem_entries => 2*G_TB,
-      hit_storm_limit => HIT_STORM_G
+      hit_storm_limit => HIT_STORM_G,
+      hit_storm_test_limit => HS_TEST_G    -- Rev. 1.20
     )
     port map (
       clk => clk, reset => reset,
@@ -275,11 +287,12 @@ begin
       status_state => open, heartbeat => open,
       clk_free => clk, icap_idle => open, test_dbg => open, core_live => core_live,
       hold_correction => dut_hold, self_fault => self_fault, self_fault_ack => sf_ack,
+      hs_test_sel => hs_sel, sim_wd_inj_near => wd_inj_near,   -- Rev. 1.20
       attr_frame_o => attr_frame, attr_static_o => attr_static, skip_group_o => skip_group, canary_relearn => can_relearn,
       corr_guard_dbg => guard_dbg,
       scrub_diag => scrub_diag, pcalc_dbg => pcalc_dbg,
       sim_gm_corrupt_pulse => gm_hit, sim_gm_corrupt_addr => gm_addr,
-      sim_gm_corrupt_mask => gm_mask, sim_tmr_flip => tmr_flip, sim_hang => tb_hang,
+      sim_gm_corrupt_mask => gm_mask, sim_tmr_flip => tmr_flip, sim_hang => tb_hang, sim_hang_grant => tb_hang_g,
       sim_wd_near => wd_near, test_freeze => tb_freeze,
       wd_unrecoverable => wd_unrec, pass_count => pass_count, wd_dbg => wd_dbg,
       sim_wd_fault => wd_fault,
@@ -322,6 +335,16 @@ begin
   can_defeat   <= conv_std_logic_vector(CAN_DEFEAT_G, 8);
   dut_hold     <= can_hold or tb_inhibit;
   self_fault_pin <= self_fault or wd_unrec or can_fail;
+  -- Rev. 1.20b: injector request drops and request/grant time (section 18)
+  injmon_p: process(clk)
+    variable rq_d : std_logic := '0';
+  begin
+    if rising_edge(clk) then
+      if rq_d = '1' and core_live(25) = '0' then inj_drops <= inj_drops + 1; end if;
+      if core_live(25) = '1' or core_live(26) = '1' then inj_cycles <= inj_cycles + 1; end if;
+      rq_d := core_live(25);
+    end if;
+  end process;
   us_p: process(clk)
     variable n : integer := 0;
   begin
@@ -392,6 +415,8 @@ begin
     variable payload   : integer := 0;
     variable far_reg   : integer := 0;
     variable art_pend  : integer := -1;   -- Rev. 1.19d (ART_G)
+    variable storm2_pend : boolean := false;                          -- Rev. 1.20
+    variable pc_last   : std_logic_vector(3 downto 0) := "0000";      -- Rev. 1.20
     variable rd_words  : integer := 0;
     variable wr_words  : integer := 0;
     variable rf, rw    : integer := 0;
@@ -589,6 +614,18 @@ begin
         report "ENGINE: device healed by the bench (mem := golden)";
       end if;
 
+      -- Rev. 1.20 storm2: the upset comes back at the END OF THE SWEEP in which it
+      -- was corrected (pass_count steps), so the re-scan right after the write is
+      -- clean and the next sweep finds it again: one writing episode per sweep,
+      -- the rate the silicon samples of the loop self-upset favour.
+      if storm2 = '0' then
+        storm2_pend := false;
+      elsif pass_count /= pc_last and storm2_pend then
+        mem(STORM_FRAME)(STORM_WORD) := golden(STORM_FRAME)(STORM_WORD) xor STORM_MASK;
+        storm2_pend := false;
+        count_dirty;
+      end if;
+      pc_last := pass_count;
       if inj_req = '1' and inj_ack = '0' then
         mem(inj_frame)(inj_word) := mem(inj_frame)(inj_word) xor inj_mask;
         inj_ack <= '1';
@@ -825,6 +862,9 @@ begin
                   if storm_on = '1' and far2idx(far_reg) = STORM_FRAME then
                     mem(STORM_FRAME)(STORM_WORD) := golden(STORM_FRAME)(STORM_WORD) xor STORM_MASK;
                   end if;
+                  if storm2 = '1' and far2idx(far_reg) = STORM_FRAME and core_live(26) = '0' then
+                    storm2_pend := true;                -- Rev. 1.20: back at the end of this sweep
+                  end if;
                   if core_live(26) = '1' then           -- Rev. 1.19: injector / canary writes apart
                     inj_commits <= inj_commits + 1;
                     if a_new = 0 and a_after < a_before then inj_restores <= inj_restores + 1; end if;
@@ -890,6 +930,19 @@ begin
     variable wd_n    : integer;
     variable wd_ok   : boolean;
     constant WD_MAX_C : integer := work.scrubber_ip_pkg.wd_max_fires_c;
+    -- Rev. 1.20b (section 18): production timeout -> preloads; otherwise the
+    -- scaled run (-gWD_TIMEOUT_G=2684355 = 2**28/100: the bench canary's
+    -- 200 us op timeout is the silicon 20 ms on that scale), no preloads
+    constant WD_PROD18 : boolean := WD_TIMEOUT_G > 10000000;
+    constant T18       : time    := WD_TIMEOUT_G * 10 ns;     -- one timeout (silicon 2.68 s)
+    constant T18_FIRE  : time    := (WD_TIMEOUT_G / 268) * 10 ns * 350;    -- 3.5 s on that scale
+    constant T18_ESC   : time    := (WD_TIMEOUT_G / 268) * 10 ns * 2000;   -- 20 s on that scale
+    constant WD_RECOVER_C : integer := 15;    -- Rev. 1.20: scrubber_ip wd_recover_sweeps_c
+    variable s16_n, s16_w0 : integer;         -- Rev. 1.20 sections 16, 17
+    variable s18_t0, s18_tp, s18_per : time;  -- Rev. 1.20b section 18
+    variable s18_d0, s18_c0, s18_sw : integer;
+    variable s18_p0 : std_logic_vector(3 downto 0);
+    variable s16_t : time;
     variable t_storm, t_hold : time;
     variable wc1 : natural;
     -- Rev. 1.17 bench hardening
@@ -966,6 +1019,8 @@ begin
     begin
       hold_corr <= '0'; storm_on <= '0'; tb_hang <= '0'; audit_soft <= '0'; tb_freeze <= '0';
       tb_inj_req <= '0'; wd_fault <= (others => '0');
+      storm2 <= '0'; hs_sel <= '0'; wd_inj_near <= '0';   -- Rev. 1.20
+      tb_hang_g <= '0';                                     -- Rev. 1.20b
       -- Rev. 1.19: canary off, its bit out of the device, model faults off
       blind_mode <= 0; tb_inhibit <= '0'; tb_axi_start <= '0'; tb_axi_expect <= '0';
       tb_can_en <= '0'; tb_rdy <= '1';
@@ -1855,7 +1910,7 @@ begin
 
     -- ==== sections 9..13: Rev. 1.18 watchdog hardening (WD_NOTES.md) ========
     -- Production timeout path only: sim_wd_near leaves 200 us on the scan
-    -- timer, 400 us on the episode timer, 600 us on the absolute limit.
+    -- timer, 400 us on the episode timer, 1 ms on the absolute limit (Rev. 1.20: was 600 us).
     -- Every check has a variant in evidence.sh that makes it fail.
     --   9  (g) heartbeat, (a) parity_calc_done stuck high
     --   10 (b) injector request: session inside the bound / stuck, (c) grant stuck
@@ -1916,10 +1971,10 @@ begin
       wait for 100 us;
       wd_p0 := pass_count;
       inject(9, 10, x"00000030");            -- what it plants: an adjacent double-bit (needs the golden parity)
-      wd_kick;                               -- scan / episode preloads go at once (hold-off); 600 us left on abs
+      wd_kick;                               -- scan / episode preloads go at once (hold-off); 1 ms left on abs (Rev. 1.20)
       wait for 450 us;
       assert core_live(2 downto 0) = wd_f0 and scrub_diag(0) = '1'
-        report "FAIL: (b) watchdog fired during a legitimate injector session (550 us held, the bound was 600 us away)"
+        report "FAIL: (b) watchdog fired during a legitimate injector session (550 us held, the bound was 1 ms away)"
              & " - the 2026-09-01 hazard" severity failure;
       assert pass_count = wd_p0 and frames_dirty = 1
         report "section 10 (b): the injector request did not park the scan" severity failure;
@@ -1940,10 +1995,10 @@ begin
       wd_wait_fire(2 ms, wd_ok);
       assert wd_ok
         report "FAIL: (b) watchdog silenced by an injector request stuck high (no fire " & time'image(now - t_wd)
-             & " after the preload; the absolute limit was 600 us away)" severity failure;
+             & " after the preload; the absolute limit was 1 ms away)" severity failure;
       assert (now - t_wd) > 500 us
         report "FAIL: (b) fired " & time'image(now - t_wd) & " after the preload: the injector hold-off was not honoured"
-             & " (scan timer 200 us, episode timer 400 us, absolute limit 600 us)" severity failure;
+             & " (scan timer 200 us, episode timer 400 us, absolute limit 1 ms)" severity failure;
       wd_expected := wd_expected + 1;
       t_wd := now - t_wd;
       assert pass_count = wd_p0 report "section 10 (b): the stuck request did not park the scan" severity failure;
@@ -1984,7 +2039,7 @@ begin
       wd_wait_fire(2 ms, wd_ok);
       assert wd_ok
         report "FAIL: (c) watchdog silenced by an injector grant stuck high (no fire " & time'image(now - t_wd)
-             & " after the preload; the absolute limit was 600 us away)" severity failure;
+             & " after the preload; the absolute limit was 1 ms away)" severity failure;
       assert (now - t_wd) > 500 us
         report "FAIL: (c) fired " & time'image(now - t_wd) & " after the preload: the injector hold-off was not honoured"
         severity failure;
@@ -2111,17 +2166,27 @@ begin
           report "FAIL: (f) stall " & integer'image(i) & ": consecutive count " & integer'image(conv_integer(wd_dbg(3 downto 0)))
                & " after one fire (expected 1), wd_unrecoverable=" & std_logic'image(wd_unrec) severity failure;
         tb_hang <= '0';
+        -- Rev. 1.20: the count is forgiven after WD_RECOVER_C (15) completed
+        -- sweeps since the end of the reset, not after the first one
         wd_wait_sweep(5 ms, "(f) sweep after the fire");
+        wait until rising_edge(clk); wait until rising_edge(clk); wait until rising_edge(clk);
+        assert conv_integer(wd_dbg(3 downto 0)) = 1
+          report "FAIL: (f) stall " & integer'image(i) & ": consecutive count "
+               & integer'image(conv_integer(wd_dbg(3 downto 0))) & " after ONE completed sweep (expected still 1:"
+               & " one sweep is not a recovery, Rev. 1.20)" severity failure;
+        for k in 2 to WD_RECOVER_C loop
+          wd_wait_sweep(5 ms, "(f) recovery sweeps after the fire");
+        end loop;
         wait until rising_edge(clk); wait until rising_edge(clk); wait until rising_edge(clk);
         assert conv_integer(wd_dbg(3 downto 0)) = 0 and wd_unrec = '0'
           report "FAIL: (f) stall " & integer'image(i) & ": consecutive count "
-               & integer'image(conv_integer(wd_dbg(3 downto 0))) & " after a completed sweep (expected 0), wd_unrecoverable="
-               & std_logic'image(wd_unrec) severity failure;
+               & integer'image(conv_integer(wd_dbg(3 downto 0))) & " after " & integer'image(WD_RECOVER_C)
+               & " completed sweeps (expected 0), wd_unrecoverable=" & std_logic'image(wd_unrec) severity failure;
       end loop;
       inject(8, 21, x"00000200");
       wait_clean(6 ms, "(f) single-bit after the recovered stalls");
       report "PASS: (f) " & integer'image(WD_MAX_C + 2) & " stalls in a row, each cleared by its reset: one fire each,"
-           & " count back to 0 after the sweep, no escalation";
+           & " count still 1 after one sweep, back to 0 after " & integer'image(WD_RECOVER_C) & " sweeps, no escalation";
     end if;
 
     if sec(13) and WD_TIMEOUT_G > 60000 then
@@ -2164,6 +2229,11 @@ begin
         tb_hang <= '0';
         wd_fault(3) <= '0';
         wd_wait_sweep(5 ms, "(h) scan after the fire");
+        -- Rev. 1.20: the fire is forgiven only after WD_RECOVER_C sweeps; the
+        -- next replica's checks expect a count of 0
+        for k in 2 to WD_RECOVER_C loop
+          wd_wait_sweep(5 ms, "(h) recovery sweeps after the fire");
+        end loop;
         wait for 100 us;
       end loop;
       wd_fault <= (others => '0');
@@ -2674,6 +2744,415 @@ begin
       inject(8, 21, x"00000200");
       wait_clean(6 ms, "section 15 (b) single-bit after the recovered stall");
       report "PASS: section 15 (b) icap_ready low after arming: watchdog fired (stall caught, not disarmed), recovered";
+    end if;
+
+    -- ==== section 16 (Rev. 1.20): the 0x40169C watchdog blind spot ==========
+    -- Silicon 2026-11-27 (campaign/2026-11-27_followup step 4, W1): scan hung
+    -- with the par-calc channel holding the port, the fabric canary's injector
+    -- request pending (scan and ep held), a pass-done edge when the arbiter
+    -- finally handed over (restarted abs: first fire 38.3 s), and after every
+    -- reset ~1.3 sweeps then the same hang (the sweep cleared the fire count:
+    -- never escalated). Each check has an evidence.sh variant that removes the
+    -- matching part of the fix and must FAIL here.
+    --   (a) a pass-done edge under an injector hold does not restart abs
+    --   (b) the injector hold-off itself is bounded (inj timer)
+    --   (c) one sweep after each reset is not a recovery: escalation comes
+    if sec(16) and WD_TIMEOUT_G > 60000 then
+      restart("section 16 (a): hung pass + injector request pending + pass-done edge at the hand-off");
+      tb_hang <= '1';
+      wait for 100 us;
+      wd_p0 := pass_count;
+      tb_inj_req <= '1';                     -- the canary asks for the port
+      wait for 20 us;
+      wd_kick;                               -- scan 200 / ep 400 us (both held by the request), abs 1 ms
+      t_wd := now;
+      wait for 300 us;
+      wd_fault(8) <= '1';                    -- the hung pass is torn down at the hand-off: ONE pass-done edge
+      wait until rising_edge(clk);
+      wd_fault(8) <= '0';
+      wd_wait_fire(2 ms, wd_ok);
+      assert wd_ok and (now - t_wd) < 1100 us
+        report "FAIL: section 16 (a): a pass-done edge at the injector hand-off restarted the absolute limit (no fire "
+             & time'image(now - t_wd) & " after the preload; 1 ms were left on abs) - the 0x40169C blind spot"
+        severity failure;
+      assert (now - t_wd) > 900 us
+        report "FAIL: section 16 (a): fired " & time'image(now - t_wd) & " after the preload, before the absolute limit"
+        severity failure;
+      wd_expected := wd_expected + 1;
+      assert pass_count = wd_p0 report "section 16 (a): the stimulus let a sweep complete" severity failure;
+      report "PASS: section 16 (a) pass-done edge under an injector hold: abs fired at "
+           & time'image(now - t_wd) & " after the preload (not restarted)";
+      tb_hang <= '0'; tb_inj_req <= '0';
+      wd_wait_sweep(5 ms, "section 16 (a) scan after the fire");
+
+      restart("section 16 (b): the injector hold-off is bounded (inj timer)");
+      -- legitimate: the injector takes the port of a healthy scrubber for a while
+      tb_inj_req <= '1';
+      wait for 100 us;
+      wd_f0 := core_live(2 downto 0);
+      wd_inj_near <= '1'; wait until rising_edge(clk); wd_inj_near <= '0';   -- 200 us left on inj
+      wait for 100 us;
+      tb_inj_req <= '0';                     -- released inside the bound
+      wait for 1 ms;
+      assert core_live(2 downto 0) = wd_f0 and wd_unrec = '0'
+        report "FAIL: section 16 (b): fired after an injector session that ended inside the inj bound" severity failure;
+      -- the hang: request pending behind a stall, never let go; abs is 2**31 cycles away
+      tb_hang <= '1';
+      wait for 100 us;
+      wd_p0 := pass_count;
+      tb_inj_req <= '1';
+      wait for 20 us;
+      wd_inj_near <= '1'; wait until rising_edge(clk); wd_inj_near <= '0';
+      t_wd := now;
+      wd_wait_fire(1 ms, wd_ok);
+      assert wd_ok
+        report "FAIL: section 16 (b): an injector request held for ever behind a stall did not fire the inj bound (no fire "
+             & time'image(now - t_wd) & " after the preload, 200 us were left) - only abs (21.5 s) bounds the hold-off"
+        severity failure;
+      assert (now - t_wd) > 150 us
+        report "FAIL: section 16 (b): fired " & time'image(now - t_wd) & " after the inj preload (200 us left)" severity failure;
+      wd_expected := wd_expected + 1;
+      report "PASS: section 16 (b) injector session inside the bound: no fire; request held behind a stall: inj fired "
+           & time'image(now - t_wd) & " after the preload";
+      tb_hang <= '0'; tb_inj_req <= '0';
+      wd_wait_sweep(5 ms, "section 16 (b) scan after the fire");
+
+      restart("section 16 (c): the hang recurs one sweep after every reset (canary-held) - escalation");
+      for i in 1 to WD_MAX_C loop
+        tb_hang <= '1';
+        wait for 50 us;
+        tb_inj_req <= '1';
+        wait for 20 us;
+        wd_inj_near <= '1'; wait until rising_edge(clk); wd_inj_near <= '0';
+        wd_wait_fire(1 ms, wd_ok);
+        assert wd_ok report "FAIL: section 16 (c): fire " & integer'image(i) & " did not come" severity failure;
+        wd_expected := wd_expected + 1;
+        tb_inj_req <= '0';                   -- revoked anyway; the canary withdraws and asks again later
+        tb_hang <= '0';
+        wd_wait_sweep(5 ms, "section 16 (c) one sweep after the reset");
+        wait until rising_edge(clk); wait until rising_edge(clk); wait until rising_edge(clk);
+        assert conv_integer(wd_dbg(3 downto 0)) = i and wd_unrec = '0'
+          report "FAIL: section 16 (c): after fire " & integer'image(i) & " and ONE completed sweep the consecutive count is "
+               & integer'image(conv_integer(wd_dbg(3 downto 0))) & " (expected " & integer'image(i)
+               & "): one sweep after a reset was taken for a recovery - the 0x40169C pattern never escalates" severity failure;
+      end loop;
+      wd_f0 := core_live(2 downto 0);
+      tb_hang <= '1';
+      wait for 50 us;
+      tb_inj_req <= '1';
+      wait for 20 us;
+      wd_inj_near <= '1'; wait until rising_edge(clk); wd_inj_near <= '0';
+      wait until wd_unrec = '1' for 1 ms;
+      assert wd_unrec = '1' and core_live(2 downto 0) = wd_f0
+        report "FAIL: section 16 (c): no escalation after " & integer'image(WD_MAX_C)
+             & " fires each followed by one sweep: wd_unrecoverable=" & std_logic'image(wd_unrec) severity failure;
+      report "PASS: section 16 (c) " & integer'image(WD_MAX_C) & " fires each followed by one sweep and the same hang:"
+           & " count 1.." & integer'image(WD_MAX_C) & ", wd_unrecoverable at the next expiry";
+      tb_hang <= '0'; tb_inj_req <= '0';
+      sf_ack <= '1'; wait until rising_edge(clk); wait until rising_edge(clk); sf_ack <= '0';
+      wd_wait_sweep(5 ms, "section 16 (c) scan after the acknowledge");
+      inject(8, 21, x"00000200");
+      wait_clean(6 ms, "section 16 (c) single-bit after the acknowledge");
+    end if;
+
+    -- ==== section 17 (Rev. 1.20): hit-storm counting rule and test limit ====
+    -- (a) a livelock at ONE writing episode per sweep (re-scan after each write
+    --     clean, next sweep dirty), test limit selected: flag after HS_TEST_G
+    --     write-backs - the count accumulates across dirty sweeps;
+    -- (b) the back-to-back storm with the test limit: HS_TEST_G write-backs;
+    -- (c) the same one-per-sweep livelock at the production limit: HIT_STORM_G;
+    -- (d) test limit selected, isolated corrections with clean sweeps between
+    --     them (more than HS_TEST_G in all): no flag.
+    if sec(17) and HIT_STORM_G > 0 and HS_TEST_G > 0 then
+      restart("section 17 (a): livelock at one writing episode per sweep, test limit selected");
+      hs_sel <= '1';
+      wc0 := wr_commits; s16_w0 := conv_integer(pass_count);
+      storm2 <= '1';
+      inject(STORM_FRAME, STORM_WORD, STORM_MASK);
+      s16_t := now;
+      if self_fault /= '1' then wait until self_fault = '1' for 20 ms; end if;
+      assert self_fault = '1'
+        report "FAIL: section 17 (a): one-per-sweep livelock NOT flagged with the test limit selected ("
+             & integer'image(wr_commits - wc0) & " write-backs in " & time'image(now - s16_t) & ")" severity failure;
+      s16_n := wr_commits - wc0;
+      assert s16_n >= HS_TEST_G - 1 and s16_n <= HS_TEST_G + 1
+        report "FAIL: section 17 (a): flagged after " & integer'image(s16_n) & " write-backs with the test limit selected,"
+             & " expected " & integer'image(HS_TEST_G) & " (test limit not honoured)" severity failure;
+      report "PASS: section 17 (a) one-per-sweep livelock, test limit: flag after " & integer'image(s16_n)
+           & " write-backs, " & time'image(now - s16_t) & ", ~"
+           & integer'image((conv_integer(pass_count) - s16_w0 + 16) mod 16) & " (mod 16) sweeps";
+      wait for 100 us;
+      wc1 := wr_commits;
+      wait for 500 us;
+      assert wr_commits = wc1 report "FAIL: section 17 (a): scrubber kept writing after the flag" severity failure;
+      storm2 <= '0';
+      sf_ack <= '1'; wait until rising_edge(clk); wait until rising_edge(clk); sf_ack <= '0';
+      wait_clean(6 ms, "section 17 (a) livelock removed, acknowledged,");
+      wait for 300 us;
+      assert self_fault = '0' report "FAIL: section 17 (a): flag back after the acknowledge" severity failure;
+
+      -- (b) back to back, test limit
+      wc0 := wr_commits;
+      storm_on <= '1';
+      inject(STORM_FRAME, STORM_WORD, STORM_MASK);
+      if self_fault /= '1' then wait until self_fault = '1' for 20 ms; end if;
+      s16_n := wr_commits - wc0;
+      assert self_fault = '1' and s16_n >= HS_TEST_G - 1 and s16_n <= HS_TEST_G + 1
+        report "FAIL: section 17 (b): back-to-back storm with the test limit: flag " & std_logic'image(self_fault)
+             & " after " & integer'image(s16_n) & " write-backs, expected " & integer'image(HS_TEST_G) severity failure;
+      report "PASS: section 17 (b) back-to-back storm, test limit: flag after " & integer'image(s16_n) & " write-backs";
+      storm_on <= '0';
+      sf_ack <= '1'; wait until rising_edge(clk); wait until rising_edge(clk); sf_ack <= '0';
+      wait_clean(6 ms, "section 17 (b) storm removed, acknowledged,");
+      wait for 300 us;
+
+      -- (c) production limit, one per sweep
+      hs_sel <= '0';
+      wait until rising_edge(clk);
+      wc0 := wr_commits;
+      storm2 <= '1';
+      inject(STORM_FRAME, STORM_WORD, STORM_MASK);
+      s16_t := now;
+      if self_fault /= '1' then wait until self_fault = '1' for 60 ms; end if;
+      s16_n := wr_commits - wc0;
+      assert self_fault = '1' and s16_n >= HIT_STORM_G - 1 and s16_n <= HIT_STORM_G + 1
+        report "FAIL: section 17 (c): one-per-sweep livelock at the production limit: flag " & std_logic'image(self_fault)
+             & " after " & integer'image(s16_n) & " write-backs in " & time'image(now - s16_t)
+             & ", expected " & integer'image(HIT_STORM_G) severity failure;
+      report "PASS: section 17 (c) one-per-sweep livelock, production limit: flag after " & integer'image(s16_n)
+           & " write-backs, " & time'image(now - s16_t);
+      storm2 <= '0';
+      sf_ack <= '1'; wait until rising_edge(clk); wait until rising_edge(clk); sf_ack <= '0';
+      wait_clean(6 ms, "section 17 (c) livelock removed, acknowledged,");
+      wait for 300 us;
+
+      -- (d) test limit, spaced corrections (as a JTAG campaign produces them)
+      hs_sel <= '1';
+      wc0 := wr_commits;
+      for k in 0 to HS_TEST_G + 3 loop
+        inject(1 + (k mod 30), 3 + (k mod 40), x"00000020");
+        wait_clean(6 ms, "section 17 (d) spaced correction");
+        wait for 200 us;                     -- clean sweeps between them
+      end loop;
+      assert self_fault = '0'
+        report "FAIL: section 17 (d): test limit flagged " & integer'image(wr_commits - wc0)
+             & " spaced corrections with clean sweeps between them" severity failure;
+      report "PASS: section 17 (d) test limit selected, " & integer'image(wr_commits - wc0)
+           & " spaced corrections (clean sweeps between): no flag";
+      hs_sel <= '0';
+    end if;
+
+    -- ==== section 18 (Rev. 1.20b): canary request refused behind a held grant
+    -- Silicon 2026-11-28 (campaign/2026-11-28_r120_fl step 5 (b), S5_04,
+    -- r120_test 0x401820 w82 b9, canary ON): the par-calc channel HOLDS the
+    -- ICAP grant, the pass frozen; the canary's request is never granted, times
+    -- out every canary_op_timeout (20 ms), drops for BACKOFF_C cycles and is
+    -- raised again. Rev. 1.20: inj restarted at every drop, scan and ep were
+    -- cleared by every request -> first fire only at abs (21.3 s), no
+    -- escalation in 60 s.
+    -- Two modes:
+    --   production timeout (the regression): the timers are taken near their
+    --     limits with the sim_wd_near / sim_wd_inj_near preloads at moments the
+    --     stimulus defines (request pending and refused);
+    --   scaled (-gWD_TIMEOUT_G=2684355 -gSECTION_G=18, evidence run): one
+    --     timeout = 2**28/100 cycles, so the bench canary's 200 us op timeout
+    --     is the silicon 20 ms on the same scale; NO preload, the real times
+    --     are compared with the board criteria (3.5 s first fire, 20 s
+    --     escalation).
+    --   (a) S5_04 itself: real scrubber_canary + sim_hang_grant: first fire,
+    --       count 1..WD_MAX_C, wd_unrecoverable at the next expiry
+    --   (b) injector GRANTED (port held: scan, ep paused) and its request
+    --       dropping every op timeout: the ACCUMULATED inj bound fires
+    --   (c) no false fire: healthy scan, canary on, injector sessions that add
+    --       up to more than the bound, completed sweeps between them
+    if sec(18) and WD_TIMEOUT_G > 60000 then
+      restart("section 18 (a): par-calc holds the grant, the canary's request refused and re-raised (S5_04)");
+      tb_can_en <= '1';
+      can_wait_pass(1, 3 ms, "section 18 (a) canary before the stall");
+      tb_hang_g <= '1';                      -- the stall: grant held, pass frozen
+      s18_t0 := now; s18_tp := now;
+      wait for 100 us;                       -- the group in flight (and a canary op holding the port) ends
+      wd_p0 := pass_count;
+      s18_d0 := inj_drops;
+      for i in 1 to WD_MAX_C + 1 loop
+        wd_f0 := core_live(2 downto 0);
+        if WD_PROD18 then
+          -- the canary's request pending and refused: scan / ep / abs near their limits
+          if not (core_live(25) = '1' and core_live(26) = '0') then
+            wait until core_live(25) = '1' and core_live(26) = '0' for 3 ms;
+          end if;
+          wait until rising_edge(clk);
+          assert core_live(25) = '1' and core_live(26) = '0'
+                 and core_live(21) = '1' and core_live(24) = '1'   -- arb_dbg: grant 001 (par-calc), granted
+            report "FAIL: section 18 (a): expiry " & integer'image(i)
+                 & ": no refused canary request pending behind the par-calc grant" severity failure;
+          wd_kick;
+          t_wd := now;
+          if i <= WD_MAX_C then
+            wd_wait_fire(900 us, wd_ok);     -- abs was preloaded 1 ms short: a fire before it is scan/ep/inj
+            assert wd_ok
+              report "FAIL: section 18 (a): expiry " & integer'image(i) & ": no fire within 900 us of the preload"
+                   & " (scan 200 us / ep 400 us left, abs 1 ms): the refused, re-raised canary request still"
+                   & " clears or holds the scan timer - first fire only at abs (silicon S5_04: 21.3 s)" severity failure;
+            assert (now - t_wd) > 150 us
+              report "FAIL: section 18 (a): fired " & time'image(now - t_wd) & " after the preload (200 us left)"
+              severity failure;
+          else
+            wait until wd_unrec = '1' for 900 us;
+          end if;
+        else
+          if i <= WD_MAX_C then
+            wd_wait_fire(2 * T18, wd_ok);
+            assert wd_ok
+              report "FAIL: section 18 (a) [scaled]: fire " & integer'image(i) & " did not come within 2 timeouts ("
+                   & time'image(2 * T18) & ") of the previous expiry" severity failure;
+          else
+            wait until wd_unrec = '1' for 2 * T18;
+          end if;
+          report "section 18 (a) [scaled]: expiry " & integer'image(i) & " at " & time'image(now - s18_t0)
+               & " after the stall (" & time'image(now - s18_tp) & " after the previous; silicon-equivalent x100: "
+               & time'image((now - s18_t0) * 100) & ")";
+          if i = 1 then
+            assert (now - s18_t0) <= T18_FIRE
+              report "FAIL: section 18 (a) [scaled]: first fire " & time'image(now - s18_t0) & " after the stall > "
+                   & time'image(T18_FIRE) & " (3.5 s on this scale)" severity failure;
+          end if;
+          assert (now - s18_tp) > (T18 * 9) / 10
+            report "FAIL: section 18 (a) [scaled]: expiry " & integer'image(i) & " only " & time'image(now - s18_tp)
+                 & " after the previous one (one timeout = " & time'image(T18) & ")" severity failure;
+          s18_tp := now;
+        end if;
+        if i <= WD_MAX_C then
+          wd_expected := wd_expected + 1;
+          wait for 2 us;
+          assert conv_integer(wd_dbg(3 downto 0)) = i and wd_unrec = '0'
+            report "FAIL: section 18 (a): after fire " & integer'image(i) & " the consecutive count is "
+                 & integer'image(conv_integer(wd_dbg(3 downto 0))) & ", wd_unrecoverable="
+                 & std_logic'image(wd_unrec) severity failure;
+        end if;
+      end loop;
+      assert wd_unrec = '1' and core_live(2 downto 0) = wd_f0
+        report "FAIL: section 18 (a): no escalation after " & integer'image(WD_MAX_C)
+             & " fires under the S5_04 stall: wd_unrecoverable=" & std_logic'image(wd_unrec) severity failure;
+      assert pass_count = wd_p0 report "section 18 (a): the stimulus let a sweep complete" severity failure;
+      assert inj_drops - s18_d0 >= 2
+        report "section 18 (a): the canary request did not drop and come back (" & integer'image(inj_drops - s18_d0)
+             & " drops) - not the S5_04 pattern" severity failure;
+      if WD_PROD18 then
+        report "PASS: section 18 (a) S5_04 stall (par-calc holds the grant, canary request refused, "
+             & integer'image(inj_drops - s18_d0) & " drops/re-raises): " & integer'image(WD_MAX_C)
+             & " fires, each within 900 us of a preload made while the request was pending, wd_unrecoverable at"
+             & " the next expiry, " & time'image(now - s18_t0) & " after the stall";
+      else
+        report "PASS: section 18 (a) [scaled] S5_04 stall: first fire within " & time'image(T18_FIRE)
+             & " (3.5 s), wd_unrecoverable " & time'image(now - s18_t0) & " after the stall (silicon-equivalent "
+             & time'image((now - s18_t0) * 100) & "; criterion 20 s), " & integer'image(inj_drops - s18_d0)
+             & " canary request drops/re-raises";
+        assert (now - s18_t0) <= T18_ESC
+          report "FAIL: section 18 (a) [scaled]: escalation " & time'image(now - s18_t0) & " after the stall > "
+               & time'image(T18_ESC) & " (20 s on this scale)" severity failure;
+      end if;
+      -- the stall bit goes away; the frozen pass needs one more reset (as on silicon)
+      tb_hang_g <= '0';
+      can_ack;
+      if WD_PROD18 then
+        wd_kick;
+        wd_wait_fire(1 ms, wd_ok);
+      else
+        wd_wait_fire(T18 + 1 ms, wd_ok);
+      end if;
+      if wd_ok then wd_expected := wd_expected + 1; end if;
+      wd_wait_sweep(5 ms, "section 18 (a) scan after the stall and the acknowledge");
+
+      restart("section 18 (b): injector granted, its request dropping every op timeout - inj accumulates");
+      tb_hang <= '1';                        -- par-calc starved: the injector gets the port
+      wait for 50 us;
+      wd_p0 := pass_count;
+      tb_inj_req <= '1';                     -- canary off: the AXI request goes straight to the injector
+      wait for 20 us;
+      assert core_live(26) = '1' report "section 18 (b): the injector was not granted" severity failure;
+      wd_f0 := core_live(2 downto 0);
+      s18_d0 := inj_drops;
+      if WD_PROD18 then
+        s18_per := 50 us;                    -- 4 drops inside the 200 us left
+        wd_inj_near <= '1'; wait until rising_edge(clk); wd_inj_near <= '0';
+      else
+        s18_per := CAN_OPT_C * 10 ns;        -- 200 us = silicon 20 ms on this scale
+      end if;
+      t_wd := now;
+      wd_ok := false;
+      if WD_PROD18 then s18_tp := 1 ms; else s18_tp := T18_FIRE + 1 ms; end if;   -- give-up time
+      while not wd_ok and (now - t_wd) < s18_tp loop
+        wd_wait_fire(s18_per - 10 us, wd_ok);
+        if not wd_ok then
+          tb_inj_req <= '0';                 -- dropped for ~BACKOFF_C cycles, raised again
+          wait for 10 us;
+          tb_inj_req <= '1';
+          wd_ok := core_live(2 downto 0) /= wd_f0;
+        end if;
+      end loop;
+      if WD_PROD18 then
+        assert wd_ok and (now - t_wd) < 600 us
+          report "FAIL: section 18 (b): injector granted, request dropped every " & time'image(s18_per)
+               & ": no fire " & time'image(now - t_wd) & " after the inj preload (200 us left, "
+               & integer'image(inj_drops - s18_d0) & " drops) - each drop restarts the injector bound"
+          severity failure;
+        assert (now - t_wd) > 150 us
+          report "FAIL: section 18 (b): fired " & time'image(now - t_wd) & " after the inj preload (200 us left)"
+          severity failure;
+      else
+        assert wd_ok and (now - t_wd) <= T18_FIRE
+          report "FAIL: section 18 (b) [scaled]: injector granted, request dropped every " & time'image(s18_per)
+               & ": no fire within " & time'image(T18_FIRE) & " (3.5 s) - each drop restarts the injector bound"
+          severity failure;
+      end if;
+      wd_expected := wd_expected + 1;
+      assert pass_count = wd_p0 report "section 18 (b): the stimulus let a sweep complete" severity failure;
+      report "PASS: section 18 (b) injector granted, request dropped every " & time'image(s18_per) & " ("
+           & integer'image(inj_drops - s18_d0) & " drops): accumulated inj fired " & time'image(now - t_wd)
+           & " after the start";
+      tb_inj_req <= '0'; tb_hang <= '0';
+      wd_wait_sweep(5 ms, "section 18 (b) scan after the fire");
+
+      restart("section 18 (c): healthy scan, canary on, injector sessions between sweeps - no fire");
+      tb_can_en <= '1';
+      can_wait_pass(1, 3 ms, "section 18 (c) canary running");
+      wd_f0 := core_live(2 downto 0);
+      s18_c0 := inj_cycles;
+      s18_p0 := pass_count;
+      s18_sw := 0;
+      if WD_PROD18 then
+        -- ONE preload of everything: inj 200 us short, scan 200 / ep 400 us, abs 1 ms;
+        -- then six 150 us sessions (900 us of injector time) with sweeps between
+        wd_kick;
+        wd_inj_near <= '1'; wait until rising_edge(clk); wd_inj_near <= '0';
+        for k in 1 to 6 loop
+          tb_inj_req <= '1'; wait for 150 us; tb_inj_req <= '0';
+          wd_wait_sweep(3 ms, "section 18 (c) sweep after a session"); s18_sw := s18_sw + 1;
+          wait for 50 us;
+        end loop;
+        assert inj_cycles - s18_c0 > 20000
+          report "section 18 (c): vacuous - only " & integer'image(inj_cycles - s18_c0)
+               & " injector cycles after the preload (20000 left)" severity failure;
+      else
+        -- 140 ms-equivalent sessions (twice a slow JTAG inject) every 200 ms-equivalent,
+        -- until the injector time adds up to 1.25 timeouts
+        while inj_cycles - s18_c0 < (WD_TIMEOUT_G / 4) * 5 loop
+          tb_inj_req <= '1'; wait for 1400 us; tb_inj_req <= '0';
+          wd_wait_sweep(3 ms, "section 18 (c) sweep after a session"); s18_sw := s18_sw + 1;
+          wait for 550 us;
+          assert core_live(2 downto 0) = wd_f0 report "FAIL: section 18 (c) [scaled]: false fire" severity failure;
+        end loop;
+      end if;
+      assert core_live(2 downto 0) = wd_f0 and wd_unrec = '0'
+        report "FAIL: section 18 (c): the watchdog fired on a healthy scan (canary on, "
+             & integer'image(inj_cycles - s18_c0) & " injector cycles in " & integer'image(s18_sw)
+             & " sessions, completed sweeps between them)" severity failure;
+      report "PASS: section 18 (c) healthy scan, canary on: " & integer'image(s18_sw) & " injector sessions, "
+           & integer'image(inj_cycles - s18_c0) & " injector request/grant cycles in total (bound left "
+           & "after the preload: 20000 / scaled: " & integer'image(WD_TIMEOUT_G) & "), sweeps between them: no fire";
+      tb_can_en <= '0';
+      can_wait_idle;
     end if;
 
     -- ==== summary ===========================================================

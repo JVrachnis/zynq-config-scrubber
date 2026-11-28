@@ -1,0 +1,51 @@
+/home/jvra/Unipi/fpgaMaster-r120c/campaign/2026-11-28_r120c_fl/lists/campaign_vectors_r120c_test.tcl: recorded aa173e2f23d73f08 computed aa173e2f23d73f08 -> OK
+S0 OK r120c_test bit=59fedbcfe902674f msk=6ea6b772d1e10b40 PASS golden parity RAMB18 = 48
+/home/jvra/Unipi/fpgaMaster-r120c/campaign/2026-11-28_r120c_fl/lists/campaign_vectors_r120c_prod.tcl: recorded 3df78051ca147f48 computed 3df78051ca147f48 -> OK
+S0 OK r120c_prod bit=bc274d9d09986bf1 msk=77642fa621b5f2b3 PASS golden parity RAMB18 = 48
+/home/jvra/Unipi/fpgaMaster-r120c/campaign/2026-11-28_r120c_fl/lists/campaign_vectors_r120c_s4g64.tcl: recorded 89ebbd66a6d3ec02 computed 89ebbd66a6d3ec02 -> OK
+S0 OK r120c_s4g64 bit=651bc6bd123518d3 msk=9d2d4445ebbecb86 PASS golden parity RAMB18 = 96
+S0 OK selfupset list
+S1 start 12:15:38  12:15:38 up 13:47,  1 user,  load average: 0.58, 0.99, 0.98
+S1_01 rc=0 12:17:33
+vs bitstream under .msk: 0 differing bits in 0 frames
+EXPECT OK: diff is exactly the 0 expected word(s)
+rb_compare rc=0
+S1_02 rc=0 12:17:56
+S1_03 rc=0 12:20:12
+S1_04 rc=0 12:20:48
+S1_05 rc=0 12:22:41
+S1_06 rc=0 12:22:53
+S1_DONE 12:22:53  12:22:53 up 13:55,  1 user,  load average: 1.84, 1.69, 1.31
+S2_01 rc=0 12:30:44  12:30:44 up 14:03,  1 user,  load average: 2.03, 1.41, 1.26
+vs bitstream under .msk: 0 differing bits in 0 frames
+EXPECT OK: diff is exactly the 0 expected word(s)
+rb_compare rc=0
+S2_02 rc=0 12:31:02
+S2_03 rc=0 12:38:51  12:38:51 up 14:11,  1 user,  load average: 1.47, 1.48, 1.36
+S2_DONE 12:38:51
+rb_event_cycle rc=0
+vs bitstream under .msk: 0 differing bits in 0 frames
+EXPECT OK: diff is exactly the 0 expected word(s)
+rb_compare rc=0
+S3_01 rc=0 12:44:27  12:44:27 up 14:16,  1 user,  load average: 1.69, 1.55, 1.42
+S3_DONE 12:44:27
+rb_event_cycle rc=0
+vs bitstream under .msk: 0 differing bits in 0 frames
+EXPECT OK: diff is exactly the 0 expected word(s)
+rb_compare rc=0
+S4_01 rc=0 12:51:50  12:51:50 up 14:24,  1 user,  load average: 2.06, 1.93, 1.69
+rb_event_cycle rc=0
+vs bitstream under .msk: 0 differing bits in 0 frames
+EXPECT OK: diff is exactly the 0 expected word(s)
+rb_compare rc=0
+S4_02 rc=0 12:53:29  12:53:29 up 14:25,  1 user,  load average: 1.62, 1.77, 1.65
+S4_DONE 12:53:29
+S5_01 rc=0 12:54:17
+S5_02 rc=0 13:04:29
+S5_03a rc=0
+vs bitstream under .msk: 0 differing bits in 0 frames
+EXPECT OK: diff is exactly the 0 expected word(s)
+rb_compare rc=0
+S5_03 rc=0 13:04:52
+S5_DONE 13:04:52
+S1CHAIN_DONE 13:04:52

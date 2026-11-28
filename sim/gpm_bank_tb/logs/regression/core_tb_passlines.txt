@@ -1,0 +1,8 @@
+core_tb_S2_G64_geom0.log: core_tb.vhd:2921:5:@217048365ns:(report note): AUDIT: 454 write-backs; 0 made a frame worse (0 of them in 0 XFAIL check(s)); 0 changed nothing; XPASS: 0
+core_tb_S2_G64_geom0.log: core_tb.vhd:2935:7:@217048365ns:(report note): ==== CORE CLOSED-LOOP TB: ALL CHECKS PASSED ====
+core_tb_S4_G64_geom0.log: core_tb.vhd:2921:5:@217174585ns:(report note): AUDIT: 460 write-backs; 0 made a frame worse (0 of them in 0 XFAIL check(s)); 0 changed nothing; XPASS: 0
+core_tb_S4_G64_geom0.log: core_tb.vhd:2935:7:@217174585ns:(report note): ==== CORE CLOSED-LOOP TB: ALL CHECKS PASSED ====
+core_tb_S2_G64_geom1.log: core_tb.vhd:2921:5:@229571785ns:(report note): AUDIT: 459 write-backs; 0 made a frame worse (0 of them in 0 XFAIL check(s)); 0 changed nothing; XPASS: 0
+core_tb_S2_G64_geom1.log: core_tb.vhd:2935:7:@229571785ns:(report note): ==== CORE CLOSED-LOOP TB: ALL CHECKS PASSED ====
+core_tb_S4_G64_geom1.log: core_tb.vhd:2921:5:@229684975ns:(report note): AUDIT: 467 write-backs; 0 made a frame worse (0 of them in 0 XFAIL check(s)); 0 changed nothing; XPASS: 0
+core_tb_S4_G64_geom1.log: core_tb.vhd:2935:7:@229684975ns:(report note): ==== CORE CLOSED-LOOP TB: ALL CHECKS PASSED ====

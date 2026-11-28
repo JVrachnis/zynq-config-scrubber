@@ -18,6 +18,7 @@ use ieee.std_logic_1164.all;
 use ieee.std_logic_unsigned.all;
 use ieee.std_logic_arith.conv_std_logic_vector;
 use work.log2_pkg.all;
+use work.pchk_mem_pkg.byte_parity;   -- Rev. 1.20c: one write-parity generator, one read check
 
 entity golden_parity_mem is
    generic
@@ -70,10 +71,24 @@ constant mem_addr_width_c    : integer := log2(words_per_frame*frames_per_mem);
 signal mem_wr_addr           : std_logic_vector(mem_addr_width_c-1 downto 0) := (others => '0');
 signal mem_rd_addr           : std_logic_vector(mem_addr_width_c-1 downto 0) := (others => '0');
 signal mem_wr_data           : std_logic_vector(bits_per_word-1 downto 0) := (others => '0');
--- 2026 hardening: element widened by 1 - bit(bits_per_word) carries the
--- pchk_dualportmem parity-error flag alongside the data through the read pipe.
-type mem_rd_data_t           is array ((groups_per_row-1)/frames_per_mem downto 0) of std_logic_vector(bits_per_word downto 0);
-signal mem_rd_data           : mem_rd_data_t;
+-- Rev. 1.20c: byte parity of mem_wr_data, computed once for all banks (ext_par).
+constant par_bits_c          : integer := bits_per_word/8;
+constant store_width_c       : integer := bits_per_word + par_bits_c;
+signal mem_wr_par            : std_logic_vector(par_bits_c-1 downto 0) := (others => '0');
+-- Rev. 1.20c: Vivado 2025.2 replicated this register once per bank (48 x 36 FF in the
+-- S2 flat-mux trial, no message); DONT_TOUCH keeps one copy feeding all banks.
+attribute DONT_TOUCH         : string;
+attribute DONT_TOUCH of mem_wr_data : signal is "TRUE";
+attribute DONT_TOUCH of mem_wr_par  : signal is "TRUE";
+-- Rev. 1.20c: each bank element carries the RAW stored word (32 data + 4 byte
+-- parity bits). The parity is checked ONCE, after the bank multiplexer (stage 5),
+-- instead of in each of the 2*S*12 banks (2026 hardening carried a per-bank perr
+-- flag here). Same detection: the selected word is checked against its own
+-- stored parity, aligned with the same read.
+type mem_rd_data_t           is array ((groups_per_row-1)/frames_per_mem downto 0) of std_logic_vector(store_width_c-1 downto 0);
+-- Rev. 1.20c (AREA.md B2): the stage-4 register holds the ONE selected word
+-- (36 bits) instead of every bank of the selected set (12 x 33 bits).
+signal mem_rd_word           : std_logic_vector(store_width_c-1 downto 0) := (others => '0');
 type top_mem_rd_data_t       is array (top_rows-1 downto 0) of mem_rd_data_t;
 type bot_mem_rd_data_t       is array (bot_rows-1 downto 0) of mem_rd_data_t;
 type sub_top_mem_rd_data_t   is array (subgroups_per_group-1 downto 0) of top_mem_rd_data_t;
@@ -99,7 +114,7 @@ signal col_rd_addr           : std_logic_vector(log2(cols_per_row)-1 downto log2
 signal col_wr_addr_offset    : natural range 0 to frames_per_mem-1 := 0;
 signal col_rd_addr_offset    : natural range 0 to frames_per_mem-1 := 0;
 signal col_mem_wr_sel        : natural range 0 to (groups_per_row-1)/frames_per_mem := 0;
-type col_mem_rd_sel_t        is array (3 downto 0) of natural range 0 to (groups_per_row-1)/frames_per_mem;
+type col_mem_rd_sel_t        is array (2 downto 0) of natural range 0 to (groups_per_row-1)/frames_per_mem;  -- Rev. 1.20c: used up to stage 4
 signal col_mem_rd_sel        : col_mem_rd_sel_t;
 
 signal top_row_wr_addr       : std_logic_vector(log2(top_rows)-1 downto 0);
@@ -115,6 +130,47 @@ signal bot_mem_rd_sel        : bot_mem_rd_sel_t;
 signal bot_wr_sel            : std_logic;
 signal bot_rd_sel            : std_logic_vector(2 downto 0);
 
+-- Rev. 1.20b (BANK.md): column -> (bank, offset) as elaboration-time tables.
+-- Vivado 2025.2 sized the run-time quotient conv_integer(col)/frames_per_mem
+-- (6-bit column / 5) as 3 bits instead of 4, so bank = (col/5) mod 8: banks
+-- 8..11 were never written and were pruned, and columns 40..55 aliased onto
+-- the banks of columns 0..15 (8 of 12 banks per set in every build since the
+-- golden store existed). GHDL simulated the RTL correctly, which is why no
+-- bench saw it. A constant ROM indexed by the column has no divider to size.
+-- Codes past the last bank (columns 60..63, outside the device and refused by
+-- the scan filter) are clamped to the last slot of the last bank so the table
+-- stays inside the select range; columns 0..59 map exactly as c/5, c mod 5.
+constant col_codes_c         : integer := 2**(log2(cols_per_row)-log2(cols_per_group));
+constant last_bank_c         : integer := (groups_per_row-1)/frames_per_mem;
+type col_map_t               is array (0 to col_codes_c-1) of natural;
+function col_bank_f return col_map_t is
+  variable m : col_map_t;
+begin
+  for c in 0 to col_codes_c-1 loop
+    if c / frames_per_mem <= last_bank_c then m(c) := c / frames_per_mem;
+    else m(c) := last_bank_c; end if;
+  end loop;
+  return m;
+end function;
+function col_offset_f return col_map_t is
+  variable m : col_map_t;
+begin
+  for c in 0 to col_codes_c-1 loop
+    if c / frames_per_mem <= last_bank_c then m(c) := c mod frames_per_mem;
+    else m(c) := frames_per_mem-1; end if;
+  end loop;
+  return m;
+end function;
+constant col_bank_c          : col_map_t := col_bank_f;
+constant col_offset_c        : col_map_t := col_offset_f;
+
+-- Rev. 1.20c: flat read index {set, bank} for the > 4-set multiplexer (stage 4).
+constant nsets_c             : integer := subgroups_per_group*(top_rows+bot_rows);
+constant bpad_c              : integer := 2**log2(last_bank_c+1);
+type flat_rd_t               is array (0 to nsets_c*bpad_c-1) of std_logic_vector(store_width_c-1 downto 0);
+signal flat_rd               : flat_rd_t;
+type set_rd_sel_t            is array (2 downto 0) of natural range 0 to nsets_c-1;
+signal set_rd_sel            : set_rd_sel_t := (others => 0);
 signal sub_wr_sel            : natural range 0 to subgroups_per_group-1 := 0;
 type sub_rd_sel_t            is array (2 downto 0) of natural range 0 to subgroups_per_group-1;
 signal sub_rd_sel            : sub_rd_sel_t;
@@ -158,6 +214,7 @@ control_write_p:
           bot_mem_wr_sel       <= 0;
           sub_wr_sel           <= 0;
           mem_wr_data          <= (others => '0');
+          mem_wr_par           <= (others => '0');
           mem_wr_addr          <= (others => '0');
           sub_top_mem_write    <= (others => (others => (others => '0')));
           sub_bot_mem_write    <= (others => (others => (others => '0')));
@@ -171,9 +228,9 @@ control_write_p:
           new_frame_write_d    <= new_frame_write;
           -- The col_wr_addr_offset is the frame pointer into each memory according to the column address
           -- given that each memory includes "frames_per_mem" frames.
-          col_wr_addr_offset   <= conv_integer(col_wr_addr) mod frames_per_mem;
+          col_wr_addr_offset   <= col_offset_c(conv_integer(col_wr_addr));   -- Rev. 1.20b: table, see col_bank_c
           -- The col_mem_wr_sel indicates the memory selection according to the rest column address 
-          col_mem_wr_sel       <= conv_integer(col_wr_addr) / frames_per_mem;
+          col_mem_wr_sel       <= col_bank_c(conv_integer(col_wr_addr));     -- Rev. 1.20b: table, see col_bank_c
           -- The top_mem_wr_sel indicates the memory selection according to the top row address 
           top_mem_wr_sel       <= conv_integer(top_row_wr_addr);
           -- The bot_mem_wr_sel indicates the memory selection according to the bot row address 
@@ -188,6 +245,7 @@ control_write_p:
           -- 2nd pipeline stage
           ---------------------------------------------------------------------
           mem_wr_data          <= word_wr_data_d;
+          mem_wr_par           <= byte_parity(word_wr_data_d);   -- Rev. 1.20c: once, not per bank
           -- The mem_wr_addr is the address of each memory. It is initialized
           -- according to the col_wr_addr_offset at the first cycle of the transfer 
           -- and it is incremented by 1 during the rest cycles of the transfer 
@@ -261,9 +319,10 @@ control_read_p:
           top_mem_rd_sel       <= (others => 0);
           bot_mem_rd_sel       <= (others => 0);
           sub_rd_sel           <= (others => 0);
+          set_rd_sel           <= (others => 0);
           bot_rd_sel           <= (others => '0');
           mem_rd_addr          <= (others => '0');
-          mem_rd_data          <= (others => (others => '0'));
+          mem_rd_word          <= (others => '0');
           word_rd_valid        <= '0';
           word_rd_data         <= (others => '0');
         else
@@ -275,9 +334,9 @@ control_read_p:
           new_frame_read_d     <= new_frame_read;
           -- The col_rd_addr_offset is the frame pointer into each memory according to the column address
           -- given that each memory includes "frames_per_mem" frames.
-          col_rd_addr_offset   <= conv_integer(col_rd_addr) mod frames_per_mem;
+          col_rd_addr_offset   <= col_offset_c(conv_integer(col_rd_addr));   -- Rev. 1.20b: table, see col_bank_c
           -- The col_mem_rd_sel indicates the memory selection according to the rest column address 
-          col_mem_rd_sel(0)    <= conv_integer(col_rd_addr) / frames_per_mem;
+          col_mem_rd_sel(0)    <= col_bank_c(conv_integer(col_rd_addr));     -- Rev. 1.20b: table, see col_bank_c
           -- The top_mem_rd_sel indicates the memory selection according to the top row address 
           top_mem_rd_sel(0)    <= conv_integer(top_row_rd_addr);
           -- The bot_mem_rd_sel indicates the memory selection according to the bot row address 
@@ -286,6 +345,11 @@ control_read_p:
           bot_rd_sel(0)        <= group_rd_addr(top_bot_bit_c);
           -- The sub_rd_sel indicates the memory selection according to the subgroup address 
           sub_rd_sel(0)        <= conv_integer(subgroup_rd_addr);
+          if group_rd_addr(top_bot_bit_c) = '1' then
+            set_rd_sel(0)      <= conv_integer(subgroup_rd_addr)*(top_rows+bot_rows) + top_rows + conv_integer(bot_row_rd_addr);
+          else
+            set_rd_sel(0)      <= conv_integer(subgroup_rd_addr)*(top_rows+bot_rows) + conv_integer(top_row_rd_addr);
+          end if;
 
 
           ---------------------------------------------------------------------
@@ -297,6 +361,7 @@ control_read_p:
           bot_mem_rd_sel(1)    <= bot_mem_rd_sel(0);
           bot_rd_sel(1)        <= bot_rd_sel(0);
           sub_rd_sel(1)        <= sub_rd_sel(0);
+          set_rd_sel(1)        <= set_rd_sel(0);
           -- The mem_rd_addr is the address of each memory. It is initialized
           -- according to the col_rd_addr_offset at the first cycle of the transfer 
           -- and it is incremented by 1 during the rest cycles of the transfer 
@@ -331,19 +396,30 @@ control_read_p:
           bot_mem_rd_sel(2)    <= bot_mem_rd_sel(1);
           bot_rd_sel(2)        <= bot_rd_sel(1);
           sub_rd_sel(2)        <= sub_rd_sel(1);
+          set_rd_sel(2)        <= set_rd_sel(1);
 
 
           -------------------------------------------------------------------
           -- 4th pipeline stage
           -------------------------------------------------------------------
           word_read_d(3)       <= word_read_d(2);
-          col_mem_rd_sel(3)    <= col_mem_rd_sel(2);
-          -- The mem_rd_data retains an intermediate stage of the memories output, 
-          -- one data for each column, by multiplexing the memories output.
-          if bot_rd_sel(2) = '1' then
-            mem_rd_data        <= sub_bot_mem_rd_data(sub_rd_sel(2))(bot_mem_rd_sel(2));
+          -- Rev. 1.20c (AREA.md B2): the whole bank selection - set (subgroup,
+          -- half, row) AND bank within the set - is resolved here, and only the
+          -- selected 36-bit stored word is registered (was: all 12 banks of the
+          -- set, 12 x 33 FF, with the bank chosen in stage 5). Same selects, same
+          -- cycle, same word: stage 5 sees exactly what it saw before.
+          -- The multiplexer is written in the form Vivado 2025.2 maps best for the
+          -- number of sets (OOC synthesis of this module, Rev. 1.20c README section 2):
+          -- <= 4 sets (S2): set first, then bank (605 LUT vs 710 for the flat form);
+          -- >  4 sets (S4): one flat index {set, bank} padded to a power of two, which
+          -- Vivado maps onto LUT6 + MUXF7/F8 (1410 LUT vs 2231 for the nested form,
+          -- where it used no MUXF). Both select the same word in the same cycle.
+          if nsets_c > 4 then
+            mem_rd_word        <= flat_rd(set_rd_sel(2)*bpad_c + col_mem_rd_sel(2));
+          elsif bot_rd_sel(2) = '1' then
+            mem_rd_word        <= sub_bot_mem_rd_data(sub_rd_sel(2))(bot_mem_rd_sel(2))(col_mem_rd_sel(2));
           else
-            mem_rd_data        <= sub_top_mem_rd_data(sub_rd_sel(2))(top_mem_rd_sel(2));
+            mem_rd_word        <= sub_top_mem_rd_data(sub_rd_sel(2))(top_mem_rd_sel(2))(col_mem_rd_sel(2));
           end if;
 
 
@@ -351,8 +427,15 @@ control_read_p:
           -- 5th pipeline stage
           -------------------------------------------------------------------
           -- This is the last pipeline stage which outputs data. 
-          word_rd_data         <= mem_rd_data(col_mem_rd_sel(3))(bits_per_word-1 downto 0);
-          word_rd_perr         <= mem_rd_data(col_mem_rd_sel(3))(bits_per_word) and word_read_d(3);
+          word_rd_data         <= mem_rd_word(bits_per_word-1 downto 0);
+          -- Rev. 1.20c: the byte-parity check of the selected word (formerly one
+          -- check per bank inside pchk_dualportmem, carried here as bit 32).
+          if parity_check_en and
+             mem_rd_word(store_width_c-1 downto bits_per_word) /= byte_parity(mem_rd_word(bits_per_word-1 downto 0)) then
+            word_rd_perr       <= word_read_d(3);
+          else
+            word_rd_perr       <= '0';
+          end if;
           -- An output signal is also asserted to indicate that the output data is valid.
           word_rd_valid        <= word_read_d(3);
 
@@ -370,6 +453,19 @@ control_read_p:
 -- c) The number of memories for top/bot are equal to the number of rows per top/bot.
 -- d) The number of memories per subgroup are equal to the number of subgroups per group.
 
+flat_p: process(sub_top_mem_rd_data, sub_bot_mem_rd_data)
+  variable f : flat_rd_t;
+begin
+  f := (others => (others => '0'));
+  for s in 0 to subgroups_per_group-1 loop
+    for j in 0 to last_bank_c loop
+      for i in 0 to top_rows-1 loop f((s*(top_rows+bot_rows)+i)*bpad_c + j) := sub_top_mem_rd_data(s)(i)(j); end loop;
+      for i in 0 to bot_rows-1 loop f((s*(top_rows+bot_rows)+top_rows+i)*bpad_c + j) := sub_bot_mem_rd_data(s)(i)(j); end loop;
+    end loop;
+  end loop;
+  flat_rd <= f;
+end process;
+
 subgroup_mems_g: for s in 0 to subgroups_per_group-1 generate
   top_mems_g: for i in 0 to top_rows-1 generate
     row_mems_g: for j in 0 to (groups_per_row-1)/frames_per_mem generate
@@ -378,7 +474,8 @@ subgroup_mems_g: for s in 0 to subgroups_per_group-1 generate
            (
            check_en    => parity_check_en,
            addr_width  => mem_addr_width_c,
-           data_width  => bits_per_word
+           data_width  => bits_per_word,
+           ext_par     => true                -- Rev. 1.20c: parity generated once (mem_wr_par)
            )
          port map
            (
@@ -386,10 +483,12 @@ subgroup_mems_g: for s in 0 to subgroups_per_group-1 generate
            wr_en       => sub_top_mem_write(s)(i)(j),
            wr_addr     => mem_wr_addr,
            data_in     => mem_wr_data,
+           par_in      => mem_wr_par,
            rd_en       => '1',
            rd_addr     => mem_rd_addr,
            data_out    => sub_top_mem_rd_data(s)(i)(j)(bits_per_word-1 downto 0),
-           perr        => sub_top_mem_rd_data(s)(i)(j)(bits_per_word),
+           par_out     => sub_top_mem_rd_data(s)(i)(j)(store_width_c-1 downto bits_per_word),
+           perr        => open,               -- Rev. 1.20c: checked once after the mux (stage 5)
            sim_corrupt_pulse => sim_corrupt_pulse,
            sim_corrupt_addr  => sim_corrupt_addr,
            sim_corrupt_mask  => sim_corrupt_mask
@@ -405,7 +504,8 @@ subgroup_mems_g: for s in 0 to subgroups_per_group-1 generate
            (
            check_en    => parity_check_en,
            addr_width  => mem_addr_width_c,
-           data_width  => bits_per_word
+           data_width  => bits_per_word,
+           ext_par     => true                -- Rev. 1.20c: parity generated once (mem_wr_par)
            )
          port map
            (
@@ -413,10 +513,12 @@ subgroup_mems_g: for s in 0 to subgroups_per_group-1 generate
            wr_en       => sub_bot_mem_write(s)(i)(j),
            wr_addr     => mem_wr_addr,
            data_in     => mem_wr_data,
+           par_in      => mem_wr_par,
            rd_en       => '1',
            rd_addr     => mem_rd_addr,
            data_out    => sub_bot_mem_rd_data(s)(i)(j)(bits_per_word-1 downto 0),
-           perr        => sub_bot_mem_rd_data(s)(i)(j)(bits_per_word),
+           par_out     => sub_bot_mem_rd_data(s)(i)(j)(store_width_c-1 downto bits_per_word),
+           perr        => open,               -- Rev. 1.20c: checked once after the mux (stage 5)
            sim_corrupt_pulse => sim_corrupt_pulse,
            sim_corrupt_addr  => sim_corrupt_addr,
            sim_corrupt_mask  => sim_corrupt_mask

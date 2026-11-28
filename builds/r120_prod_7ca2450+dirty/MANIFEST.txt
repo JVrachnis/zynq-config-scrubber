@@ -1,0 +1,17 @@
+name: r120_prod
+revision: 7ca2450+dirty   (repo /home/jvra/Unipi/fpgaMaster-r120, branch fix/r120)
+archived: 2026-11-27 11:58:05   bitstream mtime: 2026-11-27 11:57:02
+tool: vivado v2025.2 (64-bit)
+bit_payload_sha256: c3f4ab48350a37ad9fa8efb04334514cf534500c60be29f5acd398a71e642568
+maps: ok (payload identical to r120_prod.bit)
+wns: 0.904
+files:
+  6fe71875a4bc34d095615e8742def7c6e52f6ec12865cccf1363b25932ca3116  r120_prod.bit
+  07788392d16cf0198ae57b1874763565058b67fc95eaac599ed9f3e341fa6d81  r120_prod.ebd.xz
+  701234cd4b5dd49dc1e1c60cb0aca2a5061eb04149a77baa6c35470014277b7c  r120_prod.ll.xz
+  1d2d6499d06f9205193dacffb9de6e0fc1d859247390160503904ace3f5ef85c  r120_prod_maps.log
+  95b3a7d3055fd160d3e88022adb3e29916f4db6753f04419b4f1a57e1fce8613  r120_prod.msk
+  216376e7441ef8fdfde23d2cc0e0d0e8e8b2a0d216dafd43caa02249a659ca2c  r120_prod_routed.dcp
+  1bfbca5ef67f37f3c7cf011095f2ce8ea90497cbd5891d264bd8a3df3fe5733c  rtl.diff
+  edefd193c3b607485055dc6cd721cf1adf1eb373882e8f1ea3b6858dd6932a72  timing_summary.rpt
+  2c8e1bf41f3389cb17ca9633a2dbfdd2a3c496411b20ae08cdcfc75aab9bd64e  utilization.rpt

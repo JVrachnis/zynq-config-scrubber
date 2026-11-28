@@ -114,7 +114,10 @@ Rev. & Date & Summary \\ \midrule\endhead
 1.18 & 2026-11-25 & \textbf{Watchdog hardened}: progress on the rising edge of pass-done, injector hold-off bounded by a 21.5\,s absolute limit, escalation after 3 fires without a completed sweep to a sticky \reg{wd\_unrecoverable} (CAPFLAGS bit 14, acknowledge CTRL bit 14), state triplicated with voters. New wrapper pin HEARTBEAT (one toggle per completed sweep); SELF\_FAULT $=$ hit storm OR \reg{wd\_unrecoverable}; sweep count in CAPFLAGS[18:15]. First watchdog fires on silicon. Cost $+$172--192 LUT, $+$259--271 FF. \\
 1.18e & 2026-11-25 & Block design only: HEARTBEAT and SELF\_FAULT to the PS on EMIO GPIO inputs 0 and 1; SELF\_FAULT also on \reg{IRQ\_F2P[0]} (interrupt ID 61); HEARTBEAT also clocks TTC0. Pass period measured from the pin: 3.40--3.42\,ms. SELF\_FAULT rose in the same poll as CAPFLAGS bit 14. \\
 1.19 & 2026-11-26 & Rev.~1.19 and 1.19d.  \textbf{Fabric canary} (CTRL bits 15--17, pages at \reg{0x1C}): plants one known bit about once per second through the injector; two consecutive misses raise SELF\_FAULT. \textbf{Watchdog armed on enable}: timers held until the first \reg{icap\_ready} after configuration (boot test 3/3 without a fire). 1.19d removes a silicon false alarm of the 1.19 canary. 4{,}725 / 4{,}701 / 5{,}488 LUT (test / prod / S4G64); prod WNS $+0.055$\,ns. \\
-1.19d & 2026-11-27 & This document revision. Record run of 26--27 November on Rev.~1.19d: 8 of 8 steps, every JTAG readback after a test block 0 differing bits; list B 172/172 [97.9, 100\,\%]; replay 295 of 300 corrected (the 3 failures predicted); soak 31{,}027 injections over 13.6\,h, all corrected; self-upset 25/299 fatal, pins caught 25/25 [86, 100\,\%]. New: feature summary (Section~\ref{sec:features}) and a reference section for every Rev.~1.17--1.19d addition (Section~\ref{sec:new}); register map, resources, validation and limits rewritten; ``watchdog bench only'' and ``hit-storm not in this RTL'' replaced. Follow-up of 27 November added: S4G64 on silicon, the watchdog blind spot explained, the hit-storm burst test, the offline adjudications, the replay model on Rev.~1.19d and the re-placed prod build. Board session of 27 November afternoon added: the bare-metal PS supervisor on silicon (Section~\ref{sec:pssup}) and list~A on the re-placed prod build (172/172, WNS $+0.267$\,ns). Design and RTL by J.~Vrachnis; the coding scheme was published by Vlagkoulis et al. \\
+1.19d & 2026-11-27 & Record run of 26--27 November on Rev.~1.19d: 8 of 8 steps, every JTAG readback after a test block 0 differing bits; list B 172/172 [97.9, 100\,\%]; replay 295 of 300 corrected (the 3 failures predicted); soak 31{,}027 injections over 13.6\,h, all corrected; self-upset 25/299 fatal, pins caught 25/25 [86, 100\,\%]. New: feature summary (Section~\ref{sec:features}) and a reference section for every Rev.~1.17--1.19d addition (Section~\ref{sec:new}); register map, resources, validation and limits rewritten; ``watchdog bench only'' and ``hit-storm not in this RTL'' replaced. Follow-up of 27 November added: S4G64 on silicon, the watchdog blind spot explained, the hit-storm burst test, the offline adjudications, the replay model on Rev.~1.19d and the re-placed prod build. Board session of 27 November afternoon added: the bare-metal PS supervisor on silicon (Section~\ref{sec:pssup}) and list~A on the re-placed prod build (172/172, WNS $+0.267$\,ns). Design and RTL by J.~Vrachnis; the coding scheme was published by Vlagkoulis et al. \\
+1.20 & 2026-11-28 & This document revision. The record build stays Rev.~1.19d. \textbf{Rev.~1.20}: watchdog absolute timer cleared only by a completed sweep, a per-replica injector timer (2.68\,s), fire count forgiven after 15 sweeps ($+$99 FF); hit-storm counting rule kept, test limit 16 selected by CTRL bit 18 in test builds. \textbf{Rev.~1.20b}: injector timer accumulates, scan and episode timers pause under the injector grant (0 FF). Silicon (Section~\ref{sec:rev120val}): list~A 172/172 on test and prod of both; canary-on blind-spot stall first fire 2.51--2.55\,s and escalation 10.6\,s on 1.20b (21.3\,s / $\approx$66\,s on 1.20, 38.3\,s / never on 1.19d); hit-storm flag 3/3 with the test limit, 0 wrong writes. \textbf{Golden-parity bank defect} found and fixed (Section~\ref{sec:gpmbank}): Vivado built 8 of 12 banks per set in every build since Rev.~1.17; latent on the xc7z010, silent elsewhere; fix in Rev.~1.20c. Area breakdown and lean-prod candidates summarised (Section~\ref{sec:build}). \\
+1.20c & 2026-11-28 & \textbf{Rev.~1.20c} $=$ Rev.~1.20b $+$ golden-parity bank fix (constant tables, 12 banks per set) $+$ slimmed golden read path (selection resolved in stage 4, one 36-bit word registered, one parity check instead of 48/96; latency 5 unchanged; lockstep equivalence 0 mismatching cycles in 400k at $S=2$ and $S=4$) $+$ \reg{DONT\_TOUCH} on the shared write-data register $+$ post-synthesis bank guard \texttt{gpm\_guard.tcl} with self-test. Regression identical to 1.20b. Builds: prod 4{,}758 LUT / 4{,}049 FF / 55 RAMB18, WNS $+0.284$\,ns; test 4{,}803 / 4{,}121, $+0.357$\,ns; S4G64 5{,}742 / 4{,}384 / 105 of 120 RAMB18, $+0.429$\,ns; guard PASS 48/48/96. First light 28 November, 9/9 steps PASS (Section~\ref{sec:rev120val}). Vivado quotient-width defect isolated in a 72-line reproduction (Section~\ref{sec:vivdiv}). A 20\,h record run on Rev.~1.20c started on 28 November; its results will be added. The record build stays Rev.~1.19d until it completes. % AWAIT-R120C-RUN: Rev. 1.20c 20 h record run (started 2026-11-28); record build Rev. 1.19d until then
+\\
 \bottomrule
 \end{longtable}}
 
@@ -175,7 +178,7 @@ directly.
 \end{keybox}
 
 \begin{keybox}[colframe=Warn]
-\textbf{Status as of 2026-11-27 (Rev.~1.19d) --- read before relying on any figure below.}
+\textbf{Status as of 2026-11-28 (record build Rev.~1.19d; Rev.~1.20c on silicon, its 20\,h record run in progress) --- read before relying on any figure below.}
 \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
   \item \textbf{What is measured.} Every silicon result is fault injection through the on-chip AXI
   injector on one Zybo Z7-10, adjudicated by whole-device JTAG readback against the bitstream; none is
@@ -189,9 +192,10 @@ directly.
   failures are of this kind (Section~\ref{sec:limits}).
   \item \textbf{Self-protection.} 25 of 299 upsets of essential bits of the design were fatal
   (8.4\,\%); the two PS-facing pins flagged 25/25 (95\,\% interval 86--100\,\%), with 0 false alarms
-  in 200 control and sham trials. For one stalling bit (\reg{0x40169C} w78 b4) the canary's port
-  request and a pass-done edge at its grant stretch the watchdog's absolute bound to 38\,s and block
-  its escalation; the pins still report the hang (fix in progress, Rev.~1.20). Recovery is on-chip:
+  in 200 control and sham trials. On Rev.~1.19d one stalling bit (\reg{0x40169C} w78 b4) stretched the
+  watchdog's bound to 38\,s and blocked its escalation with the canary on (the pins still reported
+  it); Rev.~1.20b closes this blind spot on silicon: first fire 2.51--2.55\,s, escalation 10.6\,s,
+  canary on and off alike (Section~\ref{sec:rev120val}). Recovery is on-chip:
   the bare-metal PS supervisor re-loaded the PL through the PCAP after every fatal upset it saw,
   4/4 in a 70-trial block plus 2 targeted (463--477\,ms), with 0 false actions and 0 host
   re-programs (small $n$: 6/6, 95\,\% interval 54--100\,\%; Section~\ref{sec:pssup}).
@@ -209,11 +213,21 @@ directly.
   SEM is about 6$\times$ smaller (539 vs 3{,}327 LUT).
   \item \textbf{Board follow-up, 27 November.} S4G64 on silicon: list~A 172/172 [97.9, 100\,\%],
   last column 35/35, JTAG 0 bits. Hit storm: a burst cannot reach the threshold of 64 (one episode
-  per 64-frame group, about 51 groups), so the threshold is not demonstrated; 0/264 wrong writes.
+  per 64-frame group, about 51 groups); 0/264 wrong writes. Demonstrated on Rev.~1.20 with the test
+  limit of 16 (CTRL bit 18): flag 3/3 within 3\,ms, pin and IRQ~61, 0 wrong writes.
   Watchdog blind spot explained; the two record-run adjudications compared offline, 0 bits
   (Sections~\ref{sec:hitstorm}, \ref{sec:wd}, \ref{sec:limits}). Re-placed prod build (WNS
   $+0.267$\,ns, WHS $+0.021$\,ns), now the prod build: list~A 172/172 injected rows corrected, 0
   fail, 0 void.
+  \item \textbf{Golden-parity banks (found 28 November).} Vivado 2025.2 sizes the bank index
+  \reg{conv\_integer(col)/5} as 3 bits and prunes banks 8--11 without a message, in every build since
+  Rev.~1.17 (39 instead of 55 RAMB18 at $S=2$): bottom columns 40--55 share golden slots with columns
+  0--15. Latent on the xc7z010 (columns 0--15 hold no configuration content; 40--55 are written last;
+  silicon bank probe 48/48 exact); it would corrupt corrections silently on another device or
+  configuration. Fixed in Rev.~1.20c (Section~\ref{sec:gpmbank}): guard PASS (12 banks per set) on
+  every build; first light 9/9 steps PASS, bank probe 48/48 exact with banks 8--11 in use on silicon
+  for the first time. Cause: a Vivado quotient-width defect with any non-literal divisor
+  (Section~\ref{sec:vivdiv}).
 \end{itemize}
 \end{keybox}
 
@@ -236,11 +250,14 @@ ICAP controller and arbiter & 0.x; 1.12 (bounded idle release) & live word [24:1
 Parity calculator & 0.x; 1.17 (start/end-frame exits, D1, D7) & CAPFLAGS[31:24] & silicon-validated (last-column rows 30/30) \\
 Syndrome handler (incl.\ re-count) & 0.x; 1.17 (re-count) & CAPFLAGS[12:9]; STATUS[23:16] & silicon-validated \\
 Golden parity policy (byte parity, regenerate on error) & 1.7 & CAPFLAGS[21:20] (\reg{init\_drops}) & bench only (block-RAM frames cannot be injected) \\
+Golden-parity bank tables and bank-count guard & 1.20c & build time (post-synthesis check); no register & gate-level bench (12 banks per set at $S=2$ and $S=4$); guard PASS on every Rev.~1.20c build; silicon bank probe on 1.20c 48/48 exact on banks 8--11 (on 1.20b 48/48 with the latent defect; Section~\ref{sec:gpmbank}) \\
 Mark-and-skip & 1.13; 1.17 (no progress, D8) & live word [3] & silicon-validated (capacity cases E, G: skip 3/3, failure declared) \\
 Syndrome-consistency veto & 1.17 (D2) & CAPFLAGS[4], [8:5] & bench only for the engaging case; on silicon present with 0 false vetoes \\
 Check-bit decode & 1.17 (D3) & -- & silicon-validated (word-50 check-bit rows 30/30) \\
-Hit-storm flag & 1.16, merged 1.17 & CAPFLAGS[3]; ack CTRL[14]; SELF\_FAULT & silicon: raised in self-upset trials; deliberate threshold test open \\
-Watchdog, escalation, TMR, armed on enable & 1.17; 1.18; 1.19 & CAPFLAGS[14], [19]; live word [2:0]; ack CTRL[14]; SELF\_FAULT & silicon-validated, one blind-spot bit open \\
+Hit-storm flag & 1.16, merged 1.17 & CAPFLAGS[3]; ack CTRL[14]; SELF\_FAULT & silicon-validated (self-upset trials; controlled test with the test limit, Rev.~1.20: 3/3, pin and IRQ~61) \\
+Hit-storm test limit & 1.20 & CTRL[18] (test builds; prod always 64) & silicon-validated (limit 16: 3/3 flagged; b18 $=0$: limit 64, not flagged) \\
+Watchdog, escalation, TMR, armed on enable & 1.17; 1.18; 1.19 & CAPFLAGS[14], [19]; live word [2:0]; ack CTRL[14]; SELF\_FAULT & silicon-validated \\
+Watchdog timers: abs by sweep, injector timer, 15-sweep forgiveness; accumulate / pause under grant & 1.20; 1.20b & as above & silicon-validated (1.20b: canary-on stall 2.51--2.55\,s / unrec 10.6\,s; stuck request one fire at 2.79\,s; 0 fires in 600\,s canary idle) \\
 Heartbeat & 1.18 & pin HEARTBEAT; CAPFLAGS[18:15] & silicon-validated \\
 SELF\_FAULT and source attribution & 1.16; 1.18; 1.19 & pin SELF\_FAULT; sources CAPFLAGS[3], CAPFLAGS[14], canary page 0 [4] & silicon-validated (25/25 fatals flagged with HEARTBEAT) \\
 EMIO / IRQ routing to the PS & 1.18e & EMIO GPIO\_I[0] HEARTBEAT, [1] SELF\_FAULT; \reg{IRQ\_F2P[0]} $=$ ID 61; TTC0 clock & silicon-validated (read over JTAG, and by the PS supervisor: GPIO and the ID 61 interrupt) \\
@@ -340,8 +357,8 @@ Calculated Parity Memory & On-chip BRAM holding the freshly recomputed parity, c
 Scan driver (2026) & Issues one bounded readback pass per column over the scrubbed range, jumping between device halves (Rev.~1.10); yields to the handler during a correction episode. \\
 Mark-and-skip (2026) & After three consecutive episodes on one group that write nothing or (Rev.~1.17, D8) make no progress, masks that group's Frame-ECC events for $2^{29}-1$ core-clock cycles (Section~\ref{sec:limits}). \\
 AXI register block & Register file, single-slot Frame-ECC capture, latency counters, injector FAR guard, correction-guard and watchdog status, canary target and pages (Section~\ref{sec:regs}). The 3-bit status code of the 2020 specification was never implemented. \\
-Progress watchdog (Rev.~1.17--1.19) & Three replicas; soft reset after 2.68\,s without a completed pass (21.5\,s absolute), sticky \reg{wd\_unrecoverable} after 3 fires without a sweep; armed by the first \reg{icap\_ready} (Section~\ref{sec:wd}). \\
-Hit-storm check (Rev.~1.16/1.17) & Sticky self-fault after 64 writing episodes without a clean pass (Section~\ref{sec:hitstorm}). \\
+Progress watchdog (Rev.~1.17--1.20b) & Three replicas; soft reset after 2.68\,s without a completed pass, 2.68\,s of accumulated injector request/grant without a completed sweep, or 21.5\,s without a completed sweep; sticky \reg{wd\_unrecoverable} after 3 fires not forgiven by 15 sweeps; armed by the first \reg{icap\_ready} (Section~\ref{sec:wd}). \\
+Hit-storm check (Rev.~1.16/1.17; 1.20) & Sticky self-fault after 64 writing episodes without a clean pass; 16 in test builds with CTRL bit 18 (Section~\ref{sec:hitstorm}). \\
 Fabric canary (Rev.~1.19) & Inside the AXI block: plants a known bit through the injector about once per second and checks that the scrubber detects and corrects it (Section~\ref{sec:canary}). \\
 Supervisor outputs (Rev.~1.18) & Wrapper pins HEARTBEAT and SELF\_FAULT, routed to EMIO GPIO and interrupt ID 61 (Section~\ref{sec:pins}). \\
 Fault Injection block & On command, reads a target frame, flips selected bit(s) via XOR mask, and writes it back --- used to validate detection and correction. \\
@@ -449,10 +466,11 @@ cannot be matched to a revision from software.
 15 & canary enable & Rev.~1.19. 1 $=$ the fabric canary runs (Section~\ref{sec:canary}). Reset value $=$ generic \reg{CANARY\_ENABLE\_G}, false in every build here. The canary plants nothing while bit 5, or in a test build bit 6, 7 or 11, is set. \\
 16 & canary target load & Rev.~1.19. Rising edge: target FAR $:=$ \reg{0x00}[25:0], word $:=$ \reg{0x04}[6:0], bit $:=$ \reg{0x04}[12:8]; an even parity over the three is stored with them and re-checked every cycle. \\
 17 & canary page select & Rev.~1.19. 1: \reg{0x1C} returns canary page CTRL[9:8] (Table~\ref{tab:canpage}), whatever CTRL[10:8], 12 and 13 say. \\
-31:18 & -- & Stored, unused. \\
+18 & \reg{HS\_TEST\_SEL} & Rev.~1.20, test builds only. 1: the hit-storm limit is \reg{HIT\_STORM\_TEST\_LIMIT\_G} (16) instead of \reg{HIT\_STORM\_LIMIT\_G} (64). Gated by \reg{TEST\_MODE\_G} in the wrapper: a prod build always counts to 64 and the select is removed by synthesis. Affects nothing else (bench \texttt{sim/axi\_tb} section F: every register, debug select and control output unchanged). With it set, STATUS[23:16] (two 3-bit episode counters, mod 8) typically reads 0 after a flag at 16 episodes; that is the wrap, not a fault (Section~\ref{sec:hitstorm}). \\
+31:19 & -- & Stored, unused. \\
 \bottomrule
 \end{longtable}
-Bits 6, 7 and 11 have no effect when the wrapper generic \reg{TEST\_MODE\_G} is false.
+Bits 6, 7, 11 and 18 have no effect when the wrapper generic \reg{TEST\_MODE\_G} is false.
 
 \begin{longtable}{@{}l l p{10.6cm}@{}}
 \caption{STATUS (\reg{0x10}), read-only.\label{tab:status}}\\
@@ -488,7 +506,7 @@ Bits 6, 7 and 11 have no effect when the wrapper generic \reg{TEST\_MODE\_G} is 
 0 & CRCERROR & of the held capture (0 when none is held). \\
 1 & ECCERROR & of the held capture. \\
 2 & ECCERRORSINGLE & of the held capture. A single-bit upset reads [2:0] $=$ \reg{0x6}; a double-bit one \reg{0x2}. \\
-3 & \reg{self\_fault} & Rev.~1.16/1.17, hit storm. Sticky: \reg{hit\_storm\_limit} (64) correction episodes wrote to the device without one clean scan pass in between; new episodes are inhibited. Raw reset or CTRL bit 14 clears it (Section~\ref{sec:hitstorm}). \\
+3 & \reg{self\_fault} & Rev.~1.16/1.17, hit storm. Sticky: \reg{hit\_storm\_limit} (64; 16 with CTRL bit 18 in a test build) correction episodes wrote to the device without one clean scan pass in between; new episodes are inhibited. Raw reset or CTRL bit 14 clears it (Section~\ref{sec:hitstorm}). \\
 4 & veto sticky & Rev.~1.17. The syndrome-consistency veto refused a subgroup. Raw reset or CTRL bit 14. \\
 8:5 & veto count & Rev.~1.17. Vetoed subgroups mod 16. Never cleared: take differences. \\
 12:9 & re-count aborts & Rev.~1.17. Episodes dropped by the handler re-count, mod 16. Never cleared. \\
@@ -651,6 +669,7 @@ a scrubber that scans but no longer corrects --- raise SELF\_FAULT or stop HEART
 
 % ---------- 6 Implementation ----------
 \section{Implementation and Build}
+\label{sec:build}
 
 \begin{longtable}{@{}p{4.6cm} p{10.4cm}@{}}
 \toprule
@@ -663,6 +682,9 @@ Clock & 100\,MHz from PS \reg{FCLK\_CLK0}. One domain when \reg{TEST\_MODE\_G} i
 Record-run bitstreams (Rev.~1.19d) & \texttt{r119d\_test} (\texttt{TEST\_MODE\_G} true, $S=2$, $G=64$; sha256 prefix \texttt{9cde1411}), \texttt{r119d\_prod} (\texttt{TEST\_MODE\_G} false; \texttt{63c93585}), \texttt{r119d\_s4g64} (test, $S=4$; \texttt{9653ebe3}); branch \texttt{integ/rev1.17}, archives \texttt{builds/r119d\_*} \\
 Timing (routed, Rev.~1.19d) & test \textbf{WNS $+0.460$\,ns}; prod \textbf{$+0.267$\,ns} (WHS $+0.021$\,ns; re-placed, list~A 172/172 on the board; $+0.055$\,ns as routed for the record run); S4G64 $+0.543$\,ns, all met on the 10\,ns clock. The prod margin was thin and placement-dependent: its worst path runs from \reg{attr\_r\_reg} through \reg{masked\_hit} to the CE of \reg{syndr\_handler/rc\_abort\_cnt\_reg} (11 logic levels, 74\,\% routing), and the rest of the worst ten also start at \reg{attr\_r} and end in the syndrome handler (\reg{rc\_abort\_cnt}, \reg{sm\_last\_*}); the same structure gave $+0.516$\,ns on the Rev.~1.19c prod build, post-route \texttt{phys\_opt\_design} gave no gain (\texttt{campaign/2026-11-26\_r119d/}, Stage~2), and re-placing the same netlist with the \texttt{ExtraTimingOpt} placement directive gives $+0.267$\,ns, which is now the prod build (sha256 prefix \texttt{12621d98}) \\
 Utilization (routed, Rev.~1.19d) & \textbf{test 4{,}725 LUT / 4{,}189 FF / 20.5 BRAM tiles; prod 4{,}701 / 4{,}134 / 20.5; S4G64 5{,}488 / 4{,}446 / 37.5}. Whole design (PS wrapper, AXI interconnect, injector, canary, scrubber), as before. The canary is $\approx$322 FF (\reg{injector/canary\_inst}); the watchdog replicas 294 FF plus 3 \reg{wd\_armed\_x}. The Rev.~1.18 watchdog hardening cost $+$172--192 LUT and $+$259--271 FF over Rev.~1.17d (\texttt{campaign/2026-11-25\_rev118/}, \texttt{2026-11-25\_rev119/}) \\
+Rev.~1.20 / 1.20b (not the record build) & r120: prod 4{,}763 LUT / 4{,}232 FF / 20.5 tiles, WNS $+0.904$\,ns; test 4{,}787 / 4{,}288, $+0.163$\,ns; S4G64 5{,}531 / 4{,}545 / 37.5, $+0.546$\,ns ($+$99 FF for the watchdog timers). r120b: prod 4{,}840 / 4{,}232, $+0.561$\,ns; test 4{,}870 / 4{,}288, $+0.188$\,ns; S4G64 5{,}638 / 4{,}545, $+0.181$\,ns (no new FF). Both still have 8 golden banks per set (39 RAMB18 at $S=2$, 73 at $S=4$; Section~\ref{sec:gpmbank}) \\
+Rev.~1.20c (not the record build) & r120c: prod 4{,}758 LUT / 4{,}049 FF / 55 RAMB18 $+$ 1 RAMB36 (28.5 tiles), WNS $+0.284$\,ns; test 4{,}803 / 4{,}121 / 28.5 tiles, $+0.357$\,ns; S4G64 5{,}742 / 4{,}384 / 105 of 120 RAMB18 (53.5 tiles, 89\,\%), $+0.429$\,ns. Against r120b: prod $-$82 LUT / $-$183 FF, test $-$67 / $-$167, S4G64 $+$104 / $-$161, for $+$16 / $+$32 golden RAMB18. Golden store alone (OOC): 605 LUT / 269 FF at $S=2$ (bank fix alone 1{,}083 / 675), 1{,}410 / 362 at $S=4$ (3{,}196 / 801). Guard (\texttt{gpm\_guard.log} in each archive): PASS 48 $=$ 48, 48 $=$ 48, 96 $=$ 96. Worst path in S4G64: the single \reg{DONT\_TOUCH} write-data register fanning out to 96 BRAMs. 15 RAMB18 of headroom at S4G64; larger $S$ or $G$ needs the golden store in RAMB36 or LUTRAM FIFOs. \\
+Area by function (Rev.~1.20 prod, \texttt{thesis-extras/area/AREA.md}) & core correction $\approx$2{,}980 LUT (63\,\%); self-protection $\approx$925 (19\,\%); observability $\approx$60 LUT but $\approx$337 FF (8\,\% of FF); injector and guard $\approx$420; AXI protocol converter $\approx$354 LUT / 426 FF. Ranked reduction candidates without loss of correction or single-upset self-protection (lean prod: harness-only counters behind a generic, per-replica prescaled watchdog timers, golden read-pipeline reorder): about $-$7\,\% LUT and $-$17\,\% FF; removing the AXI converter would save more. Only the golden read-pipeline reorder is built (Rev.~1.20c); the rest is not. The same analysis found the canary dead-man's prescaler shared by its three replicas (a single point) and the bank defect \\
 Rev.~1.12, S2G64 (historical) & WNS $+0.969$\,ns; 3289 LUT (18.7\,\%), 3114 FF (8.9\,\%), 20 BRAM tiles (\texttt{campaign/2026-09-03\_matrix/S2G64/}); S4G64 4{,}005 LUT. Other Rev.~1.12 configurations: Section~\ref{sec:matrix} \\
 Scrubber wrapper alone & 2911 LUT / 2577 FF / 20 BRAM tiles, \reg{TEST\_MODE\_G} false, out-of-context synthesis (\texttt{prod\_util\_testmode\_off.rpt}, FINDINGS~\S13.7) \\
 Night-run bitstreams (Rev.~1.15) & No timing or utilisation report is archived for \texttt{night\_test}, \texttt{night\_prod}, \texttt{night\_s4g64} (their build logs went to \texttt{/tmp}); the bitstreams are in \texttt{bitstream/} \\
@@ -685,8 +707,9 @@ configuration edits, so a bitstream can be traced to its source; there is still 
 register.
 
 \subsection{Per-module resource breakdown (historical: 28 August 2026 build)}
-From \reg{report\_utilization -hierarchical} on the routed checkpoint of 28 August. No
-hierarchical report exists for a Rev.~1.12 or later build; the table is kept as the only
+From \reg{report\_utilization -hierarchical} on the routed checkpoint of 28 August. A
+hierarchical report of the Rev.~1.20 builds is in \texttt{thesis-extras/area/} (summary in the build
+table above); the table is kept as the only
 per-module breakdown and does not describe the current design. Source:\\
 \nolinkurl{docs/utilization_hierarchical_2026.rpt}.
 
@@ -973,6 +996,45 @@ list A 172/172, replay 297/300 corrected, self-upset 40/296 fatal (13.5\,\%); Re
 (25 November): watchdog fires, escalation and acknowledge on silicon, pins coverage of fatals 6/7
 without a canary; Rev.~1.19d first light (25 November): canary idle 600\,s, 607 passes, 0 misses,
 0 false pin alarms; pins 5/5.
+
+\subsection{Rev.~1.20, 1.20b and 1.20c on silicon (27--28 November 2026)}
+\label{sec:rev120val}
+The record build stays Rev.~1.19d. Rev.~1.20 (watchdog timers, hit-storm test limit), Rev.~1.20b
+(watchdog timers accumulate or pause instead of clearing) and Rev.~1.20c (golden bank fix, slimmed
+golden read path, bank guard) were built and run with the record-run
+harness; criteria were written before each step (\texttt{fpgaMaster-r120/campaign/2026-11-28\_r120\_fl/},
+\texttt{fpgaMaster-r120b/campaign/2026-11-28\_r120b\_fl/}). Lists, canary target and stall bits were
+regenerated from each build's archive (new placement). No STOP condition was hit; every JTAG
+readback 0 differing bits.
+
+{\small
+\begin{longtable}{@{}>{\raggedright}p{2.9cm} >{\raggedright}p{3.9cm} >{\raggedright}p{3.9cm} >{\raggedright\arraybackslash}p{3.9cm}@{}}
+\toprule
+\textbf{Step} & \textbf{Rev.~1.20 (\reg{r120\_test}, \reg{r120\_prod})} & \textbf{Rev.~1.20b (\reg{r120b\_test}, \reg{r120b\_prod})} & \textbf{Rev.~1.20c (\reg{r120c\_test}, \reg{r120c\_prod}, \reg{r120c\_s4g64})} \\
+\midrule\endhead
+Sanity (idle, boot 3$\times$30\,s, CTRL b18 read-back) & pass; 0 fires, 0 pin alarms & pass; 0 fires, 0 pin alarms & pass; 0 fires, 0 pin alarms; golden init completes, 0 golden perr at idle \\
+List~A, test / prod & 172/172 and 172/172; sham 16/16, ctrl 8/8, refused 4/4; wd 0 in every row & 172/172 and 172/172; same counts & 172/172 and 172/172; same counts; S4G64 172/172, JTAG 0 bits$^{a}$ \\
+Last column 5$\times$7 & 35/35, JTAG 0 bits & -- & 35/35, JTAG 0 bits \\
+Canary idle 600\,s & 602 passes, 0 misses, \textbf{0 fires} & 602 passes, 0 misses, \textbf{0 fires} & 602 passes, 0 misses, \textbf{0 fires} \\
+Stuck AXI request (\texttt{r118\_hold} A) & \textbf{one fire at $\le$2.78\,s} (r119d $\approx$21.5\,s), request revoked, unrec 0; pause / freeze 0 fires & one fire at $\le$2.79\,s; pause / freeze 0 fires & one fire at $\le$2.795\,s; pause / freeze 0 fires \\
+Protocol stall, canary on (\reg{0x401820} w82 b9 on r120; \reg{0x40141E} w64 b5 on r120b; \reg{0x40141E} w40 b4 on r120c) & first fire 21.3\,s, unrec $\approx$66\,s (100\,s window): \textbf{partial} & \textbf{first fire 2.51--2.55\,s, unrec 10.6\,s, 3/3}, SELF\_FAULT 3/3 & \textbf{first fire 2.52--2.56\,s, unrec 12.2\,s, 3/3}, SELF\_FAULT 3/3 (canary alarm at $\approx$2\,s)$^{b}$ \\
+Same stall, canary off & 2.5--2.6\,s, unrec $\approx$36\,s, 3/3 & 2.5--2.6\,s, unrec $\approx$12\,s, 3/3 & 2.53--2.56\,s, unrec 11.3--12.4\,s, 3/3 \\
+Further stall bits & canary off: 3 types, unrec at 11.1--44.8\,s & canary on: 3 episode-held bits, 6/6 unrec at 43--45\,s & screen: 8 stall bits, scan-frozen and episode-held types only \\
+Hit storm, CTRL b18 (limit 16) & above 80$\times$3: \textbf{flag 3/3 within 3\,ms}, source hit storm only, pin and IRQ~61, 51--54 frames untouched, 0 wrong in 488 planted; b18 $=0$: no flag & -- & above 80$\times$3: flag 3/3 within 3\,ms, pin and IRQ~61; below 8: no flag; b18 $=0$: no flag; 0 wrong in 488 planted \\
+Bank probe (columns 40--55) & -- & 48/48 exact; 8/8 pairs exact; JTAG 0 bits & \textbf{48/48 exact on banks 8--11} (first use on silicon); 8/8 pairs exact; JTAG 0 bits \\
+Self-upset, canary on & 100 trials: 9 fatals, 9/9 pin-caught; 0 false alarms in 40 & 100 trials: 2 fatals, 2/2 pin-caught; 0 false alarms in 40 & 200 trials: 10 fatals, 10/10 pin-caught; 0 false alarms in 80 \\
+\bottomrule
+\end{longtable}}
+\noindent{\footnotesize $^{a}$ S4G64: neg\_masked 2/4 not landed; the two landed rows (masked but writable bits) were corrected exactly. $^{b}$ On r120c\_test the stall is a frozen scan with nothing requesting; neither the r120 nor the r120b form occurs on this placement.}
+Rev.~1.20 closed the stuck-request and canary-off cases but not the canary-on blind spot: the
+canary's ungranted request times out every 20\,ms and is re-raised, and each drop cleared the
+\reg{inj} timer while each request cleared the scan timer. Rev.~1.20b closes it (Section~\ref{sec:wd}).
+Caveat: the exact Rev.~1.19d/1.20 stall form (parity-calculator channel holding the grant) does not
+occur on the r120b placement; the request-pending form of the same class was used. Rev.~1.20c
+(\texttt{campaign/2026-11-28\_r120c\_fl/}) reproduces every Rev.~1.20b result on a new placement, with
+the golden store at 12 banks per set; 0 JTAG residue in 23 whole-device readbacks, 0 wrong writes, 0
+golden perr. The old aliasing is not observable on this chip (bottom columns 0--15 are phantom), so the
+gate-level bench remains the evidence for the bank fix.
 
 \subsection{Verified behaviours}
 \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
@@ -1775,8 +1837,22 @@ covers one group ($G=64$) and corrects every flagged frame of it at once, and th
 type-0 frames, about 51 groups, so a single burst can cost at most about 51 writing episodes and can
 never reach 64. The flag's purpose --- repeated writes without a clean pass, the livelock --- is
 unaffected, but it is not demonstrated by a burst; trial 131 above is a real writing loop in which it
-fired. The flag latency, pin, interrupt and acknowledge path under a controlled test are therefore
-still open; a counting-rule revision and a low-threshold test build are in progress (Rev.~1.20).
+fired. \textbf{Rev.~1.20: rule kept, test limit added.} The counting rule was reviewed and kept: a burst
+is legitimate load and must not raise a sticky, correction-inhibiting alarm, while a livelock never
+scans clean and accumulates across sweeps (bench 17 (a)/(c): a livelock at one writing episode per
+sweep flags at exactly the limit). Rejected: writes per sweep window (a one-group livelock writes
+about once per sweep, so the threshold would have to be about 2 and every burst of more than two
+upsets would alarm), and a count cleared at every sweep end (misses the livelock of 17 (a)). For
+testing, generic \reg{HIT\_STORM\_TEST\_LIMIT\_G} (default 16) is selected at run time by CTRL bit 18,
+in test builds only. \textbf{Silicon (\reg{r120\_test})}: ctrl, sham and below-threshold arms correct;
+above-threshold 80 frames $\times$3 with bit 18: flag 3/3 within 3\,ms (host upper bound), source hit
+storm only, SELF\_FAULT pin and IRQ~61 pending, 51--54 frames left untouched while the scan moved
+(inhibit), 0 wrong writes in 488 planted frames, all clean after the acknowledge; the same burst with
+bit 18 clear (limit 64) not flagged. First silicon measurement of flag $\rightarrow$ pin $\rightarrow$
+IRQ $\rightarrow$ acknowledge. \textbf{SCRUB\_DIAG with bit 18}: STATUS[22:17] read 0x00 in every
+arm with bit 18 set and 0x12 without. Not a bug: they are two 3-bit counters (correction-done and
+start pulses) that wrap mod 8; 16 episodes read 0, about 50 episodes read 2/2 (\reg{0x12}). The
+inhibit is judged on untouched frames while the frame counter moves.
 
 \subsection{Supervisor outputs: HEARTBEAT and SELF\_FAULT}
 \label{sec:pins}
@@ -1894,8 +1970,7 @@ boot-from-SD flow is future work. Results on \texttt{r119d\_test}, canary on (27
   DDR image); 0 false actions; 0 host re-programs; JTAG readbacks 5/5 at 0 differing bits.
 \end{itemize}
 Detection and recovery are therefore on-chip; the host only injects and observes. The number is
-small (6/6, 95\,\% Clopper--Pearson interval 54--100\,\%); a larger PS-supervised block is planned on
-Rev.~1.20. For comparison, the host's JTAG re-program in the record run took 4.26--4.66\,s, 25/25
+small (6/6, 95\,\% Clopper--Pearson interval 54--100\,\%); a larger PS-supervised block is still to be run. For comparison, the host's JTAG re-program in the record run took 4.26--4.66\,s, 25/25
 followed by a clean JTAG baseline.
 
 % ---------- Self-hardening ----------
@@ -1916,9 +1991,9 @@ corrector writes, and it cannot see a zero-syndrome frame (Section~\ref{sec:limi
 \toprule
 Layer & Scope & Cost / notes \\ \midrule
 Safe-state FSMs & all seven state machines (\reg{parity\_calculator}, \reg{syndrome\_handler}, \reg{algorithm\_state\_machine}, \reg{algorithm\_icap\_if}, \reg{icap\_controller}, \reg{icap\_arbiter}, scan driver) & \reg{fsm\_safe\_state="reset\_state"}; negligible. Requires the state register \emph{not} to carry \reg{mark\_debug} (it implies \reg{KEEP} and blocks re-encoding) \\
-Golden-store byte parity & every golden parity bank & 32 data $+$ 4 per-byte parity $=$ 36\,b $=$ native RAMB18 aspect; cost 1 RAMB18 in the August build (36$\to$37). Detects, does not correct; bench evidence only \\
+Golden-store byte parity & every golden parity bank & 32 data $+$ 4 per-byte parity $=$ 36\,b $=$ native RAMB18 aspect; cost 1 RAMB18 in the August build (36$\to$37). Detects, does not correct; bench evidence only. Up to Rev.~1.20b only 8 of the 12 banks per set were built (Section~\ref{sec:gpmbank}) \\
 TMR w/ feedback voters & \reg{initialized} (1\,b), \reg{syndrome\_mem\_last\_entry\_index}, \reg{syndrome\_group\_first\_entry\_index} & 3 \reg{DONT\_TOUCH} copies each; majority vote on read; every copy re-samples the vote each cycle (heals in 1 clock) \\
-Progress watchdog & completed passes (rising edge of pass-done), with a bounded hold-off & three replicas, 2.68\,s timeout, 21.5\,s absolute limit, escalation after 3 fires; 294 FF of replicas. \textbf{On silicon from Rev.~1.17}; absent from Rev.~1.8--1.15 (Section~\ref{sec:wd}) \\
+Progress watchdog & completed passes (rising edge of pass-done), with a bounded hold-off & three replicas, 2.68\,s timeout, 21.5\,s absolute limit, 2.68\,s accumulated injector bound (Rev.~1.20/1.20b), escalation after 3 fires; 294 FF of replicas ($+$99 in Rev.~1.20). \textbf{On silicon from Rev.~1.17}; absent from Rev.~1.8--1.15 (Section~\ref{sec:wd}) \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1943,7 +2018,93 @@ vectors (Rev.~1.10) and once in the 600 of the matrix. Not covered either: two f
 a golden word, and golden words read during the initialisation sweep itself. An independent
 per-frame check would close this; none exists.
 
-\subsection{Watchdog (Rev.~1.17--1.19d)}
+\subsection{Golden-parity bank count (synthesis defect; fixed in Rev.~1.20c)}
+\label{sec:gpmbank}
+The golden store should hold one parity frame per (subgroup, half, column): 56 columns at
+\reg{frames\_per\_mem} $=5$ gives 12 banks per set, 48 RAMB18 at $S=2$. Every routed netlist from
+Rev.~1.17 to Rev.~1.20b has \textbf{8 banks per set} (39 RAMB18 in $S=2$ builds, 73 in $S=4$).
+Investigation (\texttt{fpgaMaster-bank/BANK.md}): the RTL is correct and simulates correctly; Vivado
+2025.2 sizes the quotient of \reg{conv\_integer(col\_wr\_addr)/frames\_per\_mem} (values 0--12) as 3 bits
+in elaboration, so the fourth select bit is always 0, banks 8--11 are never written and are pruned as
+constant, without a ``removed RAM'' message; the read select is truncated the same way. The hardware
+computes bank $=(\mathit{col}/5)\bmod 8$: bottom columns 40--55 share storage with columns 0--15.
+Gate-level proof: GHDL on the Vivado netlist, 96 failed slot checks (every read of column $c$ returns
+column $c{+}40$), 0 after the fix. No RTL bench could see it.
+
+\textbf{Impact on the xc7z010: latent.} The golden init is one ascending sweep, so each shared slot
+ends up holding column $c{+}40$'s correct parity; columns 40--55 correct with the right reference.
+Bottom columns 0--15 hold no configuration content (all-zero, 100\,\% masked; a write does not take),
+so no event arises there and their wrong reference is never consulted. Silicon bank probe on
+\reg{r120b\_test}: 48/48 single upsets in columns 40--55 (both subgroups) corrected exactly; 8/8 pairs
+(phantom column $c$ $+$ column $c{+}40$ in one event) exact, the phantom bit never landing; JTAG 0
+bits. It does not explain \reg{0x401405} or \reg{0x40169C} (columns 40 and 45 hold correct parity).
+\textbf{Elsewhere it would be harmful and silent}: on another part or \reg{cols\_per\_row}, a different
+\reg{frames\_per\_mem}, a changed scan or init order, or a partial golden re-initialisation, a real
+column's reference would be another column's parity; that value has a zero Frame-ECC syndrome, so the
+D2 veto passes it and the parity correction writes it in.
+
+\textbf{Fix (Rev.~1.20c).} The run-time division and modulo are replaced by elaboration-time constant
+tables (\reg{col\_bank\_c}, \reg{col\_offset\_c}); codes 60--63 are clamped into the last bank; ports,
+latency and generics unchanged; a post-synthesis guard checks the bank count. Cost (out-of-context):
+$S=2$ $+$16 RAMB18 (39 to 55 of 120), $+$388 LUT cells, $+$221 FF; $S=4$ $+$32 RAMB18 (73 to 105).
+Regression identical (core\_tb four configurations, alg\_regress, axi\_tb).
+
+\textbf{Slimmed read path (Rev.~1.20c).} Stage 4 resolves the whole selection (set and bank) and
+registers only the selected 36-bit word (was 12 banks $\times$ 33 FF); the byte-parity check runs once,
+in stage 5, on that word (\reg{pchk\_dualportmem} gains \reg{par\_out} and an \reg{ext\_par} generic),
+and the write parity is computed once for all banks. \reg{perr}, \reg{word\_rd\_perr} and the 5-cycle
+latency are unchanged. Up to 4 sets the mux selects set then bank; above 4 sets one flat
+\{set, bank\} index. \reg{DONT\_TOUCH} on \reg{mem\_wr\_data}/\reg{mem\_wr\_par}: in one trial Vivado
+replicated the write-data register once per bank (48 $\times$ 36 FF) without a message. Golden store
+alone (OOC): $S=2$ 605 LUT / 269 FF, $S=4$ 1{,}410 / 362, below the defective 8-bank store (699 / 449,
+2{,}110 / 552). Lockstep equivalence against the bank-fix-only store (random writes, reads, frame
+starts, resets, storage upsets; \reg{valid}, data and \reg{perr} compared on every cycle): 400k cycles,
+0 mismatches at $S=2$ and $S=4$; mutants with \reg{perr} or the select one stage early fail.
+
+\textbf{Bank guard} (\texttt{vivado/gpm\_guard.tcl}, TCL.POST of the wrapper OOC synthesis). Reads the
+generics the store was elaborated with from the \texttt{.vds}, computes
+$S \times (\mathit{top\_rows}+\mathit{bot\_rows}) \times
+((\mathit{cols\_per\_row}/\mathit{cols\_per\_group}-1)/\mathit{frames\_per\_mem}+1)$, counts RAMB18E1
+under \reg{*golden\_par\_mem/*} (no RAMB36E1 allowed) and raises an error on any difference or missing
+generic; the build then stops before the bitstream. Self-test: pre-fix RTL FAIL 32 (S2) / 64 (S4),
+fixed RTL PASS 48 / 96. Rev.~1.20c builds: PASS 48 $=$ 48 (prod, test), 96 $=$ 96 (S4G64). Routed
+resources: Section~\ref{sec:build}. First light (Section~\ref{sec:rev120val}): bank probe 48/48 exact
+on banks 8--11, 8/8 pairs exact, JTAG 0 bits; golden init completes and 0 golden perr at idle.
+
+\subsection{Vivado quotient-width defect (minimal reproduction)}
+\label{sec:vivdiv}
+Vivado v2025.2 (SW Build 6299465), xc7z010clg400-1, VHDL-93, default settings, project and
+non-project, in and out of context. An integer division of a 6-bit \reg{std\_logic\_vector} (via
+\reg{conv\_integer} or \reg{to\_integer(unsigned())}) by a \textbf{non-literal} divisor --- a generic or
+a constant equal to 5 --- gets a 3-bit quotient already in the elaborated netlist; the hardware
+computes $(c/5)\bmod 8$, so codes 40--59 give 0--3 instead of 8--11. A literal \reg{/5} is sized
+correctly (4 bits). Reproduction: \texttt{sim/gpm\_bank\_tb/repro/div\_repro.vhd} (72 lines, one
+entity), \texttt{div\_repro.tcl} (synthesises each variant), \texttt{div\_repro\_check.sh} (exhaustive
+GHDL gate-level check of codes 0--59).
+
+{\small
+\begin{longtable}{@{}p{1.0cm} p{9.6cm} p{1.6cm} p{2.2cm}@{}}
+\toprule
+\textbf{Var.} & \textbf{Form} & \textbf{Quot.\ FF} & \textbf{Wrong codes} \\
+\midrule\endhead
+V0--V2 & literal \reg{/5}; target 0..11 or 0..15; \reg{conv\_integer} or \reg{numeric\_std} & 4 & 0 of 60 \\
+V3 & constant table (the fix) & 4 & 0 \\
+V4, V6, V8 & literal \reg{/5} with \reg{mod 5} (same process, wide remainder, separate process) & 4 & 0 \\
+V5 & \reg{/DIV} and \reg{mod DIV}, \reg{DIV} a generic $=5$ & \textbf{3} & \textbf{20 (40--59)} \\
+V7 & \reg{conv\_integer(a)/DIV}, generic, quotient only & \textbf{3} & \textbf{20} \\
+V9 & generic divisor, target 0..15 & \textbf{3} & \textbf{20} \\
+V10 & generic divisor, \reg{to\_integer(unsigned(a))/DIV} & \textbf{3} & \textbf{20} \\
+V11 & divisor a constant declared in the architecture ($=5$) & \textbf{3} & \textbf{20} \\
+\bottomrule
+\end{longtable}}
+The trigger is a named divisor, with either conversion package and either target width; \reg{mod} is
+not involved. The only message is \texttt{[Synth 8-3917] port q[3] driven by constant 0}, and only
+because \reg{q} is a top-level port; inside a hierarchy, as in \reg{golden\_parity\_mem}, there is
+none. Simulation is correct: a synthesis/simulation mismatch invisible to every RTL bench. V7 against
+V0 is a one-line difference, to be reported to AMD. Workarounds: elaboration-time tables (used), a
+literal divisor, or an explicit sized \reg{unsigned} division; defence in depth: the bank guard.
+
+\subsection{Watchdog (Rev.~1.17--1.20b)}
 \label{sec:wd}
 \textbf{History.} The watchdog of Rev.~1.8--1.15 never existed in a bitstream: its 24-bit counter was
 compared with a $2^{28}$ timeout, the comparison could never be true and synthesis removed it
@@ -1994,11 +2155,35 @@ so the watchdog never escalates (\reg{wd\_unrecoverable} 0, CAPFLAGS bit 14 0). 
 (3/3): fires at 2.5, 13.3 and 24.0\,s, then \reg{wd\_unrecoverable} and SELF\_FAULT at $\approx$36\,s,
 as designed. The PS-facing pins catch it in both cases: HEARTBEAT dead from $t\approx0$, and with the
 canary on SELF\_FAULT from the canary at $\approx$8.5\,s. What fails is the watchdog's own bound and
-escalation. Proposed fix, in progress as Rev.~1.20: (1) absolute timer cleared only by a completed
-sweep, not by a pass-done edge; (2) fire count cleared only after \reg{wd\_recover\_sweeps\_c} sweeps
-since the last soft reset, in voted state; (3) a bounded injector hold-off per grant. Until it is on
-silicon the watchdog cannot be claimed to bound every stall of the scan or to escalate every
-unrecoverable one.
+escalation. Fixed in Rev.~1.20 and 1.20b (below).
+
+\textbf{Rev.~1.20 and 1.20b timers} (\reg{wd\_rep\_g} in \reg{scrubber\_ip.vhd}; per replica, voting,
+arming and golden preservation unchanged; \texttt{WD\_NOTES.md} \S12--13):
+\begin{center}\small
+\begin{tabular}{@{}p{2.4cm}p{3.4cm}p{4.0cm}p{4.4cm}@{}}
+\toprule
+Timer & Rev.~1.19d & Rev.~1.20 & Rev.~1.20b \\ \midrule
+abs (8 timeouts) & cleared by any pass-done edge & cleared by a completed sweep only & unchanged from 1.20 \\
+inj (1 timeout, new) & -- & continuous request/grant without a sweep fires; cleared when the request drops & \textbf{accumulates} request/grant time; cleared only by a completed sweep and the common clears \\
+scan (1 timeout) & cleared by progress or an injector request/grant & unchanged & cleared by progress or an episode; \textbf{paused} while the injector holds the grant; an ungranted request has no effect \\
+ep (4 timeouts) & cleared by progress or injector request/grant & unchanged & cleared by progress; \textbf{paused} under the grant \\
+fire-count forgiveness & first completed sweep & 15 completed sweeps since the last soft reset (\reg{wd\_swc\_x}, 4 bit, voted) & unchanged \\
+\bottomrule
+\end{tabular}
+\end{center}
+Cost: Rev.~1.20 $+$99 FF (3$\times$28-bit \reg{inj} counter and 3$\times$4-bit \reg{wd\_swc\_x}); Rev.~1.20b
+no FF. Bench: core\_tb sections 16 (hand-off restart, inj bound, the board pattern) and 18 (the real
+canary refused and retrying; scaled timescale: first fire 2.69\,s, unrec 10.7\,s silicon-equivalent);
+each fails with its change removed. No false fire on a healthy scan: between two sweeps (3.4\,ms)
+\reg{inj} can collect one JTAG inject ($\approx$70\,ms) or one canary operation ($<$1\,ms), far below
+2.68\,s. \textbf{Silicon}: Rev.~1.20 moved the stuck-request fire from $\approx$21.5\,s to 2.78\,s and
+made every canary-off stall escalate, but with the canary on a 0x40169C-type stall still took 21.3\,s
+to the first fire and $\approx$66\,s to escalate, because the canary's request times out every 20\,ms
+and is re-raised, and each drop cleared \reg{inj} and each request cleared the scan timer. Rev.~1.20b:
+first fire 2.51--2.55\,s and escalation 10.6\,s with the canary on (3/3), 2.5--2.6\,s and $\approx$12\,s
+off (3/3); 0 fires in 600\,s canary idle and in list~A (Section~\ref{sec:rev120val}). Caveat: on the
+r120b placement the stall has the request-pending form; the form with the parity-calculator channel
+holding the grant does not occur there.
 
 \textbf{Two safety requirements} carried over from the investigation that led to Rev.~1.8, both kept
 in the hardened design: the hold-off must include every other ICAP client (the JTAG-paced injector
@@ -2022,7 +2207,7 @@ Rev.~1.17 the counters take their range from the generic and the bench takes the
 through its compare and fire path with \reg{sim\_wd\_near}; \reg{sim\_wd\_fault} injects faults into one
 replica and into two signals outside the watchdog that used to silence it.
 
-\subsection{What is demonstrated: the hardness ledger (Rev.~1.19d)}
+\subsection{What is demonstrated: the hardness ledger (Rev.~1.19d; Rev.~1.20/1.20b)}
 \label{sec:ledger}
 Each layer is listed against the upset it defends against and the kind of evidence that exists.
 
@@ -2031,12 +2216,12 @@ Each layer is listed against the upset it defends against and the kind of eviden
 \toprule
 Layer & Defends against & Evidence & How \\ \midrule
 Mark-and-skip & capacity livelock, write-less or (Rev.~1.17) without progress & \textbf{silicon} & Rev.~1.13: handler duty 93\,\% $\to$ 0\,\% at the limit. Rev.~1.19d: capacity cases E and G skip 3/3 each, failure declared, only the planted bits left (JTAG) \\
-Progress watchdog & logic hang, stalled scan & \textbf{silicon} (Rev.~1.17--1.19d) & record run: 60 stalled trials on 13 bits, 5 recovered, 50 escalation class, 5 no fire in 32\,s (one bit: late fire, no escalation, explained; fix in progress); boot arming 3/3. Absent from every bitstream Rev.~1.8--1.15 (Section~\ref{sec:wd}) \\
+Progress watchdog & logic hang, stalled scan & \textbf{silicon} (Rev.~1.17--1.19d) & record run: 60 stalled trials on 13 bits, 5 recovered, 50 escalation class, 5 no fire in 32\,s (one bit: late fire, no escalation, explained); boot arming 3/3. Rev.~1.20b: that canary-blind class fires at 2.51--2.55\,s and escalates at 10.6\,s (3/3), canary on and off alike. Absent from every bitstream Rev.~1.8--1.15 (Section~\ref{sec:wd}) \\
 Golden byte parity & golden-store SEU & \textbf{bench only} & A/B by generic: with the check off the bench never detects the corruption. Silicon not possible: block-type-1 frames are not writable by this injector. The re-initialisation it triggers can learn a pending upset (D6) \\
 TMR (indices, \reg{initialized}) & register SEU & \textbf{bench only} & two-entry-episode check fails with the voters bypassed. Silicon not possible: flip-flop state cannot be written through the configuration port \\
 Safe-state FSMs & illegal state & \textbf{none} & no test exists, bench or silicon. A flip to another \emph{legal} state is not covered by the attribute \\
 Correction write & writing a wrong frame & \textbf{bench} (veto engaging); silicon 0 false vetoes & syndrome-consistency veto (Rev.~1.17, D2). Blind to zero-syndrome frames: the 3 replay failures \\
-Hit-storm self-check & writing loop & \textbf{silicon}, in self-upset trials only & raised in record-run trial 131 and on two other bits; a deliberate burst cannot reach the threshold (0/3 at 80 frames), threshold test open (Section~\ref{sec:hitstorm}) \\
+Hit-storm self-check & writing loop & \textbf{silicon} & raised in record-run trial 131 and on two other bits; a burst cannot reach the production threshold (0/3 at 80 frames); with the Rev.~1.20 test limit 3/3 flagged within 3\,ms, pin and IRQ~61, 0 wrong writes (Section~\ref{sec:hitstorm}) \\
 Fabric canary & scrubber scanning but not correcting (``blind'') & \textbf{silicon} & 6/6 with it, 0/6 without, on two blind bits; 607 passes idle, 0 misses (Section~\ref{sec:canary}) \\
 Scrubber vs.\ its own configuration & SEU in own fabric & \textbf{silicon} & Rev.~1.19d record run, essential bits of the whole design, supervised: 25/299 fatal (8.4\,\%, 5.5--12.1), 0/100 non-essential. Earlier: Rev.~1.17d 40/296, Rev.~1.18e 7/95. Rev.~1.15 (historical): fatal for 24 of 200 listed bits on the prod build (12.0\,\%, 95\,\% interval 7.8--17.3) and 14 of 200 on S4G64 (7.0\,\%, 3.9--11.5). The lists were built one frame early ($\approx$81\,\% of their entries are essential bits) and lack the interconnect columns 22, 25, 34, 39, 42, 46, 49, so both under-count. Test-build figures withdrawn (Section~\ref{sec:night}) \\
 Supervisor pins (HEARTBEAT, SELF\_FAULT) & fatal self-upset (detection) & \textbf{silicon} & record run: 25/25 fatals flagged [86.3, 100\,\%], 0 false alarms in 474 non-fatal, control and sham trials (Section~\ref{sec:pins}) \\
@@ -2398,7 +2583,7 @@ One frame re-captured on every pass with SCRUB\_DIAG counters racing and \reg{sk
 % ---------- 8 Limitations ----------
 \section{Known Limitations and Open Items}
 \label{sec:limits}
-\subsection{Limits and failure modes (Rev.~1.19d)}
+\subsection{Limits and failure modes (Rev.~1.19d; updated for Rev.~1.20/1.20b)}
 Evidence classes as defined on the revision-history page. D1--D11 are the defect labels of the RTL
 audit (\texttt{campaign/2026-11-23\_audit/RTL\_AUDIT.md}; FINDINGS~\S20.2). Rows for defects fixed in
 Rev.~1.17 say so; the behaviour described is that of Rev.~1.8--1.15.
@@ -2426,7 +2611,8 @@ BRAM contents & Block-type-1 frames are not scanned and cannot be written by the
 Scan coverage & 3251 block-type-0 frames in 94 column-halves of the device's 5153 frames. & Read from code \\
 \multicolumn{3}{@{}l}{\emph{The scrubber itself}} \\
 Watchdog (D9, D10) & Present from Rev.~1.17, hardened in 1.18, armed on enable in 1.19 (Section~\ref{sec:wd}). Absent from every bitstream Rev.~1.8--1.15. & Measured (record run S3) \\
-Watchdog bound and escalation & One stalling bit, \reg{0x40169C} w78 b4: with the canary on, the canary's port request and a pass-done edge at its grant stretch the absolute bound to 38.3\,s, and a completed sweep after each reset clears the fire count, so it never escalates; the pins still report it. Fix in progress (Rev.~1.20). & Measured (3/3 on, 3/3 off); mechanism from RTL \\
+Watchdog bound and escalation & \textbf{Closed in Rev.~1.20b.} On Rev.~1.19d one stalling bit, \reg{0x40169C} w78 b4: with the canary on, the canary's port request and a pass-done edge at its grant stretched the absolute bound to 38.3\,s, and a completed sweep after each reset cleared the fire count, so it never escalated; the pins still reported it. Rev.~1.20: 21.3\,s / $\approx$66\,s (partial). Rev.~1.20b: 2.51--2.55\,s / 10.6\,s on the request-pending form (the exact form does not occur on that placement). & Measured (r119d 3/3; r120b 3/3 on, 3/3 off) \\
+Golden-parity banks (synthesis) & Up to Rev.~1.20b Vivado builds 8 of 12 banks per set; columns 40--55 share golden slots with 0--15. Latent on the xc7z010 (no configuration content in bottom columns 0--15; 40--55 written last); silent miscorrection on other devices or configurations. Fixed in Rev.~1.20c (Section~\ref{sec:gpmbank}); cause a Vivado quotient-width defect (Section~\ref{sec:vivdiv}); bank guard on every build. & Netlist and gate-level sim; guard PASS; silicon probe 48/48 exact on 1.20b and on 1.20c (banks 8--11) \\
 Hangs the watchdog would not see (D11) & Several states of the correction path are left by one event only; the arbiter keeps two registers that must agree. The episode timer and the absolute limit bound most of them. & Read from code; partly conjecture \\
 Self-upset & A configuration upset in the design's own essential bits can stop the scrubber (DEAD), blind it (BLIND) or put it in a writing loop. Rev.~1.19d record run: 25/299 fatal (8.4\,\%, 5.5--12.1; 17 blind, 8 dead); Rev.~1.17d 40/296 (13.5\,\%); Rev.~1.18e 7/95 (7.4\,\%). The population is the whole test design in the injectable columns, not the scrubber alone; columns 19--24 and the scrubber's BRAM contents are not in it. & Measured, supervised, JTAG baseline after every fatal \\
 Fault output and recovery & SELF\_FAULT and HEARTBEAT to the PS (Section~\ref{sec:pins}) flagged 25/25 fatals. Recovery is on-chip: the PS supervisor re-loads the PL through the PCAP (6/6, 463--477\,ms, 0 false actions); small $n$, and its PL image is loaded into DDR over JTAG (no boot-from-SD flow yet). & Measured; recovery on small $n$ \\
@@ -2447,18 +2633,23 @@ SEM comparison & The 99.19\,\% for SEM-style repair remains a model figure. Meas
 \bottomrule
 \end{longtable}
 
-\subsection{Open items (Rev.~1.19d)}
+\subsection{Open items (Rev.~1.20c)}
 \begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
-  \item \textbf{Watchdog bound and escalation} (\reg{0x40169C} w78 b4): mechanism found; fix
-  (sweep-based absolute timer, fire count cleared only after $N$ sweeps, bounded grant hold-off) in
-  progress as Rev.~1.20, to be built and re-tested.
-  \item \textbf{Hit-storm threshold}: a burst cannot reach it; a counting-rule revision and a
-  low-threshold test build (Rev.~1.20) are in progress.
+  \item \textbf{Rev.~1.20c record run}: built and first light 9/9 PASS (Section~\ref{sec:rev120val});
+  the 20\,h record run started on 28 November and is in progress. Report the Vivado quotient-width
+  defect to AMD (Section~\ref{sec:vivdiv}).
+  \item \textbf{Watchdog, exact r119d form}: the parity-calculator-holds-grant stall was confirmed
+  fixed only on the request-pending form (the exact form does not occur on the r120b placement) and,
+  on Rev.~1.20c, on a scan-frozen form with nothing requesting: the stall form depends on placement.
+  \item \textbf{Lean prod / area}: \reg{OBS\_LEVEL\_G}, per-replica prescaled watchdog timers, golden
+  read-pipeline reorder (about $-$7\,\% LUT, $-$17\,\% FF; only the read-pipeline reorder is built, in
+  Rev.~1.20c); split the canary dead-man
+  prescaler per replica.
   \item \textbf{Zero-syndrome frames} remain outside the code (and the veto); a per-frame signature,
   or a parity mismatch allowed to raise an event without an ECC flag, would be needed.
   \item \textbf{Canary and hit-storm interaction} on \reg{0x40148A} w13 b19 to be explained.
-  \item \textbf{On-chip recovery, larger $n$}: the PS supervisor recovered 6/6 fatals; a larger
-  PS-supervised block is planned on Rev.~1.20, and a boot-from-SD flow (today the PL image is loaded
+    \item \textbf{On-chip recovery, larger $n$}: the PS supervisor recovered 6/6 fatals; a larger
+  PS-supervised block is still to be run, and a boot-from-SD flow (today the PL image is loaded
   into DDR over JTAG).
   \item \textbf{SEM comparison, remainder}: done on 27 November for correction, time and size
   (Section~\ref{sec:semcmp}); open: fatal fraction of SEM's own bits and its detection latency with
@@ -2470,13 +2661,17 @@ SEM comparison & The 99.19\,\% for SEM-style repair remains a model figure. Meas
   300/300 on Rev.~1.17d and 298/298 with a verdict on Rev.~1.19d with the RTL decision table); the two
   record-run JTAG adjudications (offline, 0 bits); S4G64 on silicon with Rev.~1.19d; the PS
   supervisor on silicon (on-chip recovery); the re-placed prod build's list~A (172/172); the two
-  harness fixes (\texttt{rb\_cycle.sh} exit status, idle-script mask).
+  harness fixes (\texttt{rb\_cycle.sh} exit status, idle-script mask); \textbf{in Rev.~1.20/1.20b:} the
+  watchdog blind spot (canary-on stall bounded at 2.5\,s and escalated at 10.6\,s), the hit-storm
+  threshold under a controlled test (test limit, 3/3), the CTRL b18 / SCRUB\_DIAG question (mod-8 wrap,
+  not a bug); \textbf{in Rev.~1.20c:} the golden bank fix with its build guard and slimmed read path,
+  first light 9/9 PASS.
 \end{enumerate}
 
 \subsection{Other limitations}
 \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
   \item \textbf{Evidence gaps.} Safe-state FSMs: untested. Golden byte parity and TMR: bench only.
-  Watchdog: on silicon from Rev.~1.17, one blind-spot bit open.
+  Watchdog: on silicon from Rev.~1.17; the record-run blind spot closed in Rev.~1.20b.
   \item \textbf{Column-last attribution:} frame attribution ((1-cycle-delayed FAR)$-$1) is exact except for column-last frames. The measured column map (\reg{devicefiles/Zynq7010\_column\_map.txt}: 94 columns, 3251 frames over the scrubber range, SYNDROMEVALID-qualified ILA capture) is the ground truth for making it exact and for testbench geometry.
   \item \textbf{Background events are filtered, not gone:} invalid-space readback artifacts (all with syndrome \reg{0x0653}) still appear on the \emph{unfiltered} AXI capture path by design (observability); the handler ignores them via the geometry validity filter (block$\neq$0, row$\neq$0 or column$>$\reg{cols\_per\_row}$-1$) plus the \reg{masked\_frames} generic list. The 2026-08 idle census found no dynamic frames; Rev.~1.14 later identified frames in columns 19--24 that hold the AXI interconnect's SRL FIFO, whose readback content depends on access history.
   \item \textbf{Bench reach.} The closed-loop bench passes on ``eventually clean''; it does not model the check bits of word 50 as check bits, places no stimulus relative to the scan position, overrides the watchdog timeout, and uses a two-column geometry. Each of D1, D2, D3 and D9 was invisible to it for one of those reasons (RTL audit \S7).

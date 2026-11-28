@@ -1,0 +1,7 @@
+PASS: section 16 (a) pass-done edge under an injector hold: abs fired at 1000020000000 fs after the preload (not restarted)
+PASS: section 16 (b) injector session inside the bound: no fire; request held behind a stall: inj fired 200030000000 fs after the preload
+PASS: section 16 (c) 3 fires each followed by one sweep and the same hang: count 1..3, wd_unrecoverable at the next expiry
+PASS: section 16 (c) single-bit after the acknowledge corrected (t=196651095000000 fs)
+PASS: section 18 (a) S5_04 stall (par-calc holds the grant, canary request refused, 3 drops/re-raises): 3 fires, each within 900 us of a preload made while the request was pending, wd_unrecoverable at the next expiry, 1201640000000 fs after the stall
+PASS: section 18 (b) injector granted, request dropped every 50000000000 fs (4 drops): accumulated inj fired 239950000000 fs after the start
+PASS: section 18 (c) healthy scan, canary on: 6 injector sessions, 92702 injector request/grant cycles in total (bound left after the preload: 20000 / scaled: 268435456), sweeps between them: no fire

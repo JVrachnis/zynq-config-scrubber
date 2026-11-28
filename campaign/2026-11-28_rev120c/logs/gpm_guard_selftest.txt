@@ -1,0 +1,5 @@
+GPM_GUARD_SELFTEST pre S2: FAIL golden parity RAMB18 = 32 (RAMB36 = 0), expected 48 = S 2 x halves 2 x 12 banks (cols_per_row 56, cols_per_group 1, frames_per_mem 5)
+GPM_GUARD_SELFTEST pre S4: FAIL golden parity RAMB18 = 64 (RAMB36 = 0), expected 96 = S 4 x halves 2 x 12 banks (cols_per_row 56, cols_per_group 1, frames_per_mem 5)
+GPM_GUARD_SELFTEST golden_parity_mem S2: PASS golden parity RAMB18 = 48 (RAMB36 = 0), expected 48 = S 2 x halves 2 x 12 banks (cols_per_row 56, cols_per_group 1, frames_per_mem 5)
+GPM_GUARD_SELFTEST golden_parity_mem S4: PASS golden parity RAMB18 = 96 (RAMB36 = 0), expected 96 = S 4 x halves 2 x 12 banks (cols_per_row 56, cols_per_group 1, frames_per_mem 5)
+SELFTEST_DONE

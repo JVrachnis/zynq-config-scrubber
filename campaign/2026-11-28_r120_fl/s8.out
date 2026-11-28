@@ -1,0 +1,42 @@
+S5_08 rc=0 04:45:16
+S5_09a rc=0
+vs bitstream under .msk: 0 differing bits in 0 frames
+EXPECT OK: diff is exactly the 0 expected word(s)
+rb_compare rc=0
+S5_09 rc=0 04:45:39
+HS start 04:45:39  04:45:39 up  6:18,  1 user,  load average: 2.20, 1.73, 1.29
+vs bitstream under .msk: 0 differing bits in 0 frames
+EXPECT OK: diff is exactly the 0 expected word(s)
+rb_compare rc=0
+H0 rc=0 04:46:03
+H1 rc=0 04:52:56  04:52:56 up  6:25,  1 user,  load average: 2.30, 1.99, 1.56
+vs bitstream under .msk: 0 differing bits in 0 frames
+EXPECT OK: diff is exactly the 0 expected word(s)
+rb_compare rc=0
+H2 rc=0 04:53:14
+HS_DONE 04:53:14
+S7_sup_b001 rc=0 (BLOCK start=0 end=15 stop=DEAD) 04:56:35 load 3.17
+  S7_rb_b001: vs bitstream under .msk: 0 differing bits in 0 frames rc=0
+S7_sup_b002 rc=0 (BLOCK start=15 end=29 stop=DEAD) 05:01:06 load 20.74
+  S7_rb_b002: vs bitstream under .msk: 0 differing bits in 0 frames rc=0
+S7_sup_b003 rc=0 (BLOCK start=29 end=35 stop=BLIND) 05:03:09 load 10.69
+  S7_rb_b003: vs bitstream under .msk: 0 differing bits in 0 frames rc=0
+S7_sup_b004 rc=0 (BLOCK start=35 end=61 stop=BLIND) 05:09:19 load 7.22
+  S7_rb_b004: vs bitstream under .msk: 0 differing bits in 0 frames rc=0
+S7_sup_b005 rc=0 (BLOCK start=61 end=71 stop=DEAD) 05:12:11 load 7.77
+  S7_rb_b005: vs bitstream under .msk: 0 differing bits in 0 frames rc=0
+S7_sup_b006 rc=0 (BLOCK start=71 end=73 stop=BLIND) 05:13:14 load 8.95
+  S7_rb_b006: vs bitstream under .msk: 0 differing bits in 0 frames rc=0
+S7_sup_b007 rc=0 (BLOCK start=73 end=91 stop=BLIND) 05:18:01 load 12.38
+  S7_rb_b007: vs bitstream under .msk: 0 differing bits in 0 frames rc=0
+S7_sup_b008 rc=0 (BLOCK start=91 end=93 stop=BLIND) 05:19:08 load 12.50
+  S7_rb_b008: vs bitstream under .msk: 0 differing bits in 0 frames rc=0
+S7_sup_b009 rc=0 (BLOCK start=93 end=95 stop=BLIND) 05:20:15 load 12.59
+  S7_rb_b009: vs bitstream under .msk: 0 differing bits in 0 frames rc=0
+S7_sup_b010 rc=0 (BLOCK start=95 end=100 stop=none) 05:22:02 load 12.98
+S7 complete: 100 of 100 trials; fatal/pin-alarm blocks 9; JTAG not clean 0
+vs bitstream under .msk: 0 differing bits in 0 frames
+EXPECT OK: diff is exactly the 0 expected word(s)
+rb_compare rc=0
+S7 final rb rc=0
+S8_DONE 05:22:31

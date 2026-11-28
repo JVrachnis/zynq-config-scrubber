@@ -1,0 +1,8 @@
+canary_axi_tb.vhd:235:5:@62275ns:(report note): A done: 125 checks, 0 failed
+canary_axi_tb.vhd:264:5:@65275ns:(report note): B1-B4 done: 204 checks, 0 failed
+canary_axi_tb.vhd:297:5:@5202175ns:(report note): C done: 64769 checks, 0 failed
+canary_axi_tb.vhd:312:5:@9000775ns:(report note): D done: 64786 checks, 0 failed
+canary_axi_tb.vhd:340:5:@24057655ns:(report note): E: canary pre-emptions by the AXI path (page 3 [31:28]) = 0
+canary_axi_tb.vhd:376:5:@24061175ns:(report note): F done: 65438 checks, 0 failed
+canary_axi_tb.vhd:377:5:@24061175ns:(report note): SUMMARY canary_axi_tb: 65438 checks, 0 failed
+canary_axi_tb.vhd:379:5:@24061175ns:(report note): canary_axi_tb ALL CHECKS PASSED
