@@ -30,19 +30,20 @@ column parity)~\cite{radecs,tns2022}; the contribution here is the self-protecti
 triplicated progress watchdog with escalation, a fabric \emph{canary} that periodically plants a known
 upset and checks that the scrubber reports it, and two health pins (HEARTBEAT, SELF\_FAULT) routed to
 the processing system. It was tested by upsetting essential bits of the design, the scrubber's own included, with every
-injection adjudicated by independent JTAG readback. In a 20-hour unattended run of Rev.~1.19d, the
-scrubber corrected 172/172 single-bit upsets on an independent stratified list (95\,\% CI
-97.9--100\,\%), 295 of 300 replayed CERN~2018 multi-bit events (the 3 failures are predicted by the model;
-2 events did not land or were void) and all 31{,}027 injections of a 13.6\,h soak. In 500
-supervised self-upset trials, 25 of 299 essential-bit upsets were fatal (8.4\,\%); the pins flagged
-all 25 (95\,\% CI 86--100\,\%) with no false alarm in 200 control and sham trials, and a controlled
-on/off test shows that the canary is what detects a scrubber that has gone blind (6/6 with it, 0/6
-without). A watchdog blind spot found in the run is closed in a follow-up revision (canary-on stall
-escalated in 10.6\,s on silicon). A bare-metal PS supervisor acting on the pins re-loads the logic through the PCAP; on
+injection adjudicated by independent JTAG readback. In a 17-hour unattended run of Rev.~1.20c, the
+record build, the scrubber corrected 172/172 single-bit upsets on an independent stratified list
+(95\,\% CI 97.9--100\,\%), 297 of 300 replayed CERN~2018 multi-bit events (the 3 failures are
+predicted by the model) and all 27{,}198 injections of an 11.6\,h soak, and its watchdog escalated
+in all 35 stalled-scan trials. In 500 supervised self-upset trials, 25 of 297 essential-bit upsets
+were fatal (8.4\,\%); the pins flagged every trial that lost correction (26/26, 95\,\% CI
+87--100\,\%) with no false alarm in 200 control and sham trials. The previous record build,
+Rev.~1.19d, gave the same figures in a 20-hour run (295/298, 25/299, pins 25/25), and a
+controlled on/off test on it shows that the canary is what detects a scrubber that has gone blind
+(6/6 with it, 0/6 without). A bare-metal PS supervisor acting on the pins re-loads the logic through the PCAP; on
 silicon it recovered every fatal upset it saw (6/6, in under 0.5\,s, a small sample) with no false
 action, so detection and recovery are both on-chip. A bit-level model of the correction logic agrees
-with silicon on all 298 replayed events that have a verdict. Against the vendor's SEM IP on the
-same board and rows, all corrected every single-bit upset; on replayed events with two or more bits
+with silicon on all 300 replayed events of Rev.~1.20c. Against the vendor's SEM IP on the
+same board and rows (Rev.~1.19d), all corrected every single-bit upset; on replayed events with two or more bits
 in a frame the scrubber corrected 22/25 against 14/25 for enhanced repair, which in turn corrected
 two capacity cases the 2-D code fails by design; SEM is about $6\times$ smaller.
 All results come from fault injection, not beam testing.
@@ -163,9 +164,11 @@ All upsets are planted by the on-chip AXI injector. Each injection is checked fo
 rows that did not land (NOTLANDED), were refused by the injector's guard (REFUSED) or were disturbed by
 the bench (VOID) are reported separately and never counted as passes. After each test block a
 whole-device JTAG readback is compared with the reference; this is independent of the scrubber and of
-the injector. Intervals are Clopper--Pearson 95\,\%. All results below are from one unattended record
-run of Rev.~1.19d on a Zybo Z7-10, 26--27 November 2026 (20\,h, 8 of 8 steps completed, 0 failed),
-unless stated otherwise. In the self-upset test of the record run a host supervisor flips one bit, then judges whether the
+the injector. Intervals are Clopper--Pearson 95\,\%. The detailed results below are from the
+unattended record run of Rev.~1.19d on a Zybo Z7-10, 26--27 November 2026 (20\,h, 8 of 8 steps
+completed, 0 failed), unless stated otherwise; the record run of Rev.~1.20c, the record build
+(28--29 November, 17\,h, 9 of 9 steps), repeats them and is summarised in Section~\ref{sec:r120c}
+and Table~\ref{tab:rec}. In the self-upset test of the record run a host supervisor flips one bit, then judges whether the
 scrubber still heals a test upset; after any fatal the board is reprogrammed and a JTAG baseline taken.
 The essential-bit arm samples the essential bits of the whole design in the injectable columns, the
 true-control arm non-essential bits; control and sham arms (no flip) measure false alarms.
@@ -180,7 +183,7 @@ show 0 differing bits. On 27 November the S4G64 build also corrected the last-co
 with every JTAG readback clean.
 
 \begin{table}[!t]
-\caption{Correction on silicon, Rev.~1.19d (test build unless noted)}
+\caption{Correction on silicon, Rev.~1.19d, previous record build (test build unless noted)}
 \label{tab:corr}
 \centering\footnotesize
 \begin{tabular}{@{}p{3.3cm}p{4.6cm}@{}}
@@ -246,10 +249,7 @@ absolute timer, so the watchdog fires at 38.3\,s and 59.8\,s (3/3) and never esc
 completed sweep after each reset clears the fire count; with the canary off it escalates at about
 36\,s, as designed. The pins still catch the hang.
 
-\emph{After the record run (Rev.~1.20--1.20c).} The record build stays Rev.~1.19d; a 20\,h record run on
-Rev.~1.20c started on 28 November and its results will be added.
-% AWAIT-R120C-RUN: Rev. 1.20c 20 h record run (started 2026-11-28); record build Rev. 1.19d until then
-Rev.~1.20 restarts
+\emph{After the record run (Rev.~1.20--1.20c).} Rev.~1.20 restarts
 the absolute timer only on a completed sweep, adds a 2.68\,s injector bound and forgives the fire count
 only after 15 sweeps; on silicon a stuck port request now fires at 2.78\,s (was 21.5\,s), but with the
 canary on a stall of the same class still took 21.3\,s, because the canary's refused request times out
@@ -275,6 +275,44 @@ misses, 0 fires; stall first fire 2.52--2.56\,s with the canary on and off, esca
 SELF\_FAULT at 11.3--12.4\,s; a 200-trial self-upset block with 10/10 fatals caught by the pins and no
 false alarm in 80 non-essential trials. The stall form differs by placement, and the old aliasing
 cannot be observed on this chip, so the gate-level bench is the evidence for the fix.
+
+\subsection{Record run of the record build, Rev.~1.20c}
+\label{sec:r120c}
+\emph{Record run of Rev.~1.20c (28--29 November).} Rev.~1.20c, now the record build, ran the
+record-run script with a ninth step (list~A on S4G64) unattended for 17\,h: 9 of 9 steps completed, 0
+failed, and every JTAG readback --- after each block, after each of the 26 fatal self-upsets and
+after each of the 12 soak blocks --- showed 0 differing bits (Table~\ref{tab:rec}). All 300 replay
+events were planted; the 3 failures are the same zero-syndrome events as on Rev.~1.19d, and the
+RTL decision table agrees with the board on 300/300. Every one of the 35 stalled-scan trials (7 bits,
+65\,s window) escalated to \code{wd\_unrecoverable}, with no stall the watchdog missed. Of 297
+planted essential-bit trials, 25 were fatal (18 blind, 7 dead; 8.4\,\%, 5.5--12.2\,\%) and one ended
+alive but unhealed: trial 362 (\code{0x401A9F} w64 b14), in which SELF\_FAULT rose from the
+hit-storm flag 123\,ms after the upset --- the flag inhibits correction by design --- while the
+heartbeat kept toggling; it was flagged, not silent, and its JTAG baseline was clean. The pins
+flagged all 26 host-fatal trials (26/26, 86.8--100\,\%) with 0 false alarms in 200 control and sham
+trials. List~A was corrected on prod (173) and S4G64 (174, JTAG clean), and the soak corrected all
+27{,}198 landed injections in 11.6\,h (32{,}077 rows: also 3{,}779 control/sham and 1{,}100 not
+landed/refused). Correction took 52\,$\mu$s median after capture; the final idle check read quiet.
+
+\begin{table}[!t]
+\caption{Record runs: Rev.~1.19d (previous) vs Rev.~1.20c (record build), test builds}
+\label{tab:rec}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{2.5cm}p{2.7cm}p{2.8cm}@{}}
+\toprule
+ & Rev.~1.19d & Rev.~1.20c \\ \midrule
+Run & 20\,h, 8/8 steps & 17\,h, 9/9 steps \\
+List B & 172/172 & 172/172 \\
+Replay, planted & 295/298 & 297/300 \\
+Watchdog, stalled trials & 5 recovered, 50 fired-not-rec., 5 no fire (of 60) & 35/35 unrecoverable, 0 no fire \\
+Self-upset fatal & 25/299 (8.4\,\%) & 25/297 (8.4\,\%) \\
+Pins coverage & 25/25 & 26/26 \\
+False alarms & 0/200 & 0/200 \\
+Soak & 31{,}027 in 13.6\,h & 27{,}198 in 11.6\,h \\
+Test LUT / FF / WNS & 4{,}725 / 4{,}189 / $+0.460$ & 4{,}803 / 4{,}121 / $+0.357$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Head-to-head with the SEM IP}
 SEM IP v4.1~\cite{pg036}, in enhanced-repair (ER) and repair (R) mode, ran on the same board, rows
@@ -334,13 +372,15 @@ An apparent agreement of only 277/300 on Rev.~1.17d came from an outdated label 
 frame had to be alone in its subgroup; on the board Frame-ECC first fixes the single-bit frames).
 Re-evaluated with the decision table that the RTL implements, the model agrees with silicon on 300/300 events of that replay and, on the Rev.~1.19d
 replay, on all 298 events with a verdict (95\,\% lower bound 98.8\,\%; the stored labels give 275/300),
-including the 3 that fail. The replay validates the correction logic, not the model's assumptions about event windows
+including the 3 that fail, and on 300/300 events of the Rev.~1.20c replay (labels 277/300). The replay validates the correction logic, not the model's assumptions about event windows
 and geometry; the 99.88\,\% remains a model result.
 
 \emph{Field estimate.} Combining the record-run fatal fraction (25/299) with the 836{,}456 essential bits
 of the whole 1.19d test design in the injectable columns gives 5.2\,FIT of fatal self-failure at sea
 level (range 3.1--8.2) and about 2.6 per year in a quiet low Earth orbit; the scrubber corrects about 97
-device upset events for each fatal self-failure. The CERN data enter only as a stress case, since no per-bit cross-section is
+device upset events for each fatal self-failure. On Rev.~1.20c the fraction is the same (25/297)
+but the test design has 921{,}700 essential bits: 5.8\,FIT (3.5--9.1), 2.8 per year in a quiet low
+Earth orbit, 87 device events per fatal self-failure (pooled over all runs, 110/1179: 6.4\,FIT). The CERN data enter only as a stress case, since no per-bit cross-section is
 available.
 
 \section{Limitations}
@@ -351,30 +391,35 @@ the essential-bit population.
 \item \emph{Zero-syndrome frames.} A frame whose error pattern gives a zero Frame-ECC syndrome is
 invisible to the veto and can be imported into a neighbour's correction; this is why the 3 replay events
 fail. It is a property of the code.
-\item \emph{Watchdog and hit storm after the record run.} The record run's watchdog blind spot is
+\item \emph{Watchdog and hit storm after the record run.} The Rev.~1.19d run's watchdog blind spot is
 closed on silicon by Rev.~1.20b, confirmed on the request-pending form of the stall (the exact form
-does not occur on that placement). The hit-storm flag is demonstrated with the test limit of 16; the
+does not occur on that placement), and in the Rev.~1.20c record run every stall found escalated (35/35). The hit-storm flag is demonstrated with the test limit of 16; the
 production threshold of 64 only in self-upset loops and in simulation.
-\item \emph{Golden-parity banks.} The record-run builds have 8 of 12 golden banks per set (synthesis
-defect, latent on this device); the fixed build (Rev.~1.20c) has not yet run on silicon.
+\item \emph{Golden-parity banks.} The Rev.~1.19d builds have 8 of 12 golden banks per set (synthesis
+defect, latent on this device); the fixed build, Rev.~1.20c, passed its first light and record run,
+but the old aliasing cannot be observed on this chip.
+\item \emph{Not repeated on Rev.~1.20c.} The canary on/off test, the PS supervisor and the SEM
+comparison were run on Rev.~1.19d only.
 \item \emph{On-chip recovery, small sample.} The PS supervisor recovered 6 of 6 fatal upsets
 (95\,\% CI 54--100\,\%); its PL image is loaded into DDR over JTAG, not from boot media.
-\item \emph{Builds not fully covered.} S4G64 has run on list~A and the last column only; the prod build
-(re-placed, $+0.267$\,ns, list~A 172/172) cannot be JTAG-adjudicated.
+\item \emph{Builds not fully covered.} S4G64 has run on list~A (Rev.~1.19d and the Rev.~1.20c record
+run) and the last column only; the prod build (Rev.~1.20c $+0.284$\,ns; list~A 173 corrected) cannot
+be JTAG-adjudicated.
 \item \emph{SEM comparison is partial.} Correction, correction time and size were measured; SEM's
 detection latency and the fatal fraction of its own bits were not.
 \end{itemize}
 
 \section{Conclusion}
 A self-checking internal scrubber for the Zynq-7000 was demonstrated on silicon. Upsetting an essential
-bit of the design is fatal to it in about 8\,\% of cases; on Rev.~1.19d the two pins to the PS flagged every
-fatal one observed (25/25) without false alarms, and the canary is what catches the blind case that a
+bit of the design is fatal to it in about 8\,\% of cases; in the record runs of Rev.~1.20c and Rev.~1.19d
+the two pins to the PS flagged every fatal one observed (26/26 and 25/25) without false alarms, and the canary is what catches the blind case that a
 heartbeat misses. A bare-metal PS supervisor recovered every fatal upset it saw (6/6), so recovery
-is on-chip as well. The 2-D correction passed every test of the record run, and its model now agrees with
-the silicon replay; the S4G64 build passed list~A on silicon. Two findings of the record run were closed
-on silicon afterwards (watchdog blind spot, Rev.~1.20b; hit-storm threshold, with a test limit), and a
-latent synthesis defect in the golden store was found and fixed. Open items are a larger
-PS-supervised self-upset block and the fixed build's first light (Rev.~1.20c). Measured against the
+is on-chip as well. The 2-D correction passed every test of both record runs, and its model now agrees with
+the silicon replay; the S4G64 build passed list~A on silicon. Two findings of the Rev.~1.19d run were
+closed on silicon afterwards (watchdog blind spot, Rev.~1.20b; hit-storm threshold, with a test
+limit), and a latent synthesis defect in the golden store was found and fixed; the fixed build,
+Rev.~1.20c, is the record build, and in its record run every stall escalated. Open items are a larger
+PS-supervised self-upset block and repeating the canary and SEM tests on Rev.~1.20c. Measured against the
 SEM IP, the scrubber corrects more multi-bit events and corrects faster, at about six times the logic.
 
 \begin{thebibliography}{99}

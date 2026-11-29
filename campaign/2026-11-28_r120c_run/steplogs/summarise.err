@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "/home/jvra/Unipi/fpgaMaster-int/campaign/2026-11-28_r120c_run/summarise.py", line 210, in <module>
+    n = sum(tot.values()); print(f"\n- finished blocks, all rows: {n}; " + ", ".join(f"{k} {v}" for k, v in sorted(tot.items())) + f"; PASS / (PASS + FAIL) = {ci(tot.get('PASS', 0), tot.get('PASS', 0) + tot.get('FAIL', 0))}")
+                                                                                                                                                               ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jvra/Unipi/fpgaMaster-int/campaign/2026-11-28_r120c_run/summarise.py", line 21, in ci
+    def ci(k, n): lo, hi = cp(k, n); return f"{k}/{n} [{lo:.3f}, {hi:.3f}]" if n else "0/0"
+                           ~~^^^^^^
+  File "/home/jvra/Unipi/fpgaMaster-int/campaign/2026-11-28_r120c_run/summarise.py", line 18, in cp
+    lo = 0.0 if k == 0 else solve(lambda p: 1 - cdf(p, k - 1) < a / 2)
+                            ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jvra/Unipi/fpgaMaster-int/campaign/2026-11-28_r120c_run/summarise.py", line 15, in solve
+    if f(m): lo = m
+       ~^^^
+  File "/home/jvra/Unipi/fpgaMaster-int/campaign/2026-11-28_r120c_run/summarise.py", line 18, in <lambda>
+    lo = 0.0 if k == 0 else solve(lambda p: 1 - cdf(p, k - 1) < a / 2)
+                                                ~~~^^^^^^^^^^
+  File "/home/jvra/Unipi/fpgaMaster-int/campaign/2026-11-28_r120c_run/summarise.py", line 11, in cdf
+    def cdf(p, kk): return sum(comb(n, i) * p**i * (1 - p)**(n - i) for i in range(kk + 1))
+                           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jvra/Unipi/fpgaMaster-int/campaign/2026-11-28_r120c_run/summarise.py", line 11, in <genexpr>
+    def cdf(p, kk): return sum(comb(n, i) * p**i * (1 - p)**(n - i) for i in range(kk + 1))
+                               ~~~~~~~~~~~^~~~~~
+OverflowError: int too large to convert to float

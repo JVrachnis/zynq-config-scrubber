@@ -1,0 +1,4 @@
+S3_01_wd_screen1_r120c_test rc=0
+S3_02_wd_screen2_r120c_test rc=0
+wd_test rc=0
+S3 complete: 8 stalling bit(s) tested ( 5 NOT_STALLED; 35 WD_UNRECOVERABLE;); JTAG rc=0

@@ -1,0 +1,45 @@
+== bitstream match (bitstream/<b>.bit must equal the archive's .bit)
+r120c_test 59fedbcfe902674f OK
+r120c_prod bc274d9d09986bf1 OK
+r120c_s4g64 651bc6bd123518d3 OK
+gen test A+B rc=0
+gen prod rc=0
+gen s4g64 rc=0
+selfupset rc=0
+replay rc=0
+replay audit rc=0
+capacity rc=0
+wd_targets rc=0
+== list A identical to the first-light list A (same generator / seed / archive)
+list A test identical
+list A prod identical
+list A s4g64 identical
+selfupset targets identical
+wd candidates identical
+== headers
+campaign_vectors_r120c_prod.tcl: rows 204 | bit_sha256=bc274d9d09986bf1
+campaign_vectors_r120c_s4g64.tcl: rows 204 | bit_sha256=651bc6bd123518d3
+campaign_vectors_r120c_testB.tcl: rows 204 | bit_sha256=59fedbcfe902674f
+campaign_vectors_r120c_test.tcl: rows 204 | bit_sha256=59fedbcfe902674f
+capacity_events_r120c_test.tcl: rows 12 | bit_sha256=59fedbcfe902674f53e5ddd071b4a2886ae83e99be11de30f77cebfa33a04a1d
+replay_events_S2_pne_r120c_test.tcl: rows 655 | 
+total 312
+drwxr-xr-x. 1 jvra jvra    854 Nov 28 14:48 .
+drwxr-xr-x. 1 jvra jvra    260 Nov 28 14:48 ..
+-rw-r--r--. 1 jvra jvra  12481 Nov 28 14:48 campaign_vectors_r120c_prod.tcl
+-rw-r--r--. 1 jvra jvra  12524 Nov 28 14:48 campaign_vectors_r120c_s4g64.tcl
+-rw-r--r--. 1 jvra jvra  12517 Nov 28 14:48 campaign_vectors_r120c_testB.tcl
+-rw-r--r--. 1 jvra jvra  12490 Nov 28 14:48 campaign_vectors_r120c_test.tcl
+-rw-r--r--. 1 jvra jvra    346 Nov 28 14:48 capacity_events.log
+-rw-r--r--. 1 jvra jvra   1786 Nov 28 14:48 capacity_events_r120c_test.tcl
+-rw-r--r--. 1 jvra jvra    231 Nov 28 14:48 gen_replay.log
+-rw-r--r--. 1 jvra jvra   1985 Nov 28 14:48 gen_vectors_prod.log
+-rw-r--r--. 1 jvra jvra   1988 Nov 28 14:48 gen_vectors_s4g64.log
+-rw-r--r--. 1 jvra jvra   3876 Nov 28 14:48 gen_vectors_test.log
+-rw-r--r--. 1 jvra jvra    240 Nov 28 14:48 replay_audit_r120c_test.txt
+-rw-r--r--. 1 jvra jvra  73416 Nov 28 14:48 replay_events_S2_pne_r120c_test.tcl
+-rw-r--r--. 1 jvra jvra   1267 Nov 28 14:48 selfupset_ebd.log
+-rw-r--r--. 1 jvra jvra 115022 Nov 28 14:48 selfupset_targets_r120c_test.out
+-rw-r--r--. 1 jvra jvra    881 Nov 28 14:48 SHA256SUMS
+-rw-r--r--. 1 jvra jvra    254 Nov 28 14:48 wd_candidates_r120c_test.err
+-rw-r--r--. 1 jvra jvra  17127 Nov 28 14:48 wd_candidates_r120c_test.txt

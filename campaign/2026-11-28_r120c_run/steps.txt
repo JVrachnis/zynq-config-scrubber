@@ -1,0 +1,10 @@
+# steps.txt - <name> <timeout_s> <script under steps/> [args]     (driver.sh runs them top to bottom; see PLAN.md)
+S1_stratB     6300   s1_stratB.sh
+S2_capacity   5400   s2_capacity.sh
+S3_watchdog   21600  s3_watchdog.sh
+S4_replay     14400  s4_replay.sh
+S5_selfupset  19800  s5_selfupset.sh
+S6_prodA      4500   s6_prodA.sh
+S6b_s4g64A    4500   s6b_s4g64A.sh
+S7_soak       64800  s7_soak.sh
+S8_final      1800   s8_final.sh

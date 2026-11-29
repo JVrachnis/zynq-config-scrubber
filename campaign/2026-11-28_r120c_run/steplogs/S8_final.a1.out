@@ -1,0 +1,3 @@
+idle rc=0
+summarise rc=1
+S8 complete: board on r120c_test, JTAG clean, RESULTS.md written

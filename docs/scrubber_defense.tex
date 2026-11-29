@@ -25,7 +25,7 @@
 \newcommand{\bad}[1]{\textcolor{accent2}{\textbf{#1}}}
 
 \title{\LARGE An Internal Configuration-Memory Scrubber\\for Xilinx Zynq-7000 FPGAs\\[0.4em]
-\large a self-checking 2-D scrubber, demonstrated on silicon (Rev.~1.19d)}
+\large a self-checking 2-D scrubber, demonstrated on silicon (Rev.~1.20c)}
 \author{John Vrachnis\\[0.3em]
 {\small Supervision: Prof.~M.~Psarakis \quad Technical supervision: Dr.~V.~Vlagkoulis}}
 \institute{Embedded Systems Laboratory, Department of Informatics\\University of Piraeus}
@@ -60,8 +60,8 @@
   \item A lesson in verification methodology
   \item Eight bugs, two overturned beliefs
   \item Hardening the scrubber --- and the defect it introduced
-  \item The Rev.~1.19d record run: correction, capacity, beam replay, soak
-  \item Model vs.\ silicon: 298/298 (every replayed event with a verdict)
+  \item The record runs: Rev.~1.19d and the record build, Rev.~1.20c
+  \item Model vs.\ silicon: 298/298 and 300/300 (every replayed event with a verdict)
   \item \bad{Audit}: what was fixed, what still does not hold; threats to validity
 \end{itemize}
 \end{columns}
@@ -513,7 +513,7 @@ Recovery & \good{silicon}: PS supervisor, PCAP reload, 6/6 (small $n$) \\
 \end{columns}
 \end{frame}
 
-\begin{frame}{Correction on silicon: the Rev.~1.19d record run}
+\begin{frame}{Correction on silicon: the Rev.~1.19d record run (previous record)}
 {\small 20\,h unattended, 26--27 Nov.\ 2026, Zybo Z7-10: \good{8 of 8 steps}, 0 failed;
 \good{every whole-device JTAG readback after a block: 0 differing bits}.\par}
 \vspace{0.1em}
@@ -566,7 +566,7 @@ Sham (no flip) & 50 & 50 correct \\
 \textbf{Fatal fraction}
 \begin{itemize}\footnotesize
   \item Rev.~1.19d: \textbf{25/299 = 8.4\,\%} [$\approx$5.5, 12\,\%]
-  \item Rev.~1.17d: 13.5\,\% (40/296); Rev.~1.18e: 7.4\,\% (7/95)
+  \item 1.20c: 25/297; 1.17d: 40/296; 1.18e: 7/95
   \item Supersedes the per-\emph{listed}-bit 12.0 / 7.0\,\% of September (lists one frame off)
 \end{itemize}
 \vspace{0.3em}
@@ -678,10 +678,9 @@ Here: on silicon, under self-upset, JTAG-adjudicated.\par}
 \end{frame}
 
 \begin{frame}{After the record run: Rev.~1.20--1.20c close the open findings}
-{\scriptsize Record build stays \textbf{Rev.~1.19d} (20\,h record run on 1.20c started 28 Nov.).
+{\scriptsize Record build since 29 Nov.: \textbf{Rev.~1.20c} (record run: next slide).
 Criteria fixed before each board step; list~A \good{172/172} on 1.20, 1.20b and 1.20c; 0 fires in
 600\,s canary idle; JTAG 0 bits.\par}
-% AWAIT-R120C-RUN: Rev. 1.20c 20 h record run (started 2026-11-28); record build Rev. 1.19d until then
 \vspace{0.2em}
 {\scriptsize\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}p{3.4cm}p{2.3cm}p{3.3cm}p{3.6cm}@{}}
@@ -706,6 +705,32 @@ Stuck port request & 21.5\,s & 2.78\,s & 2.79 / 2.795\,s \\
   \item \textbf{1.20c} = 1.20b + constant bank tables + slimmed golden read path + bank guard:
         prod 4{,}758 LUT / 4{,}049 FF (\good{fewer than 1.20b}, +16 RAMB18). First light \good{9/9 PASS}:
         bank probe \good{48/48} on banks 8--11, 200-trial block 10/10 fatals by pin, 0 false alarms.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{The record build: Rev.~1.20c record run (28--29 Nov.)}
+{\small 17\,h unattended, Zybo Z7-10: \good{9 of 9 steps}, 0 failed, 0 attention lines;
+\good{every JTAG readback 0 differing bits} (incl.\ 26 post-fatal baselines, 12 soak blocks, final).\par}
+\vspace{0.1em}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{3.6cm}p{4.3cm}p{4.6cm}@{}}
+\toprule
+ & Rev.~1.19d (previous record) & \textbf{Rev.~1.20c (record build)} \\ \midrule
+List B & 172/172 [97.9, 100] & \good{172/172} [97.9, 100] \\
+List A prod / S4G64 & 173 / 172/172 (27 Nov.) & 173 / 174 corrected, JTAG clean \\
+Replay, $S{=}2$ & 295/298 planted & \good{297/300}, all planted; same 3 zero-syndrome fails \\
+Watchdog, stalled trials & 5 rec., 50 fired-not-rec., \bad{5 no fire} & \good{35/35 escalated} (unrecoverable), 0 no fire \\
+Self-upset fatal & 25/299 = 8.4\,\% [5.5, 12.1] & 25/297 = 8.4\,\% [5.5, 12.2] \\
+Pins coverage / false alarms & 25/25 / 0/200 & \good{26/26} [86.8, 100] / 0/200 \\
+Soak & 31{,}027 in 13.6\,h, all corrected & 27{,}198 in 11.6\,h, \good{all corrected} \\
+Test LUT / FF / WNS & 4{,}725 / 4{,}189 / $+0.460$\,ns & 4{,}803 / 4{,}121 / $+0.357$\,ns \\
+\bottomrule
+\end{tabular}}
+\begin{itemize}\scriptsize
+  \item One essential trial ended \emph{alive but unhealed} (362, \code{0x401A9F} w64 b14): SELF\_FAULT from
+        the hit-storm flag at \textbf{123\,ms} (the flag inhibits correction), heartbeat alive --- \good{flagged, not silent}; JTAG baseline clean.
+  \item Model (RTL decision table) vs board \good{300/300}; median correction \textbf{52\,$\mu$s}; final idle check quiet.
+  \item Not repeated on 1.20c: canary on/off test, PS supervisor, SEM comparison (all on 1.19d).
 \end{itemize}
 \end{frame}
 
@@ -821,9 +846,9 @@ SEM-like enhanced repair (model) & 18{,}357 & 99.19 (99.05--99.31) & 0 & 0 & 635
         --- undetected at any $S$, $G$, and silent (the baseline's residue is CRC-flagged).
   \item Adjacent-frame pairs occur only at minors $(2k,2k{+}1)$: 9{,}148 : 0. $S=2$ is the matched
         interleave; $S=4$/$S=8$ add nothing on single-particle events.
-  \item \good{Model vs silicon: 298/298} replayed events with a verdict (lower bound 98.8\,\%) once the RTL
+  \item \good{Model vs silicon: 298/298} (1.19d) and \good{300/300} (1.20c) replayed events with a verdict (lower bound 98.8\,\%) once the RTL
         decision table is used; the earlier 277/300 was an outdated label rule. Validates the logic, not the event model.
-  \item Field estimate: 5.2\,FIT fatal self-failure at sea level, $\approx$2.6/yr quiet LEO (25/299; pooled 6.0\,FIT).
+  \item Field estimate: 5.8\,FIT at sea level, $\approx$2.8/yr quiet LEO (1.20c, 25/297; pooled 6.4\,FIT).
 \end{itemize}
 \end{frame}
 
@@ -832,23 +857,23 @@ SEM-like enhanced repair (model) & 18{,}357 & 99.19 (99.05--99.31) & 0 & 0 & 635
   \item \good{A self-checking internal scrubber, demonstrated on silicon}: TMR watchdog with escalation,
         HEARTBEAT/SELF\_FAULT to the PS, fabric canary --- tested by upsetting the scrubber's own essential
         bits, every injection JTAG-adjudicated.
-  \item Own-bit upsets are fatal in 8.4\,\% (25/299); the pins flagged \good{25/25} [86, 100\,\%] with
-        0/200 false alarms; the canary catches a \emph{blind} scrubber (6/6 vs 0/6); the PS
+  \item Own-bit upsets are fatal in 8.4\,\% (25/297, record build 1.20c); the pins flagged \good{26/26}
+        [87, 100\,\%] with 0/200 false alarms; every stall escalated (35/35); the canary catches a \emph{blind} scrubber (6/6 vs 0/6); the PS
         supervisor recovered \good{6/6} fatals via PCAP (small $n$).
   \item 2-D correction (the group's published code, implemented here on-chip): list B
-        \good{172/172} [97.9, 100\,\%], beam replay 295/300 with the 3 failures predicted, 31{,}027
-        soak injections all corrected, 56\,$\mu$s median correction.
-  \item Model and silicon agree on 298/298 replayed events with a verdict; 99.88\,\% stays a \emph{model} figure; ``100\,\%''
+        \good{172/172} [97.9, 100\,\%], beam replay 297/300 with the 3 failures predicted, 27{,}198
+        soak injections all corrected, 52\,$\mu$s median (1.19d: the same within intervals).
+  \item Model and silicon agree on every replayed event with a verdict (300/300 on 1.20c); 99.88\,\% stays a \emph{model} figure; ``100\,\%''
         withdrawn. Against SEM IP on the same board: equal on single bits, \good{+8} multi-bit replay events
         over enhanced repair, 2 capacity cases lost to it, $\sim$6$\times$ the logic. Scope: 28\,nm 7-series.
   \item The verification campaign is itself a contribution: latent RTL defects found by ILA and audit, and a
         self-repair mechanism (the old watchdog) that had to be put \emph{inside} the fault-injection campaign.
   \item Honest limits: fault injection, not beam; one board; on-chip recovery on small $n$; SEM measured for
         correction, time and size only. Closed after the record run: watchdog blind spot (1.20b), hit-storm
-        threshold (test limit); latent golden-bank synthesis defect found and fixed (1.20c, first light 9/9).
+        threshold (test limit); latent golden-bank synthesis defect fixed (1.20c: record run 9/9).
 \end{itemize}
 \vfill
-\scriptsize\textbf{Next:} Rev.~1.20c 20\,h record run (running); report the Vivado defect to AMD; a larger PS-supervised block; lean-prod build
+\scriptsize\textbf{Next:} repeat canary on/off and SEM on 1.20c; report the Vivado defect to AMD; a larger PS-supervised block; lean-prod build
 ($\approx-7$\,\% LUT, $-17$\,\% FF); fatal fraction of SEM's own bits.
 \end{frame}
 

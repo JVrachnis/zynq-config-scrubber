@@ -1,0 +1,2 @@
+alignment of ebd vs r120c_test.bit (shift in words: score): +101:99.00%  +0:84.56%  +202:81.27%  -101:75.74%
+/home/jvra/Unipi/fpgaMaster-int/campaign/2026-11-28_r120c_run/lists/replay_events_S2_pne_r120c_test.tcl: 655 events: plantable 655

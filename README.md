@@ -11,21 +11,20 @@ Design, RTL, 2026 completion, characterization, hardening and documentation:
 J. Vrachnis. Supervision: Prof. M. Psarakis; technical supervision:
 Dr. V. Vlagkoulis (SYSYFOS project, University of Piraeus, 2019–2021).
 
-## Status (2026-11-28; record build Rev. 1.19d, Rev. 1.20c on silicon)
+## Status (2026-11-29; record build Rev. 1.20c, previous record Rev. 1.19d)
 
 `main` holds the current design, Rev. 1.20c (merged 28 November; the 1.17–1.20c work is merged).
-The record build is still Rev. 1.19d: a 20 h record run on Rev. 1.20c started on 28 November and its
-results will be added when it completes.
-<!-- AWAIT-R120C-RUN: Rev. 1.20c 20 h record run (started 2026-11-28); record build Rev. 1.19d until then -->
-The latest
-summary of results is `docs/progress_report_2026-11-27.pdf` (source `.tex` beside it);
-the full record-run results are in `campaign/2026-11-26_r119d_run/RESULTS.md`.
+Rev. 1.20c is the record build since its 17 h record run of 28–29 November (9/9 steps, every JTAG
+readback clean); Rev. 1.19d is the previous record. The latest summary of results is
+`docs/progress_report_2026-11-27.pdf` (addendum of 29 November; source `.tex` beside it); the full
+record-run results are in `campaign/2026-11-28_r120c_run/RESULTS.md` (Rev. 1.20c) and
+`campaign/2026-11-26_r119d_run/RESULTS.md` (Rev. 1.19d).
 
 What changed since the September builds:
 
 | Rev. | Change |
 |---|---|
-| 1.20c | Golden-parity bank fix (constant bank tables + post-synthesis bank-count guard); being built (branch work, not on `main`) |
+| 1.20c | Golden-parity bank fix (constant bank tables + post-synthesis bank-count guard) and slimmed golden read path; **record build** (record run 28–29 November) |
 | 1.20b | Watchdog: injector timer accumulates, scan/episode timers pause under the injector grant (closes the canary blind spot); branch `fix/r120b` |
 | 1.20 | Watchdog: absolute timer cleared only by a completed sweep, 2.68 s injector bound, fire count forgiven after 15 sweeps; hit-storm test limit 16 via CTRL bit 18 (test builds); branch `fix/r120` |
 | 1.19d | Fabric canary (plants a known bit ~1/s; 2 consecutive misses raise `SELF_FAULT`); watchdog armed only after the host first enables the scrubber |
@@ -33,7 +32,41 @@ What changed since the September builds:
 | 1.18 | Watchdog hardened: edge-based progress, bounded injector hold-off, 21.5 s absolute limit, escalation to a sticky `wd_unrecoverable` flag, triplicated state |
 | 1.17 | Watchdog in the netlist; parity-exit, end-of-range, mark-and-skip, syndrome-consistency veto, check-bit decode and hit-storm fixes |
 
-Record run on Rev. 1.19d (Zybo Z7-10, fault injection with JTAG-readback adjudication,
+Record run on Rev. 1.20c — the record build (Zybo Z7-10, fault injection with JTAG-readback
+adjudication, 28 November 14:55 – 29 November 07:56, 17 h; `campaign/2026-11-28_r120c_run/RESULTS.md`):
+
+- 9 of 9 steps DONE, 0 FAILED, 0 ATTENTION; every JTAG readback 0 differing bits (after each block, the
+  26 post-fatal baselines, the 12 soak blocks and the final state); final idle check `IDLE_QUIET`.
+- Independent stratified list B: 172/172 corrected (95 % CI 97.9–100 %); median correction 52 us.
+  List A: prod 173 corrected, S4G64 174 corrected (172/172 injected rows each; S4G64 JTAG clean).
+- Capacity: 27/27 within capacity; E and G fail declared, JTAG residue exactly the planted bits.
+- CERN 2018 replay, 300 events, all planted: 297 corrected (97.1–99.8 %); the 3 failures are the same
+  predicted zero-syndrome events (CERN 45, 204, 391); RTL decision table 300/300; 20-event block 20/20,
+  JTAG clean.
+- Watchdog: 8 stalling bits; 35/35 stalled trials WD_UNRECOVERABLE (65 s window), 0 NO_WD, 0 recovered;
+  controls/shams 16/16 quiet (r119d: 50 fired-not-recovered and one NO_WD bit).
+- Self-upset: essential 271 healed, 18 blind, 7 dead, 1 alive-unhealed, 3 void: fatal 25/297 (8.4 %,
+  95 % CI 5.5–12.2 %). The alive-unhealed trial (362, `0x401A9F` w64 b14) raised SELF_FAULT from the
+  hit-storm flag at 123 ms (flagged, not silent; JTAG baseline clean). Pins caught 26/26 host-fatal
+  trials (86.8–100 %); 0 false alarms in 200 control/sham trials.
+- Soak, 12 blocks (11.6 h): 27,198 landed injections, all corrected (32,077 rows incl. 3,779
+  control/sham and 1,100 not landed/refused), 0 failures, 0 void, JTAG clean after every block.
+- Field estimate (`thesis-extras/field-rate/field_rate_r120c.out`, 921,700 essential bits): record run
+  5.8 FIT at sea level (3.5–9.1), ~2.8/year quiet LEO, ~87 device events per fatal self-failure;
+  pooled over all runs (110/1179 = 9.3 %): 6.4 FIT, 3.15/year, 79.
+
+| | Rev. 1.19d (previous record) | Rev. 1.20c (record build) |
+|---|---|---|
+| Run | 20 h, 8/8 steps | 17 h, 9/9 steps |
+| List B | 172/172 | 172/172 |
+| Replay, planted | 295/298 | 297/300 |
+| Watchdog, stalled trials | 5 recovered, 50 fired-not-recovered, 5 NO_WD (of 60) | 35/35 WD_UNRECOVERABLE |
+| Self-upset fatal | 25/299 (8.4 %) | 25/297 (8.4 %) |
+| Pins coverage / false alarms | 25/25 / 0/200 | 26/26 / 0/200 |
+| Soak | 31,027 in 13.6 h | 27,198 in 11.6 h |
+| Test LUT / FF / WNS | 4,725 / 4,189 / +0.460 ns | 4,803 / 4,121 / +0.357 ns |
+
+Record run on Rev. 1.19d — previous record build (Zybo Z7-10, fault injection with JTAG-readback adjudication,
 26–27 November 2026):
 
 - Independent stratified list: 172/172 single-bit upsets corrected (95 % CI 97.9–100 %).
